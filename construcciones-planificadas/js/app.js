@@ -187,16 +187,16 @@ const reachMin = (seg, ids) => ids.reduce((m, id) => unum(TB[id][seg].u) > unum(
         <span>Solo ${esc(TB[big].name)} ya tiene ${esc(TB[big][k].u)} mil personas interesadas en ${k === 'VIS' ? 'vivienda VIS' : 'vivienda No VIS'} en su audiencia. Con las cinco marcas el alcance es mayor; el total sin duplicar se calcula con TGI al cerrar el plan.</span></div>
       <p class="refl">Afinidad: la línea marca el promedio del target (100). Alcance potencial: personas del segmento que hacen parte de la audiencia de cada marca.</p></div>`;
   };
-  $('#segs').innerHTML = segHtml('VIS') + segHtml('NoVIS');
+  if ($('#segs')) $('#segs').innerHTML = segHtml('VIS') + segHtml('NoVIS');
   $('#dnote').textContent = `Fuente: ${T.source}. Target total: ${T.total.u} mil personas (muestra ${T.total.m.toLocaleString('es-CO')}). Afinidad: índice frente al promedio del target (100); un valor mayor indica mayor concentración relativa del perfil en la audiencia de la marca, no intención efectiva de compra. Alcance potencial: universo proyectado (000) de personas del segmento en la audiencia de cada marca; las audiencias se cruzan, por eso no se suman. * Muestra menor a 50 casos: leer con cautela.`;
 
   /* alcance potencial por proyecto */
   const umaxAll = Math.max(...T.brands.map(b => Math.max(unum(b.VIS.u), unum(b.NoVIS.u))));
-  $('#reach').innerHTML = D.PROJECTS.filter(p => T.seg[D.FIT[p.id].seg]).map(p => { const f = D.FIT[p.id], ids = f.brands.map(b => b[0]), top = reachMin(f.seg, ids);
+  if ($('#reach')) $('#reach').innerHTML = D.PROJECTS.filter(p => T.seg[D.FIT[p.id].seg]).map(p => { const f = D.FIT[p.id], ids = f.brands.map(b => b[0]), top = reachMin(f.seg, ids);
     return `<div class="rrow"><div class="rp"><img src="${esc(p.render)}" alt=""><div><b>${esc(p.name)}</b><small>${segName(f.seg)}</small></div></div>
       <div class="rb">${ids.map((id, i) => { const d = TB[id][f.seg]; return `<div class="${i ? '' : 'lead'}"><img src="${blogo(id, true)}" alt="${esc(TB[id].name)}"><span class="tr"><i style="width:${(unum(d.u) / umaxAll * 100).toFixed(1)}%"></i></span><b>${esc(d.u)} mil</b></div>`; }).join('')}</div>
       <div class="rt"><small>Alcance potencial: al menos</small><b>${esc(TB[top][f.seg].u)} mil</b><span>personas del segmento</span></div></div>`; }).join('');
-  $('#pvl').innerHTML = D.VALUE.map(([t, x]) => `<div><b>${esc(t)}</b><p>${esc(x)}</p></div>`).join('');
+  if ($('#pvl')) $('#pvl').innerHTML = D.VALUE.map(([t, x]) => `<div><b>${esc(t)}</b><p>${esc(x)}</p></div>`).join('');
 }
 
 /* ================= Proyectos: ciudad digital (universos) ================= */
@@ -208,7 +208,7 @@ const HIGH = D.HIGH;
   const P = iso(S, N * .866 * S, oy);
   /* regiones [x, y, ancho, fondo] en la cuadrícula */
   const regions = {
-    serraclara: [.8, .8, 4.6, 4.6], robledales: [6.4, .6, 5.6, 4.8], 'alto-valor': [13.2, .8, 3.8, 3.8],
+    serraclara: [.8, .8, 4.6, 4.6], robledales: [6.4, .6, 5.6, 4.8],
     pinar24: [.8, 6.6, 4.6, 3.6], alsacia: [.8, 12.6, 4.4, 3],
     boaterra: [6.4, 6.4, 4.4, 4], rocca: [11.2, 6.6, 3.4, 3.8],
     oficinas: [6.6, 12.4, 3.4, 3.4], cemsa: [10.6, 12.2, 7, 5]
@@ -275,7 +275,6 @@ const HIGH = D.HIGH;
       <g class="stack">${stackHtml}${deco}</g>${id === 'alto-valor' ? `<text x="${cx}" y="${top - 18}" text-anchor="middle" class="hvq">?</text>` : ''}</g>` };
   };
   D.PROJECTS.forEach(p => items.push(make(p.id, p.name, p.color, p.universe)));
-  items.push(make(HIGH.id, HIGH.name, '#B8963E', 'premium'));
   items.sort((a, b) => a.k - b.k);
   /* avenida Calle 26 */
   const [ax, ay, aw, ah] = AVE;
@@ -288,8 +287,8 @@ const HIGH = D.HIGH;
   const zl = (x, y, t) => { const q = P(x, y, 0); return `<text x="${q[0]}" y="${q[1]}" class="zl" text-anchor="middle">${t}</text>`; };
   const labels = zl(14.2, 18.4, 'Ciudad Empresarial') + zl(16.4, 9.6, 'Universo Boaterra');
   $('#pcity').innerHTML = `<svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" role="group" aria-label="Ciudad con los universos de Construcciones Planificadas">${groundGrid(P, N, 1, 'rgba(239,228,213,.07)')}${roadSvg}${items.map(i => i.html).join('')}${labels}</svg>`;
-  var UL = { residencial: 'Residencial', premium: 'Premium', empresarial: 'Empresarial' };
-  $('#plist').innerHTML = D.PROJECTS.map(p => `<button data-id="${p.id}" data-u="${p.universe}" style="--c:${p.color}"><i></i>${esc(p.name)}</button>`).join('') + `<button data-id="${HIGH.id}" data-u="premium" style="--c:#B8963E" class="hvb"><i></i>${esc(HIGH.name)} <small>por confirmar</small></button>`;
+  var UL = { vis: 'VIS', novis: 'No VIS', alto: 'Alto estrato', emp: 'Empresarial' };
+  $('#plist').innerHTML = D.PROJECTS.map(p => `<button data-id="${p.id}" data-u="${p.universe}" style="--c:${p.color}"><i></i>${esc(p.name)}</button>`).join('');
   $('#pcity').insertAdjacentHTML('beforeend', '<div class="pv" id="pv" aria-hidden="true"></div>');
   const svg = $('#pcity svg'), pv = $('#pv');
   const hot = (id, on) => {
@@ -310,13 +309,11 @@ const HIGH = D.HIGH;
     $$('#ufilter button').forEach(x => x.classList.toggle('on', x === b));
     $$('.pb, #plist button').forEach(x => x.classList.toggle('dim', u !== 'all' && x.dataset.u !== u));
   });
-  $('#uni').innerHTML = D.PROJECTS.map((p, i) => `<article class="u" style="--c:${p.color}"><img src="${esc(p.render)}" alt="${esc(p.name)}" loading="lazy" ${imgFallback}>
-    <div class="ut"><small>${String(i + 1).padStart(2, '0')} · ${esc(p.name)} · ${esc(UL[p.universe])}</small><h3>${esc(p.read.terr)}</h3><p>${esc(p.read.terrLine)}</p>
-    <div class="uread"><span><small>Público</small>${esc(p.read.pub)}</span><span><small>Motivación</small>${esc(p.read.motive)}</span></div>
-    <button class="btn" data-open="${p.id}">Ver nuestra lectura <span class="arr">→</span></button></div></article>`).join('') +
-    `<article class="u uhv" style="--c:#B8963E"><div class="hvbig">?</div><div class="ut"><small>09 · Proyecto de alto valor · por confirmar</small><h3>Una narrativa propia</h3><p>${esc(HIGH.lead)}</p><button class="btn" data-high="1">Ver la estrategia <span class="arr">→</span></button></div></article>`;
-  $('#uni').addEventListener('click', e => { const h = e.target.closest('[data-high]'); if (h) return openHigh(h); const b = e.target.closest('[data-open]'); if (b) openSheet(b.dataset.open, b); });
-  const uniStep = d => { const u = $('#uni'); u.scrollBy({ left: d * (u.querySelector('.u').offsetWidth + 16), behavior: 'smooth' }); };
+  $('#uni').innerHTML = D.PROJECTS.map((p, i) => `<article class="u2" style="--c:${p.color}"><div class="u2i"><img src="${esc(p.render)}" alt="${esc(p.name)}" loading="lazy" ${imgFallback}><span class="u2t">${esc(UL[p.universe])}</span></div>
+    <div class="u2b"><small>${esc(p.name)}</small><h3>${esc(p.read.terr)}</h3><p>${esc(p.read.motive)}</p>
+    <button class="btn" data-open="${p.id}">Ver nuestra lectura <span class="arr">→</span></button></div></article>`).join('');
+  $('#uni').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openSheet(b.dataset.open, b); });
+  const uniStep = d => { const u = $('#uni'); u.scrollBy({ left: d * (u.querySelector('.u2').offsetWidth + 16), behavior: 'smooth' }); };
   $('#uniPrev').onclick = () => uniStep(-1); $('#uniNext').onclick = () => uniStep(1);
   $$('#plist button').forEach(b => {
     b.addEventListener('mouseenter', () => hot(b.dataset.id, true));
@@ -412,7 +409,7 @@ function renderPane() {
     const r = p.read;
     const rows = [['Universo y atributos diferenciales', `<b>${esc(UL[p.universe])}.</b> ${esc(r.attr)}`], ['Público con el que podría conectar', esc(r.pub)], ['Motivación que podemos trabajar', esc(r.motive)], ['Territorio narrativo que proponemos', `<b class="tnar">${esc(r.terr)}</b>${esc(r.terrLine)}`], ['Oportunidad que vemos desde Prisa Media', esc(r.opp)]];
     h = `${p.check ? `<p class="chk">${esc(p.check)}</p>` : ''}<ol class="read">${rows.map(([k, v], j) => `<li><span>${j + 1}</span><div><small>${k}</small><p>${v}</p></div></li>`).join('')}</ol>
-      <p class="note">Lectura estratégica para construir juntos: públicos y medios por validar con la información comercial.</p>`;
+      ${p.universe === 'alto' ? `<div class="cmp"><div><small>Campaña para primeros compradores</small><ul><li>Frecuencia y alcance</li><li>Emisoras musicales</li><li>Registro masivo</li></ul></div><div class="on"><small>Estrategia de alto estrato</small><ul><li>Contenido editorial</li><li>Caracol Radio y voces de autoridad</li><li>Invitación privada y citas calificadas</li></ul></div></div>` : ''}`;
   }
   if (sh.tab === 'marcas') { const f = D.FIT[p.id], S = T.seg[f.seg] || { name: 'Público empresarial', u: '' }; h = `<p class="diff">${S.u ? `${esc(S.name)}: ${esc(S.u)} mil personas interesadas en Bogotá-Cundinamarca. Estas son las marcas de Prisa Media con las que más conecta.` : 'Para proyectos empresariales y públicos de alto nivel, Caracol Radio es más pertinente que las emisoras musicales.'}</p><div class="mrows sheetfit">${fitRows(p.id, true)}</div><p class="src">${esc(T.source)}. Afinidad 100 = promedio del target; no equivale a alcance. * Muestra menor a 50 casos.</p>`; }
   if (sh.tab === 'tipologias') {
@@ -456,8 +453,7 @@ function closeSheet() {
   const R = D.RECAP;
   $('#rescope').innerHTML = R.scope.map(x => `<div class="rsc"><b>${esc(x.value)}</b><span>${esc(x.label)}</span><small>Fuente: ${esc(x.source)}</small></div>`).join('') +
     `<div class="rsc st"><div class="stl">${R.stations.map(id => `<img src="${blogo(id, true)}" alt="${esc(BNAME(id))}">`).join('')}</div><span>Emisoras que participaron</span><small>${esc(R.stationsNote)}</small></div>`;
-  $('#reformats').innerHTML = '<small>Lo que hicimos</small>' + R.formats.map(f => `<span>${esc(f)}</span>`).join('');
-  $('#fams').innerHTML = R.families.map((f, i) => `<div class="fam"><small>${String(i + 1).padStart(2, '0')}</small><h4>${esc(f.name)}</h4>
+  if (!R.families.some(f => f.items.length)) $('.refam').remove(); else $('#fams').innerHTML = R.families.map((f, i) => `<div class="fam"><small>${String(i + 1).padStart(2, '0')}</small><h4>${esc(f.name)}</h4>
     ${f.items.length ? f.items.map(x => `<div class="fv"><b>${esc(x.value)}</b><span>${esc(x.label)}</span><em>${esc(x.period)} · Fuente: ${esc(x.source)}</em></div>`).join('') : `<div class="fv nov"><b>—</b><span>${esc(f.hint)}</span><em>Dato por cargar con su fuente</em></div>`}</div>`).join('');
   $('#retl').innerHTML = R.hitos.map((x, i) => `<article class="hito ${x.vertical ? 'v' : ''}">
       <button class="hm" data-h="${i}" aria-label="Ver ${esc(x.title)}">${x.media === 'video' ? `<img src="${asset(x.poster)}" alt=""><span class="play">▶</span>` : `<img src="${asset(x.src)}" alt="">`}</button>
@@ -484,34 +480,11 @@ function closeSheet() {
 }
 makeCity($('#premCity'), { seed: 9, n: 13, base: '#262022', redP: .1, win: .45, grid: 'rgba(255,255,255,.06)' });
 
-/* ================= Acto 4: mapa de públicos sobre la ciudad ================= */
-{
-  const P = D.PUBLICS;
-  const pname2 = id => id === 'alto-valor' ? 'Proyecto de alto valor' : (PJ[id] ? PJ[id].name : id);
-  $('#pubs').innerHTML = P.map((u, i) => `<button data-i="${i}"><img src="${pimg(PJ[u.img[0]], u.img[1])}" alt=""><span>${esc(u.name)}</span></button>`).join('');
-  let cur = -1;
-  const set = i => {
-    cur = cur === i ? -1 : i;
-    $$('#pubs button').forEach(b => b.classList.toggle('on', +b.dataset.i === cur));
-    $$('#ufilter button').forEach(x => x.classList.toggle('on', x.dataset.u === 'all' && cur < 0));
-    if (cur < 0) { $$('.pb, #plist button').forEach(x => x.classList.remove('dim')); $('#publine').innerHTML = '<p class="ph">Seleccione un público para ver en la ciudad los proyectos con los que podría conectar.</p>'; return; }
-    const u = P[cur];
-    $$('.pb, #plist button').forEach(x => x.classList.toggle('dim', !u.projects.includes(x.dataset.id)));
-    $('#publine').innerHTML = `<div><small>Qué busca</small><p class="big">${esc(u.need)}</p></div>
-      <div><small>Qué valora</small><div class="amen">${u.values.map(v => `<span>${esc(v)}</span>`).join('')}</div></div>
-      <div><small>Proyectos con posible afinidad · por validar</small><div class="pjl">${u.projects.map(p => `<button data-pj="${p}">${esc(pname2(p))} →</button>`).join('')}</div></div>`;
-  };
-  $('#pubs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(+b.dataset.i); });
-  $('#publine').addEventListener('click', e => { const b = e.target.closest('[data-pj]'); if (b) { const id = b.dataset.pj; id === 'alto-valor' ? openHigh(b) : openSheet(id, b); } });
-  $('#ufilter').addEventListener('click', () => { cur = -1; $$('#pubs button').forEach(b => b.classList.remove('on')); });
-  set(-1); cur = -1;
-}
-
 /* ================= Criterio de medios: público → motivación → proyecto → medio → formato ================= */
 {
   const P = D.PUBLICS;
-  const pname2 = id => id === 'alto-valor' ? 'Proyecto de alto valor' : (PJ[id] ? PJ[id].name : id);
-  const aff = (id, u) => { const seg = u.projects.map(p => D.FIT[p] && D.FIT[p].seg).find(x => x === 'VIS' || x === 'NoVIS'); const d = TB[id] && seg && TB[id][seg]; return d ? `<em>Afinidad ${seg === 'VIS' ? 'VIS' : 'No VIS'} ${d.a}${small(d.m)}</em>` : `<em>Criterio editorial</em>`; };
+  const pname2 = id => PJ[id] ? PJ[id].name : id;
+  const aff = (id, u) => { const seg = u.projects.map(p => D.FIT[p] && D.FIT[p].seg).find(x => x === 'VIS' || x === 'NoVIS'); const d = TB[id] && seg && TB[id][seg]; return d ? `<em>Afinidad ${d.a}${small(d.m)} · ${esc(d.u)} mil personas ${seg === 'VIS' ? 'VIS' : 'No VIS'}</em>` : `<em>Criterio editorial</em>`; };
   $('#conv').innerHTML = `<div class="cvp" id="cvp">${P.map((u, i) => `<button data-i="${i}">${esc(u.name)}</button>`).join('')}</div><div class="cvf" id="cvf"></div>`;
   const set = i => { const u = P[i];
     $$('#cvp button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
@@ -522,26 +495,7 @@ makeCity($('#premCity'), { seed: 9, n: 13, base: '#262022', redP: .1, win: .45, 
   set(0);
 }
 
-/* ================= Capítulo 4: criterios y matriz editable de medios ================= */
-{
-  $('#crit').innerHTML = D.CRITERIA.map(([t, x]) => `<div><b>${esc(t)}</b><span>${esc(x)}</span></div>`).join('');
-  const COLS = ['caracol', 'besame', 'tropicana', 'los40', 'radioacktiva'];
-  const ROWS = [...D.PROJECTS.map(p => [p.id, p.name, p.universe]), ['alto-valor', 'Proyecto de alto valor', 'premium']];
-  const base = () => { const m = {}; ROWS.forEach(([id]) => { m[id] = {}; const f = D.FIT[id]; COLS.forEach(c => { m[id][c] = 0; });
-    if (f) f.brands.forEach(([b], i) => { m[id][b] = i ? 1 : 2; });
-    else { m[id].caracol = 2; m[id].besame = 3; } }); return m; };
-  const KEY = 'cpx-matriz-v2';
-  let M = base();
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.pinar24) M = s; } catch (e) {}
-  const LBL = ['—', 'Complementa', 'Líder', 'Por confirmar'];
-  const render = () => {
-    $('#mxt').innerHTML = `<thead><tr><th>Proyecto</th>${COLS.map(c => `<th>${blogoHtml(c, true)}</th>`).join('')}</tr></thead><tbody>${ROWS.map(([id, n, u]) => `<tr><td><b>${esc(n)}</b><small>${esc(u)}</small></td>${COLS.map(c => `<td><button class="mc c${M[id][c]}" data-r="${id}" data-c="${c}" aria-label="${esc(n)} · ${esc(BNAME(c))}: ${LBL[M[id][c]]}">${LBL[M[id][c]]}</button></td>`).join('')}</tr>`).join('')}</tbody>`;
-  };
-  $('#mxt').addEventListener('click', e => { const b = e.target.closest('.mc'); if (!b) return; const r = b.dataset.r, c = b.dataset.c; M[r][c] = (M[r][c] + 1) % 4; try { localStorage.setItem(KEY, JSON.stringify(M)); } catch (x) {} render(); });
-  $('#mxReset').onclick = () => { M = base(); try { localStorage.removeItem(KEY); } catch (x) {} render(); };
-  render();
-}
-
+/* ================= Criterios (ya no se muestran como bloque) ================= */
 /* ================= Capítulo 5: así lo vamos a hacer ================= */
 {
   const av = $('#avenue');
@@ -566,7 +520,7 @@ makeCity($('#premCity'), { seed: 9, n: 13, base: '#262022', redP: .1, win: .45, 
       <div class="ib"><p><small>Rol del talento</small>${esc(x.role)}</p><p><small>Plataforma</small>${esc(x.platform)}</p>${x.demo ? `<button class="btn" data-demo-go="${x.demo}" style="color:#fff">Jugar la demo →</button>` : ''}</div></article>`; }).join('');
   $('#ideas').addEventListener('click', e => { const b = e.target.closest('[data-demo-go]'); if (b) { showDemo(b.dataset.demoGo); go('showroom'); } });
   /* experiencias */
-  const pn = id => id === 'alto-valor' ? 'Proyecto de alto valor' : PJ[id].name;
+  const pn = id => PJ[id].name;
   const vis = x => x.kind === 'intimo'
     ? `<div class="ei mont intimo"><img src="${asset(x.img)}" alt=""><div class="glow"></div>
         <svg class="mstage" viewBox="0 0 400 260" aria-hidden="true"><ellipse cx="200" cy="238" rx="150" ry="16" fill="rgba(255,210,150,.18)"/><g fill="#141313"><circle cx="200" cy="112" r="15"/><path d="M178 130q22-10 44 0l8 72h-60z"/><rect x="226" y="96" width="3" height="110"/><circle cx="227.5" cy="94" r="5"/>${[60, 110, 160, 240, 290, 340].map((x, j) => `<circle cx="${x}" cy="${222 - (j % 2) * 4}" r="${12 - (j % 3)}"/><path d="M${x - 18} ${262}q18-34 36 0z"/>`).join('')}</g></svg>
@@ -578,7 +532,7 @@ makeCity($('#premCity'), { seed: 9, n: 13, base: '#262022', redP: .1, win: .45, 
     : `<div class="ei"><img src="${asset(x.img)}" alt=""><span>${esc(x.ref)}</span></div>`;
   $('#exps').innerHTML = D.EXPERIENCES.map(x => `<article class="exp ${x.kind ? 'feat ' + x.kind : ''}">${vis(x)}
     <div class="eb"><h3>${esc(x.title)}</h3>
-    <dl><dt>Qué sucede</dt><dd>${esc(x.what)}</dd><dt>Para quién</dt><dd>${esc(x.who)}</dd><dt>Proyectos afines</dt><dd>${x.projects.map(pn).map(esc).join(' · ')}</dd><dt>Cómo participa Prisa Media</dt><dd>${esc(x.brands)}</dd><dt>Qué buscamos</dt><dd>${esc(x.goal)}</dd></dl></div></article>`).join('');
+    <p class="ew">${esc(x.what)}</p><dl>${x.kind ? `<dt>Para quién</dt><dd>${esc(x.who)}</dd><dt>Prisa Media</dt><dd>${esc(x.brands)}</dd>` : ''}<dt>Qué buscamos</dt><dd>${esc(x.goal)}</dd></dl><p class="epj">${x.projects.map(pn).map(esc).join(' · ')}</p></div></article>`).join('');
 }
 
 /* ================= Showroom ================= */
@@ -840,7 +794,7 @@ $('#mtabs').addEventListener('click', e => {
 }
 
 /* ================= 12 meses ================= */
-const KEY = 'cpx-meses-v3';
+const KEY = 'cpx-meses-v4';
 let MONTHS = D.MONTHS.map(m => ({ ...m }));
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(s) && s.length === 12) MONTHS = s; } catch (e) {}
 const TH = { Contenido: 40, Digital: 54, Experiencia: 70, Evento: 86 };
@@ -879,7 +833,7 @@ const ed = $('#ed');
 function openEd() {
   const m = MONTHS[curM];
   $('#edTitle').textContent = 'Editar ' + m.m;
-  const known = ['portafolio', ...D.PROJECTS.map(p => p.id), 'alto-valor'];
+  const known = ['portafolio', ...D.PROJECTS.map(p => p.id)];
   $('#edForm').innerHTML = `
     <label for="fProj">Proyecto o universo sugerido<select id="fProj">${known.map(id => `<option value="${id}"${id === m.project ? ' selected' : ''}>${esc(pname(id))}</option>`).join('')}<option value="__otro"${known.includes(m.project) ? '' : ' selected'}>Otro (escribir nombre)</option></select></label>
     <label for="fOther">Nombre si es otro proyecto<input id="fOther" value="${known.includes(m.project) ? '' : esc(m.project)}"></label>
@@ -931,7 +885,7 @@ $('#copyCfg').onclick = async () => {
 }
 
 /* ================= Embudo ================= */
-{
+if ($('#funnel')) {
   const F = D.FUNNEL;
   $('#funnel').innerHTML = F.map((f, i) => `<button data-i="${i}" style="width:${100 - i * 9}%"><span>${esc(f.name)}</span><small>${esc(f.tools[0])}</small></button>`).join('');
   const set = i => {
@@ -975,6 +929,7 @@ $('#fsBtn').onclick = toggleFs;
 let tt;
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 3200); }
 
+/* cierre */
 $('#buildBtn').onclick = () => {
   const c = $('#endCity'); c.classList.remove('go'); void c.offsetWidth;
   c.querySelectorAll('.bld,.lit').forEach(n => { n.style.animation = 'none'; void n.getBoundingClientRect(); n.style.animation = ''; });

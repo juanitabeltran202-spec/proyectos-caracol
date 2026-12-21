@@ -22,7 +22,7 @@ window.CP_DATA = {
   PROJECTS: [
     {
       id: 'serraclara',
-      universe: 'residencial',
+      universe: 'novis',
       name: 'Serraclara',
       kind: 'Apartamentos · No VIS',
       tagline: 'A la altura de tus planes',
@@ -71,9 +71,9 @@ window.CP_DATA = {
     },
     {
       id: 'robledales',
-      universe: 'premium',
+      universe: 'alto',
       name: 'Robledales Reservado',
-      kind: 'Torres y casas',
+      kind: 'Torres y casas · Alto estrato',
       tagline: 'Donde el lujo y la exclusividad se unen con la naturaleza',
       stage: 'En ejecución',
       color: '#5F7F2E',
@@ -100,7 +100,7 @@ window.CP_DATA = {
       links: [['Video del proyecto', 'https://www.youtube.com/watch?v=-UKeI3BKGKo'], ['Maqueta web', 'https://tallerpizarra.co/Maquetas/Robledales/'], ['Brochure', 'https://www.construccionesplanificadas.com/brochure-robledales-h/']],
       different: 'Lujo rodeado de naturaleza: 16 hectáreas con miradores, plazas ecológicas y un club deportivo completo (tenis, pádel, squash, golf y escalada), con las áreas más amplias del portafolio.',
       motive: 'Para quien quiere crecer y darse más espacio.',
-      read: { attr: '16 hectáreas de naturaleza, club deportivo completo y las áreas más amplias del portafolio.', pub: 'Compradores de vivienda premium', motive: 'Darse más espacio y vivir rodeado de naturaleza.', terr: 'La vida en reserva', terrLine: 'La exclusividad contada con calma: naturaleza, deporte y espacio.', opp: 'Contenido editorial en Caracol Radio y encuentros privados con recorrido guiado.' },
+      read: { attr: 'El proyecto de alto estrato del portafolio: 16 hectáreas de naturaleza en la 134 con 7ª, club deportivo completo y áreas de 147 a 471 m².', pub: 'Compradores de alto patrimonio e inversionistas', motive: 'Una propiedad a la altura de lo que han construido.', terr: 'La vida en reserva', terrLine: 'La exclusividad contada con calma: naturaleza, deporte y espacio.', opp: 'Menos frecuencia masiva y más conversación de alto nivel: contenido editorial en Caracol Radio, encuentros privados y recorridos guiados que terminan en citas calificadas.' },
       story: { title: 'La vida en reserva', text: 'Una serie sobre espacio, tiempo y bienestar grabada en sus miradores y senderos, y foros con públicos de alto perfil donde el proyecto es anfitrión.' },
       tourImg: 'r2',
       hotspots: [
@@ -113,7 +113,7 @@ window.CP_DATA = {
     },
     {
       id: 'pinar24',
-      universe: 'residencial',
+      universe: 'vis',
       name: 'Pinar 24',
       kind: 'Apartaestudios VIS',
       tagline: 'Más ciudad, más conexión',
@@ -157,7 +157,7 @@ window.CP_DATA = {
     },
     {
       id: 'boaterra',
-      universe: 'residencial',
+      universe: 'novis',
       name: 'Boaterra Zelva',
       logoNote: 'Universo Boaterra',
       kind: 'Apartamentos y locales · No VIS',
@@ -210,7 +210,7 @@ window.CP_DATA = {
     },
     {
       id: 'alsacia',
-      universe: 'residencial',
+      universe: 'novis',
       name: 'Alsacia Arboré',
       kind: 'Apartamentos · No VIS',
       tagline: 'Cerca de todo lo que necesitas',
@@ -262,7 +262,7 @@ window.CP_DATA = {
       id: 'rocca',
       name: 'Boaterra Rocca',
       kind: 'Apartamentos · No VIS',
-      universe: 'residencial',
+      universe: 'novis',
       tagline: 'Un nuevo estilo de vida',
       stage: 'En ejecución',
       color: '#8E6B2E',
@@ -313,7 +313,7 @@ window.CP_DATA = {
       id: 'oficinas',
       name: 'Boaterra Oficinas',
       kind: 'Oficinas y locales',
-      universe: 'empresarial',
+      universe: 'emp',
       tagline: 'Aquí tus ideas encuentran su mejor espacio',
       stage: 'En ejecución',
       color: '#2F6C8F',
@@ -354,7 +354,7 @@ window.CP_DATA = {
       id: 'cemsa',
       name: 'CEMSA · Torre T6',
       kind: 'Oficinas · Ciudad Empresarial',
-      universe: 'empresarial',
+      universe: 'emp',
       tagline: 'Tu futuro empresarial en el lugar que conecta todo',
       stage: 'En ejecución · T6 en comercialización',
       color: '#3D8FB0',
@@ -470,7 +470,7 @@ window.CP_DATA = {
     { id: 'first', name: 'Primeros compradores', need: 'Acceder a su primera propiedad con claridad.', values: ['Claridad del proceso', 'Acabados y entrega', 'Listo para vivir'], media: ['tropicana', 'besame', 'los40'], projects: ['pinar24', 'alsacia'], formats: 'Sección Prime de preguntas, lifestyle, ferias', img: ['alsacia', 'verde'] },
     { id: 'fam', name: 'Familias que cambian de vivienda', need: 'Más espacio o un nuevo entorno para la etapa que viene.', values: ['Espacio y tipologías', 'Zonas para todos', 'Entorno y servicios'], media: ['besame', 'radioacktiva', 'caracol'], projects: ['serraclara', 'boaterra', 'alsacia'], formats: 'Íntimos musicales, historias y retos con talento', img: ['serraclara', 'ninos'] },
     { id: 'inv', name: 'Inversionistas', need: 'Evaluar el potencial de una oportunidad.', values: ['Ubicación', 'Atributos del proyecto', 'Demanda del sector'], media: ['caracol'], projects: ['rocca', 'boaterra', 'oficinas'], formats: 'Conversaciones de inversión, podcast, foros', img: ['rocca', 'aerea26'] },
-    { id: 'prem', name: 'Compradores premium', need: 'Una propiedad a la altura de lo que han construido.', values: ['Arquitectura', 'Exclusividad', 'Naturaleza y espacio'], media: ['caracol', 'besame'], projects: ['robledales', 'alto-valor'], formats: 'Contenido editorial, encuentros privados', img: ['robledales', 'r3'] },
+    { id: 'prem', name: 'Compradores de alto estrato', need: 'Una propiedad a la altura de lo que han construido.', values: ['Arquitectura', 'Exclusividad', 'Naturaleza y espacio'], media: ['caracol', 'besame'], projects: ['robledales'], formats: 'Contenido editorial, encuentros privados', img: ['robledales', 'r3'] },
     { id: 'empr', name: 'Empresarios y emprendedores', need: 'Un espacio para que su negocio crezca.', values: ['Ubicación estratégica', 'Oficinas y locales flexibles', 'Conectividad'], media: ['caracol'], projects: ['oficinas', 'rocca'], formats: 'Entrevistas, Sección Prime, contenido digital', img: ['oficinas', 'juntas'] },
     { id: 'dir', name: 'Gerentes y directivos', need: 'Decidir dónde opera y crece su empresa.', values: ['Imagen corporativa', 'Eficiencia operativa', 'Sostenibilidad certificada'], media: ['caracol'], projects: ['cemsa', 'oficinas'], formats: 'Foros empresariales, entrevistas', img: ['cemsa', 't6interior'] },
     { id: 'emp', name: 'Empresas que necesitan sede', need: 'Espacios corporativos para su operación.', values: ['Áreas amplias', 'Corredor de la Calle 26', 'Servicios y movilidad'], media: ['caracol'], projects: ['cemsa', 'oficinas'], formats: 'Foros, visitas guiadas, contenido corporativo', img: ['cemsa', '3'] }
@@ -480,11 +480,10 @@ window.CP_DATA = {
      Completar con el FLOW 2026 y la data de emisoras. Cada cifra: nombre, unidad, periodo y fuente. */
   RECAP: {
     scope: [
-      { value: '7', label: 'proyectos de Construcciones Planificadas acompañados', source: 'Equipo comercial Prisa Media' },
-      { value: '6', label: 'ejecuciones documentadas en esta presentación', source: 'Material 2026 compartido por la ejecutiva' }
+      { value: '7', label: 'proyectos de Construcciones Planificadas acompañados', source: 'Equipo comercial Prisa Media' }
     ],
     stations: ['los40', 'caracol', 'besame'],
-    stationsNote: 'Emisoras que aparecen en el material 2026. Impresentables y otras participaciones: emisora por confirmar.',
+    stationsNote: 'Según el material 2026.',
     /* Cinco familias de datos que no se mezclan. Completar cada item con valor, periodo y fuente. */
     families: [
       { id: 'res', name: 'Resultados de la campaña', hint: 'Registros, visitas o citas atribuidas', items: [] },
@@ -514,7 +513,8 @@ window.CP_DATA = {
     { id: 'los40', name: 'Los40', header: 'assets/t/inexpertas.jpg', note: 'Inexpertas: lunes a viernes, 8 a 10 a. m. Composición de audiencia según el material compartido (59% mujeres, 41% hombres); fuente por confirmar. Impresentables: emisora por validar.', people: [
       { n: 'Impresentables', p: 'Remoto desde Pinar 24 (2026)', img: 'assets/t/imp-1.jpg', idea: 'Amoblar en vivo un apartaestudio de 28 m² con ideas de la audiencia.' },
       { n: 'Impresentables', p: 'Remoto desde Pinar 24 (2026)', img: 'assets/t/imp-2.jpg', idea: 'Reto entre talentos por el universo Boaterra: quién descubre más atributos.' },
-      { n: 'Inexpertas', p: 'Lunes a viernes, 8 a 10 a. m.', img: 'assets/t/inexpertas.jpg', idea: 'Lifestyle: un día viviendo en Alsacia Arboré, del yoga en la terraza al parque de mascotas.' }] },
+      { n: 'Isabela McCausland', p: 'Los40', img: 'assets/t/isabela.jpg', idea: 'Lifestyle: un día viviendo en Alsacia Arboré, del yoga en la terraza al parque de mascotas.' },
+      { n: 'Inexpertas', p: 'Lunes a viernes, 8 a 10 a. m.', img: 'assets/t/inexpertas.jpg', idea: 'Historias de primera vivienda contadas por la audiencia del programa.' }] },
     { id: 'radioacktiva', name: 'Radioacktiva', header: 'assets/t/gallo-card.jpg', note: 'El Gallo, 6 a 10 a. m. (talentos 2026 según el material compartido).', people: [
       { n: 'Pacho Cardona', p: 'El Gallo · capitanía del programa', img: 'assets/t/gallo-pacho.jpg', idea: 'El Gallo construye: los locutores compiten por levantar su edificio respondiendo sobre el proyecto.' },
       { n: 'El Champion', p: 'El Gallo · insolencias sin filtro', img: 'assets/t/gallo-champion.jpg', idea: 'Reto en bicicleta por la Calle 26 hasta Boaterra Zelva.' },
@@ -522,8 +522,6 @@ window.CP_DATA = {
       { n: 'Lucho Gardeazábal', p: 'El Gallo · humor ácido', img: 'assets/t/gallo-lucho.jpg', idea: 'Lo que nadie te dice antes de comprar: humor con preguntas reales.' }] },
     { id: 'besame', name: 'Bésame', header: 'assets/r26/besame-remoto.jpg', note: 'Talentos y programas por confirmar.', people: [
       { n: 'Bésame', p: 'Talento por confirmar', img: 'assets/r26/besame-remoto.jpg', idea: 'Íntimo romántico en el teatrino de Serraclara para parejas que empiezan una nueva etapa.' }] },
-    { id: 'otros', name: 'Por asignar', header: '', note: 'Talento compartido sin emisora asociada en el material.', people: [
-      { n: 'Isabela McCausland', p: 'Emisora por confirmar', img: 'assets/t/isabela.jpg', idea: 'Contenido de lifestyle grabado dentro de un proyecto.' }] }
   ],
 
   /* Capítulo 5A: ideas de contenido donde el talento tiene un rol creativo */
@@ -531,7 +529,7 @@ window.CP_DATA = {
     { title: 'El talento visita el proyecto', sub: 'y descubre sus atributos en primera persona', talent: 'assets/t/car-jorge.jpg', who: 'Caracol Radio', bg: ['cemsa', 't6interior'], project: 'cemsa', platform: 'Radio + video horizontal', role: 'Reportero que recorre la Torre T6 y pregunta lo que un gerente preguntaría.' },
     { title: 'Los locutores construyen el edificio', sub: 'cada respuesta correcta suma un piso', talent: 'assets/t/gallo-pacho.jpg', who: 'Radioacktiva · El Gallo', bg: ['boaterra', 'aerea'], project: 'boaterra', platform: 'Radio + video + juego digital', role: 'Competidores: el reto revela los atributos del proyecto.', demo: 'demo-talent' },
     { title: 'Reto entre talentos', sub: '60 segundos para descubrir espacios y beneficios', talent: 'assets/t/trop-grupo.jpg', who: 'Talentos de Tropicana', bg: ['pinar24', 'coworking'], project: 'pinar24', platform: 'Video vertical + menciones', role: 'Exploradores: corren por las zonas comunes y las presentan.' },
-    { title: 'Lifestyle dentro del proyecto', sub: 'un día viviendo allí', talent: 'assets/t/isabela.jpg', who: 'Talento por asignar', bg: ['alsacia', 'yoga'], project: 'alsacia', platform: 'Reel + historias', role: 'Anfitriona: muestra la rutina posible en el proyecto.' },
+    { title: 'Lifestyle dentro del proyecto', sub: 'un día viviendo allí', talent: 'assets/t/isabela.jpg', who: 'Los40 · Isabela McCausland', bg: ['alsacia', 'yoga'], project: 'alsacia', platform: 'Reel + historias', role: 'Anfitriona: muestra la rutina posible en el proyecto.' },
     { title: 'La cocina de lo que viene', sub: 'una receta en la cocina de un apartamento', talent: 'assets/t/trop-grupo.jpg', who: 'Talentos de Tropicana', bg: ['boaterra', 'salaT6'], project: 'boaterra', platform: 'Video + radio', role: 'Cocinero invitado: la cocina del proyecto es el set.' },
     { title: 'Hablemos de inversión', sub: 'una conversación a la medida del público', talent: 'assets/t/car-julio.jpg', who: 'Caracol Radio', bg: ['rocca', 'aerea26'], project: 'rocca', platform: 'Radio + podcast', role: 'Entrevistador: conversa con voceros de CP sobre ubicación y potencial.' }
   ],
@@ -540,7 +538,7 @@ window.CP_DATA = {
   EXPERIENCES: [
     { kind: 'intimo', title: 'Íntimos musicales en salas de ventas', img: 'assets/p/serraclara-salaE.jpg', ref: 'Montaje conceptual sobre un render de Serraclara', what: 'Un artista de nuestras emisoras canta en la sala de ventas o en una zona común para un grupo pequeño de invitados registrados.', who: 'Parejas, familias y primeros compradores', projects: ['serraclara', 'alsacia', 'pinar24'], brands: 'Bésame o Tropicana convocan al aire, transmiten fragmentos y publican el contenido.', goal: 'Que la audiencia conozca el proyecto en persona, con un recuerdo emocional.' },
     { kind: 'foro', title: 'Foros empresariales', img: 'assets/p/cemsa-t6amen.jpg', ref: 'Montaje conceptual sobre un render de la Torre T6', what: 'Una conversación de alto nivel sobre sedes, ciudad y negocios, con empresarios, gerentes y voceros de CP.', who: 'Empresarios, directivos y tomadores de decisión', projects: ['cemsa', 'oficinas'], brands: 'Caracol Radio modera, transmite y convierte el foro en contenido editorial.', goal: 'Relación con decisores y citas comerciales calificadas.' },
-    { title: 'Encuentros exclusivos para proyectos premium', img: 'assets/p/robledales-r2.jpg', ref: 'Render: club house de Robledales Reservado', what: 'Encuentros privados con invitados estratégicos, contenido especializado y recorrido guiado.', who: 'Compradores premium e inversionistas', projects: ['robledales', 'alto-valor'], brands: 'Caracol Radio con contenido editorial; la invitación es privada.', goal: 'Visitas calificadas y conversación de alto nivel.' },
+    { title: 'Encuentros privados en Robledales Reservado', img: 'assets/p/robledales-r2.jpg', ref: 'Render: club house de Robledales Reservado', what: 'Encuentros privados con invitados estratégicos, contenido especializado y recorrido guiado.', who: 'Compradores de alto patrimonio e inversionistas', projects: ['robledales'], brands: 'Caracol Radio con contenido editorial; la invitación es privada.', goal: 'Visitas calificadas y conversación de alto nivel.' },
     { title: 'Activaciones en ferias inmobiliarias', img: 'assets/r26/feria-stand.jpg', ref: 'Referencia: stand en Vive Expo 2026', what: 'El stand se vuelve estudio: contenido en vivo, juego digital, registro con QR y talentos invitados.', who: 'Visitantes de ferias, de todos los públicos', projects: ['pinar24', 'alsacia', 'boaterra'], brands: 'Las emisoras afines a cada proyecto transmiten y llevan talentos al stand.', goal: 'Registro de interesados conectado con el equipo comercial.' },
     { title: 'Experiencias de marca en los proyectos', img: 'assets/p/boaterra-cinema.jpg', ref: 'Render: teatrino de Boaterra Zelva', what: 'Un estreno en el teatrino, una clase en la terraza o un reto deportivo: el espacio del proyecto es el lugar del plan.', who: 'Audiencias de cada emisora, según el proyecto', projects: ['boaterra', 'robledales', 'alsacia'], brands: 'Radioacktiva, Los40 o Bésame convocan y cuentan la experiencia.', goal: 'Que la gente use el espacio antes de decidir vivir en él.' }
   ],
@@ -610,7 +608,7 @@ window.CP_DATA = {
     { m: 'Septiembre', audience: 'Visitantes de ferias', project: 'portafolio', territory: 'Evento', idea: 'La feria como estudio: contenido en vivo, juego y registro con QR.', format: 'Experiencia en feria inmobiliaria', channel: 'Caracol Radio · Tropicana · Los40', objective: 'Captar interesados en temporada de ferias.', activation: 'Stand con talentos y juego digital' },
     { m: 'Octubre', audience: 'Inversionistas', project: 'rocca', territory: 'Contenido', idea: 'Hablemos de inversión: ubicación, atributos y potencial.', format: 'Conversación con talento + podcast', channel: 'Caracol Radio', objective: 'Llegar a inversionistas.', activation: 'Sesión de preguntas con voceros de CP' },
     { m: 'Noviembre', audience: 'Empresarios y emprendedores', project: 'oficinas', territory: 'Contenido', idea: 'Donde crecen los negocios: empresarios en la terraza panorámica.', format: 'Sección Prime + entrevistas', channel: 'Caracol Radio', objective: 'Conectar con empresarios y emprendedores.', activation: 'Visitas guiadas a la sala de ventas' },
-    { m: 'Diciembre', audience: 'Compradores premium e inversionistas', project: 'alto-valor', territory: 'Experiencia', idea: 'Lanzamiento privado del proyecto de alto valor.', format: 'Experiencia exclusiva + contenido editorial', channel: 'Caracol Radio', objective: 'Abrir la conversación con los primeros compradores.', activation: 'Encuentro privado por invitación' }
+    { m: 'Diciembre', audience: 'Compradores de alto patrimonio', project: 'robledales', territory: 'Evento', idea: 'Navidad en reserva: un íntimo de fin de año para invitados en el club house.', format: 'Íntimo musical + contenido editorial', channel: 'Caracol Radio · Bésame', objective: 'Cerrar el año con citas calificadas.', activation: 'Encuentro privado por invitación' }
   ],
 
   /* Embudo (Sección 6) */
