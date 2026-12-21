@@ -166,6 +166,7 @@ function fitRows(pid, light) {
 const reachMin = (seg, ids) => ids.reduce((m, id) => unum(TB[id][seg].u) > unum(TB[m][seg].u) ? id : m, ids[0]);
 {
   const segHtml = (k) => {
+    const dk = true;
     const S = T.seg[k], lead = TB[S.lead][k];
     const rows = [...T.brands].sort((x, y) => y[k].a - x[k].a);
     const umax = Math.max(...T.brands.map(b => unum(b[k].u)));
@@ -174,11 +175,11 @@ const reachMin = (seg, ids) => ids.reduce((m, id) => unum(TB[id][seg].u) > unum(
     return `<div class="seg ${k === 'VIS' ? '' : 'nv'}">
       <div class="sh"><h3>${esc(S.name)}</h3><div class="pj">${S.projects.map(p => `<span>${esc(PJ[p].name)}</span>`).join('')}</div></div>
       <div class="uni2"><b>${esc(S.u)} mil</b><span>personas interesadas en comprar ${k === 'VIS' ? 'vivienda VIS' : 'vivienda No VIS'}</span></div>
-      <div class="hero2"><span class="big">${lead.a}</span><img src="${blogo(S.lead, k !== 'VIS')}" alt="${esc(TB[S.lead].name)}">
+      <div class="hero2"><span class="big">${lead.a}</span><img src="${blogo(S.lead, true)}" alt="${esc(TB[S.lead].name)}">
         <p>${k === 'VIS' ? 'La afinidad más alta del segmento: 11 puntos sobre el promedio del target.' : 'Afinidad 123: 23 puntos sobre el promedio del target, con una audiencia amplia del segmento.'}</p></div>
       <div class="bhead"><span></span><span>Afinidad</span><span>Alcance potencial</span></div>
       <div class="bars">${rows.map(b => { const d = b[k], cls = b.id === S.lead ? 'lead' : (alts.includes(b.id) ? 'alt' : '');
-        return `<div class="bar ${cls}"><img src="${blogo(b.id, k !== 'VIS')}" alt="${esc(b.name)}">
+        return `<div class="bar ${cls}"><img src="${blogo(b.id, true)}" alt="${esc(b.name)}">
           <span class="tr"><i style="width:${(d.a / 130 * 100).toFixed(1)}%"></i><em style="left:${(100 / 130 * 100).toFixed(1)}%"></em></span><span class="v">${d.a}${small(d.m)}</span>
           <span class="tr ru"><i style="width:${(unum(d.u) / umax * 100).toFixed(1)}%"></i></span><span class="v vu">${esc(d.u)}<small> mil</small></span></div>`; }).join('')}</div>
       <div class="reachbox"><small>Alcance potencial de nuestro ecosistema en este segmento</small>
@@ -189,36 +190,12 @@ const reachMin = (seg, ids) => ids.reduce((m, id) => unum(TB[id][seg].u) > unum(
   $('#segs').innerHTML = segHtml('VIS') + segHtml('NoVIS');
   $('#dnote').textContent = `Fuente: ${T.source}. Target total: ${T.total.u} mil personas (muestra ${T.total.m.toLocaleString('es-CO')}). Afinidad: índice frente al promedio del target (100); un valor mayor indica mayor concentración relativa del perfil en la audiencia de la marca, no intención efectiva de compra. Alcance potencial: universo proyectado (000) de personas del segmento en la audiencia de cada marca; las audiencias se cruzan, por eso no se suman. * Muestra menor a 50 casos: leer con cautela.`;
 
-  /* parejas recomendadas */
-  const pair = (k) => {
-    const S = T.seg[k], id = S.lead, d = TB[id][k], vis = k === 'VIS';
-    const pts = vis
-      ? ['La afinidad más alta con quienes buscan vivienda VIS.', 'Un tono cercano para contar el primer lugar propio.']
-      : ['La segunda audiencia No VIS más grande de nuestras marcas, con afinidad 123.', `También acompaña el segmento VIS (afinidad ${TB.besame.VIS.a}, ${TB.besame.VIS.u} mil personas): la marca que une los dos perfiles.`];
-    const comp = vis ? `Complementa: Los40 (afinidad ${TB.los40.VIS.a}, ${TB.los40.VIS.u} mil personas).` : `Complementan: Radioacktiva (afinidad ${TB.radioacktiva.NoVIS.a}*, ${TB.radioacktiva.NoVIS.u} mil) y Caracol Radio (afinidad ${TB.caracol.NoVIS.a}, la audiencia No VIS más grande: ${TB.caracol.NoVIS.u} mil).`;
-    return `<div class="pair ${vis ? 'vis' : 'nvis'}"><div class="ptop"><img src="${blogo(id, true)}" alt="${esc(TB[id].name)}"><span class="arr2">→</span><b>${esc(S.name)}</b></div>
-      <div class="nums2"><div><b>${d.a}</b><span>de afinidad frente a un promedio de 100</span></div><div><b>${esc(d.u)}<small> mil</small></b><span>personas interesadas en ${vis ? 'vivienda VIS' : 'vivienda No VIS'} en su audiencia</span></div></div>
-      <ul>${pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
-      <div class="thumbs2">${S.projects.map(p => `<button data-mp="${p}"><img src="${esc(PJ[p].render)}" alt="">${esc(PJ[p].name)}</button>`).join('')}</div>
-      <p class="comp">${esc(comp)}</p></div>`;
-  };
-  $('#pairs').innerHTML = pair('VIS') + pair('NoVIS');
   /* alcance potencial por proyecto */
   const umaxAll = Math.max(...T.brands.map(b => Math.max(unum(b.VIS.u), unum(b.NoVIS.u))));
   $('#reach').innerHTML = D.PROJECTS.filter(p => T.seg[D.FIT[p.id].seg]).map(p => { const f = D.FIT[p.id], ids = f.brands.map(b => b[0]), top = reachMin(f.seg, ids);
     return `<div class="rrow"><div class="rp"><img src="${esc(p.render)}" alt=""><div><b>${esc(p.name)}</b><small>${segName(f.seg)}</small></div></div>
       <div class="rb">${ids.map((id, i) => { const d = TB[id][f.seg]; return `<div class="${i ? '' : 'lead'}"><img src="${blogo(id, true)}" alt="${esc(TB[id].name)}"><span class="tr"><i style="width:${(unum(d.u) / umaxAll * 100).toFixed(1)}%"></i></span><b>${esc(d.u)} mil</b></div>`; }).join('')}</div>
       <div class="rt"><small>Alcance potencial: al menos</small><b>${esc(TB[top][f.seg].u)} mil</b><span>personas del segmento</span></div></div>`; }).join('');
-  let mp = 'pinar24';
-  const setMp = id => {
-    mp = id; const p = PJ[id], f = D.FIT[id];
-    $$('#mSel button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
-    $('#mFit').innerHTML = `<div class="mimg"><img src="${esc(p.render)}" alt="${esc(p.name)}" ${imgFallback}><span class="tg">${segName(f.seg)}</span><span class="nm">${esc(p.name)}<br><small style="font:400 16px var(--disp)">“${esc(p.tagline)}”</small></span></div><div class="mrows">${fitRows(id)}</div>`;
-  };
-  $('#mSel').innerHTML = D.PROJECTS.map(p => `<button data-id="${p.id}">${esc(p.name)}</button>`).join('');
-  $('#mSel').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMp(b.dataset.id); });
-  $('#pairs').addEventListener('click', e => { const b = e.target.closest('[data-mp]'); if (b) { setMp(b.dataset.mp); $('#mFit').scrollIntoView({ behavior: 'smooth', block: 'center' }); } });
-  setMp('pinar24');
   $('#pvl').innerHTML = D.VALUE.map(([t, x]) => `<div><b>${esc(t)}</b><p>${esc(x)}</p></div>`).join('');
 }
 
@@ -311,7 +288,7 @@ const HIGH = D.HIGH;
   const zl = (x, y, t) => { const q = P(x, y, 0); return `<text x="${q[0]}" y="${q[1]}" class="zl" text-anchor="middle">${t}</text>`; };
   const labels = zl(14.2, 18.4, 'Ciudad Empresarial') + zl(16.4, 9.6, 'Universo Boaterra');
   $('#pcity').innerHTML = `<svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" role="group" aria-label="Ciudad con los universos de Construcciones Planificadas">${groundGrid(P, N, 1, 'rgba(239,228,213,.07)')}${roadSvg}${items.map(i => i.html).join('')}${labels}</svg>`;
-  const UL = { residencial: 'Residencial', premium: 'Premium', empresarial: 'Empresarial' };
+  var UL = { residencial: 'Residencial', premium: 'Premium', empresarial: 'Empresarial' };
   $('#plist').innerHTML = D.PROJECTS.map(p => `<button data-id="${p.id}" data-u="${p.universe}" style="--c:${p.color}"><i></i>${esc(p.name)}</button>`).join('') + `<button data-id="${HIGH.id}" data-u="premium" style="--c:#B8963E" class="hvb"><i></i>${esc(HIGH.name)} <small>por confirmar</small></button>`;
   $('#pcity').insertAdjacentHTML('beforeend', '<div class="pv" id="pv" aria-hidden="true"></div>');
   const svg = $('#pcity svg'), pv = $('#pv');
@@ -333,12 +310,12 @@ const HIGH = D.HIGH;
     $$('#ufilter button').forEach(x => x.classList.toggle('on', x === b));
     $$('.pb, #plist button').forEach(x => x.classList.toggle('dim', u !== 'all' && x.dataset.u !== u));
   });
-  $('#uni').innerHTML = D.PROJECTS.map(p => `<article class="u" style="--c:${p.color}"><img src="${esc(p.render)}" alt="${esc(p.name)}" loading="lazy" ${imgFallback}>
-    <div class="ut"><small>${esc(UL[p.universe])} · ${esc(p.zone)} · ${esc(p.stage)}</small><h3>${esc(p.name)}</h3><p>“${esc(p.tagline)}”</p>
-    <div class="uf">${p.figures.slice(0, 3).map(f => `<span><b>${esc(f[0])}</b>${esc(f[1])}</span>`).join('')}</div>
-    <div class="ublogos"><small>Medios afines:</small>${D.FIT[p.id].brands.map(b => blogoHtml(b[0], true)).join('')}</div>
-    <button class="btn" data-open="${p.id}">Entrar al proyecto <span class="arr">→</span></button></div></article>`).join('');
-  $('#uni').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openSheet(b.dataset.open, b); });
+  $('#uni').innerHTML = D.PROJECTS.map((p, i) => `<article class="u" style="--c:${p.color}"><img src="${esc(p.render)}" alt="${esc(p.name)}" loading="lazy" ${imgFallback}>
+    <div class="ut"><small>${String(i + 1).padStart(2, '0')} · ${esc(p.name)} · ${esc(UL[p.universe])}</small><h3>${esc(p.read.terr)}</h3><p>${esc(p.read.terrLine)}</p>
+    <div class="uread"><span><small>Público</small>${esc(p.read.pub)}</span><span><small>Motivación</small>${esc(p.read.motive)}</span></div>
+    <button class="btn" data-open="${p.id}">Ver nuestra lectura <span class="arr">→</span></button></div></article>`).join('') +
+    `<article class="u uhv" style="--c:#B8963E"><div class="hvbig">?</div><div class="ut"><small>09 · Proyecto de alto valor · por confirmar</small><h3>Una narrativa propia</h3><p>${esc(HIGH.lead)}</p><button class="btn" data-high="1">Ver la estrategia <span class="arr">→</span></button></div></article>`;
+  $('#uni').addEventListener('click', e => { const h = e.target.closest('[data-high]'); if (h) return openHigh(h); const b = e.target.closest('[data-open]'); if (b) openSheet(b.dataset.open, b); });
   const uniStep = d => { const u = $('#uni'); u.scrollBy({ left: d * (u.querySelector('.u').offsetWidth + 16), behavior: 'smooth' }); };
   $('#uniPrev').onclick = () => uniStep(-1); $('#uniNext').onclick = () => uniStep(1);
   $$('#plist button').forEach(b => {
@@ -377,7 +354,7 @@ const sheet = $('#sheet');
 let sheetFrom = null, sheetId = null;
 const pinSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
 const nf = v => Number(v).toLocaleString('es-CO', { maximumFractionDigits: 2 });
-const TABS = [['estrategia', 'Estrategia'], ['proyecto', 'El proyecto'], ['marcas', 'Medios afines'], ['tipologias', 'Tipologías'], ['zonas', 'Zonas comunes'], ['entorno', 'Entorno'], ['idea', 'Idea narrativa']];
+const TABS = [['estrategia', 'Nuestra lectura'], ['marcas', 'Medios afines'], ['proyecto', 'Ficha'], ['tipologias', 'Tipologías']];
 let sh = { img: 0, tab: 'estrategia', plan: null };
 function openSheet(id, from) {
   const p = PJ[id]; if (!p) return;
@@ -432,17 +409,10 @@ function renderPane() {
     <dl>${p.facts.map(f => `<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')}</dl>
     <div class="links">${p.links.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join('')}</div>`;
   if (sh.tab === 'estrategia') {
-    const pubs = D.PUBLICS.filter(u => u.projects.includes(p.id)), f = D.FIT[p.id];
-    const ex = D.EXPERIENCES.filter(x => x.projects.includes(p.id))[0];
-    h = `${p.check ? `<p class="chk">${esc(p.check)}</p>` : ''}
-    <div class="strat">
-      <div><small>Públicos con afinidad · por validar</small><div class="amen">${pubs.map(u => `<span>${esc(u.name)}</span>`).join('') || '<span>Por definir</span>'}</div></div>
-      <div><small>Necesidad que conecta</small><p>${esc(p.motive)}</p></div>
-      <div><small>Atributos principales</small><p>${p.figures.map(x => `<b>${esc(x[0])}</b> ${esc(x[1])}`).join(' · ')}</p></div>
-      <div><small>Enfoque de comunicación</small><p>${esc(pubs[0] ? pubs[0].focus : '')} ${esc(p.story.title)}: ${esc(p.story.text)}</p></div>
-      <div><small>Medios con mayor afinidad · recomendación inicial</small><div class="smed">${f.brands.map((b, i) => `<span class="${i ? '' : 'lead'}">${blogoHtml(b[0], false)}${i ? '' : '<em>líder</em>'}</span>`).join('')}</div></div>
-      <div><small>Experiencia que podríamos desarrollar</small><p>${ex ? `<b>${esc(ex.title)}.</b> ${esc(ex.what)}` : esc(p.story.text)}</p></div>
-    </div>`;
+    const r = p.read;
+    const rows = [['Universo y atributos diferenciales', `<b>${esc(UL[p.universe])}.</b> ${esc(r.attr)}`], ['Público con el que podría conectar', esc(r.pub)], ['Motivación que podemos trabajar', esc(r.motive)], ['Territorio narrativo que proponemos', `<b class="tnar">${esc(r.terr)}</b>${esc(r.terrLine)}`], ['Oportunidad que vemos desde Prisa Media', esc(r.opp)]];
+    h = `${p.check ? `<p class="chk">${esc(p.check)}</p>` : ''}<ol class="read">${rows.map(([k, v], j) => `<li><span>${j + 1}</span><div><small>${k}</small><p>${v}</p></div></li>`).join('')}</ol>
+      <p class="note">Lectura estratégica para construir juntos: públicos y medios por validar con la información comercial.</p>`;
   }
   if (sh.tab === 'marcas') { const f = D.FIT[p.id], S = T.seg[f.seg] || { name: 'Público empresarial', u: '' }; h = `<p class="diff">${S.u ? `${esc(S.name)}: ${esc(S.u)} mil personas interesadas en Bogotá-Cundinamarca. Estas son las marcas de Prisa Media con las que más conecta.` : 'Para proyectos empresariales y públicos de alto nivel, Caracol Radio es más pertinente que las emisoras musicales.'}</p><div class="mrows sheetfit">${fitRows(p.id, true)}</div><p class="src">${esc(T.source)}. Afinidad 100 = promedio del target; no equivale a alcance. * Muestra menor a 50 casos.</p>`; }
   if (sh.tab === 'tipologias') {
@@ -484,10 +454,11 @@ function closeSheet() {
 /* ================= Capítulo 1: lo que construimos juntos ================= */
 {
   const R = D.RECAP;
-  $('#restats').innerHTML = R.stats.map(x => x.value
-    ? `<div class="rs"><b>${esc(x.value)}</b><span>${esc(x.label)}</span><small>${esc(x.unit)} · ${esc(x.period)} · Fuente: ${esc(x.source)}</small></div>`
-    : `<div class="rs nov"><b>—</b><span>${esc(x.label)}</span><small>${esc(x.unit)} · ${esc(x.period)} · Dato por validar</small></div>`).join('');
+  $('#rescope').innerHTML = R.scope.map(x => `<div class="rsc"><b>${esc(x.value)}</b><span>${esc(x.label)}</span><small>Fuente: ${esc(x.source)}</small></div>`).join('') +
+    `<div class="rsc st"><div class="stl">${R.stations.map(id => `<img src="${blogo(id, true)}" alt="${esc(BNAME(id))}">`).join('')}</div><span>Emisoras que participaron</span><small>${esc(R.stationsNote)}</small></div>`;
   $('#reformats').innerHTML = '<small>Lo que hicimos</small>' + R.formats.map(f => `<span>${esc(f)}</span>`).join('');
+  $('#fams').innerHTML = R.families.map((f, i) => `<div class="fam"><small>${String(i + 1).padStart(2, '0')}</small><h4>${esc(f.name)}</h4>
+    ${f.items.length ? f.items.map(x => `<div class="fv"><b>${esc(x.value)}</b><span>${esc(x.label)}</span><em>${esc(x.period)} · Fuente: ${esc(x.source)}</em></div>`).join('') : `<div class="fv nov"><b>—</b><span>${esc(f.hint)}</span><em>Dato por cargar con su fuente</em></div>`}</div>`).join('');
   $('#retl').innerHTML = R.hitos.map((x, i) => `<article class="hito ${x.vertical ? 'v' : ''}">
       <button class="hm" data-h="${i}" aria-label="Ver ${esc(x.title)}">${x.media === 'video' ? `<img src="${asset(x.poster)}" alt=""><span class="play">▶</span>` : `<img src="${asset(x.src)}" alt="">`}</button>
       <div class="ht"><div class="hb">${x.brand ? blogoHtml(x.brand, true) : ''}<span>${esc(x.type)}</span></div><b>${esc(x.title)}</b><p>${esc(x.text)}</p><small>${esc(x.date)}</small></div></article>`).join('');
@@ -503,51 +474,63 @@ function closeSheet() {
   lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.lbx')) closeLb(); });
 }
 
-/* ================= Capítulo 2: una fórmula vs. una manera por proyecto ================= */
+/* ================= Acto 2: no todos buscan lo mismo ================= */
 {
-  const fmt27 = { serraclara: 'Íntimo en el teatrino', robledales: 'Experiencia privada', pinar24: 'Reto con talentos', boaterra: 'Reto en bicicleta', alsacia: 'Lifestyle con talento', rocca: 'Conversación de inversión', oficinas: 'Entrevistas de negocios', cemsa: 'Foro empresarial' };
-  const set = m => {
-    $$('#optog button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
-    $('#opgrid').className = 'opgrid ' + (m === '2026' ? 'same' : 'diff');
-    $('#opgrid').innerHTML = D.PROJECTS.map(p => { const lb = D.FIT[p.id].brands[0][0];
-      return `<div class="opc" style="--c:${p.color}"><img src="${esc(p.render)}" alt=""><div><b>${esc(p.name)}</b><span>${m === '2026' ? 'Cuña + remoto + video' : esc(fmt27[p.id])}</span>${m === '2026' ? '' : `<em>${blogoHtml(lb, true)}</em>`}</div></div>`; }).join('');
-  };
-  $('#optog').addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(b.dataset.m); });
-  set('2026');
+  const V = [['Quiero mi propio espacio.', 'Alguien que quiere independizarse', 'pinar24', 'habitacion'], ['Queremos nuestra primera casa.', 'Una pareja que va a comprar vivienda', 'alsacia', 'verde'], ['Busco una buena oportunidad.', 'Un inversionista que evalúa', 'rocca', 'aerea26'], ['Quiero algo a la altura de lo que he construido.', 'Quien busca una propiedad premium', 'robledales', 'r3'], ['Mi empresa necesita crecer.', 'Un empresario que busca instalaciones', 'oficinas', 'juntas'], ['Tenemos que decidir nuestra próxima sede.', 'Un gerente en una decisión corporativa', 'cemsa', 't6interior']];
+  $('#voices').innerHTML = V.map(([q, w, id, k], i) => `<figure class="vc" style="--i:${i}"><img src="${pimg(PJ[id], k)}" alt="" loading="lazy"><figcaption><q>${esc(q)}</q><span>${esc(w)}</span></figcaption></figure>`).join('');
+  let vi = 0; const vs = () => $$('#voices .vc').forEach((f, i) => f.classList.toggle('on', i === vi));
+  vs(); setInterval(() => { vi = (vi + 1) % V.length; vs(); }, 2600);
+  $('#voices').addEventListener('mouseover', e => { const f = e.target.closest('.vc'); if (f) { vi = +f.style.getPropertyValue('--i'); vs(); } });
 }
+makeCity($('#premCity'), { seed: 9, n: 13, base: '#262022', redP: .1, win: .45, grid: 'rgba(255,255,255,.06)' });
 
-/* ================= Capítulo 4: públicos ================= */
+/* ================= Acto 4: mapa de públicos sobre la ciudad ================= */
 {
   const P = D.PUBLICS;
   const pname2 = id => id === 'alto-valor' ? 'Proyecto de alto valor' : (PJ[id] ? PJ[id].name : id);
   $('#pubs').innerHTML = P.map((u, i) => `<button data-i="${i}"><img src="${pimg(PJ[u.img[0]], u.img[1])}" alt=""><span>${esc(u.name)}</span></button>`).join('');
+  let cur = -1;
   const set = i => {
-    const u = P[i];
-    $$('#pubs button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
-    $('#pubcard').innerHTML = `<div class="pci"><img src="${pimg(PJ[u.img[0]], u.img[1])}" alt=""><h3>${esc(u.name)}</h3></div>
-      <div class="pcb">
-        <div><small>Qué busca</small><p class="big">${esc(u.need)}</p></div>
-        <div><small>Qué valora</small><div class="amen">${u.values.map(v => `<span>${esc(v)}</span>`).join('')}</div></div>
-        <div><small>Enfoque de comunicación</small><p>${esc(u.focus)}</p></div>
-        <div><small>Medios afines · criterio inicial</small><div class="smed">${u.media.map(m => blogoHtml(m, false)).join('')}</div></div>
-        <div><small>Formatos</small><p>${esc(u.formats)}</p></div>
-        <div><small>Proyectos con posible afinidad · por validar</small><div class="pjl">${u.projects.map(p => `<button data-pj="${p}">${esc(pname2(p))} →</button>`).join('')}</div></div>
-      </div>`;
+    cur = cur === i ? -1 : i;
+    $$('#pubs button').forEach(b => b.classList.toggle('on', +b.dataset.i === cur));
+    $$('#ufilter button').forEach(x => x.classList.toggle('on', x.dataset.u === 'all' && cur < 0));
+    if (cur < 0) { $$('.pb, #plist button').forEach(x => x.classList.remove('dim')); $('#publine').innerHTML = '<p class="ph">Seleccione un público para ver en la ciudad los proyectos con los que podría conectar.</p>'; return; }
+    const u = P[cur];
+    $$('.pb, #plist button').forEach(x => x.classList.toggle('dim', !u.projects.includes(x.dataset.id)));
+    $('#publine').innerHTML = `<div><small>Qué busca</small><p class="big">${esc(u.need)}</p></div>
+      <div><small>Qué valora</small><div class="amen">${u.values.map(v => `<span>${esc(v)}</span>`).join('')}</div></div>
+      <div><small>Proyectos con posible afinidad · por validar</small><div class="pjl">${u.projects.map(p => `<button data-pj="${p}">${esc(pname2(p))} →</button>`).join('')}</div></div>`;
   };
   $('#pubs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(+b.dataset.i); });
-  $('#pubcard').addEventListener('click', e => { const b = e.target.closest('[data-pj]'); if (b) { const id = b.dataset.pj; id === 'alto-valor' ? openHigh(b) : openSheet(id, b); } });
+  $('#publine').addEventListener('click', e => { const b = e.target.closest('[data-pj]'); if (b) { const id = b.dataset.pj; id === 'alto-valor' ? openHigh(b) : openSheet(id, b); } });
+  $('#ufilter').addEventListener('click', () => { cur = -1; $$('#pubs button').forEach(b => b.classList.remove('on')); });
+  set(-1); cur = -1;
+}
+
+/* ================= Criterio de medios: público → motivación → proyecto → medio → formato ================= */
+{
+  const P = D.PUBLICS;
+  const pname2 = id => id === 'alto-valor' ? 'Proyecto de alto valor' : (PJ[id] ? PJ[id].name : id);
+  const aff = (id, u) => { const seg = u.projects.map(p => D.FIT[p] && D.FIT[p].seg).find(x => x === 'VIS' || x === 'NoVIS'); const d = TB[id] && seg && TB[id][seg]; return d ? `<em>Afinidad ${seg === 'VIS' ? 'VIS' : 'No VIS'} ${d.a}${small(d.m)}</em>` : `<em>Criterio editorial</em>`; };
+  $('#conv').innerHTML = `<div class="cvp" id="cvp">${P.map((u, i) => `<button data-i="${i}">${esc(u.name)}</button>`).join('')}</div><div class="cvf" id="cvf"></div>`;
+  const set = i => { const u = P[i];
+    $$('#cvp button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+    $('#cvf').innerHTML = [['Público', `<b>${esc(u.name)}</b>`], ['Motivación', esc(u.need)], ['Proyecto o universo', u.projects.map(p => `<span class="cpj" style="--c:${pcolor(p)}">${esc(pname2(p))}</span>`).join('')], ['Medio con afinidad potencial', u.media.map(m => `<span class="cmd">${blogoHtml(m, true)}${aff(m, u)}</span>`).join('')], ['Formato recomendado', esc(u.formats)]]
+      .map(([k, v], j) => `<div class="cvs" style="--j:${j}"><small>${j + 1} · ${k}</small><div>${v}</div></div>`).join('<i class="cva">→</i>');
+  };
+  $('#cvp').addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(+b.dataset.i); });
   set(0);
 }
 
 /* ================= Capítulo 4: criterios y matriz editable de medios ================= */
 {
   $('#crit').innerHTML = D.CRITERIA.map(([t, x]) => `<div><b>${esc(t)}</b><span>${esc(x)}</span></div>`).join('');
-  const COLS = ['caracol', 'besame', 'tropicana', 'los40', 'radioacktiva', 'estereo'];
+  const COLS = ['caracol', 'besame', 'tropicana', 'los40', 'radioacktiva'];
   const ROWS = [...D.PROJECTS.map(p => [p.id, p.name, p.universe]), ['alto-valor', 'Proyecto de alto valor', 'premium']];
   const base = () => { const m = {}; ROWS.forEach(([id]) => { m[id] = {}; const f = D.FIT[id]; COLS.forEach(c => { m[id][c] = 0; });
-    if (f) f.brands.forEach(([b], i) => { m[id][b] = b === 'estereo' ? 3 : (i ? 1 : 2); });
-    else { m[id].caracol = 2; m[id].estereo = 3; } }); return m; };
-  const KEY = 'cpx-matriz-v1';
+    if (f) f.brands.forEach(([b], i) => { m[id][b] = i ? 1 : 2; });
+    else { m[id].caracol = 2; m[id].besame = 3; } }); return m; };
+  const KEY = 'cpx-matriz-v2';
   let M = base();
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.pinar24) M = s; } catch (e) {}
   const LBL = ['—', 'Complementa', 'Líder', 'Por confirmar'];
@@ -562,7 +545,7 @@ function closeSheet() {
 /* ================= Capítulo 5: así lo vamos a hacer ================= */
 {
   const av = $('#avenue');
-  av.insertAdjacentHTML('beforeend', D.TERRITORIES.map((t, i) => `<button data-i="${i}" data-go="${t.id}"><b><small>${'ABCD'[i]}</small> ${esc(t.name)}</b><span>${esc(t.verb)}</span></button>`).join(''));
+  av.insertAdjacentHTML('beforeend', D.TERRITORIES.map((t, i) => `<button data-i="${i}" data-go="${t.id}"><b><small>Línea ${i + 1}</small> ${esc(t.name)}</b><span>${esc(t.verb)}</span></button>`).join(''));
   av.addEventListener('mouseover', e => { const b = e.target.closest('button'); if (!b) return; $$('#avenue button').forEach(x => x.classList.toggle('on', x === b)); $('#runner').style.width = `calc(${b.dataset.i * 25}% + 8px)`; });
   /* talentos */
   const TT = D.TALENTS;
@@ -584,9 +567,18 @@ function closeSheet() {
   $('#ideas').addEventListener('click', e => { const b = e.target.closest('[data-demo-go]'); if (b) { showDemo(b.dataset.demoGo); go('showroom'); } });
   /* experiencias */
   const pn = id => id === 'alto-valor' ? 'Proyecto de alto valor' : PJ[id].name;
-  $('#exps').innerHTML = D.EXPERIENCES.map(x => `<article class="exp"><div class="ei"><img src="${asset(x.img)}" alt=""><span>${esc(x.ref)}</span></div>
+  const vis = x => x.kind === 'intimo'
+    ? `<div class="ei mont intimo"><img src="${asset(x.img)}" alt=""><div class="glow"></div>
+        <svg class="mstage" viewBox="0 0 400 260" aria-hidden="true"><ellipse cx="200" cy="238" rx="150" ry="16" fill="rgba(255,210,150,.18)"/><g fill="#141313"><circle cx="200" cy="112" r="15"/><path d="M178 130q22-10 44 0l8 72h-60z"/><rect x="226" y="96" width="3" height="110"/><circle cx="227.5" cy="94" r="5"/>${[60, 110, 160, 240, 290, 340].map((x, j) => `<circle cx="${x}" cy="${222 - (j % 2) * 4}" r="${12 - (j % 3)}"/><path d="M${x - 18} ${262}q18-34 36 0z"/>`).join('')}</g></svg>
+        <div class="mtag"><img src="${blogo('besame', true)}" alt="Bésame"><span>Íntimo en sala de ventas · artista por confirmar</span></div><span class="eref">${esc(x.ref)}</span></div>`
+    : x.kind === 'foro'
+    ? `<div class="ei mont foro"><img src="${asset(x.img)}" alt=""><div class="fshade"></div>
+        <svg class="mstage" viewBox="0 0 400 260" aria-hidden="true"><g fill="rgba(10,14,22,.92)">${[130, 200, 270].map(x => `<circle cx="${x}" cy="150" r="12"/><path d="M${x - 18} 196q18-40 36 0z"/><rect x="${x - 22}" y="196" width="44" height="6" rx="2"/>`).join('')}</g><rect x="96" y="204" width="208" height="3" fill="#C9A45C"/></svg>
+        <div class="lower"><img src="${blogo('caracol', true)}" alt="Caracol Radio"><div><b>Foro Ciudad Empresarial</b><span>El futuro de las sedes corporativas · propuesta</span></div></div><span class="eref">${esc(x.ref)}</span></div>`
+    : `<div class="ei"><img src="${asset(x.img)}" alt=""><span>${esc(x.ref)}</span></div>`;
+  $('#exps').innerHTML = D.EXPERIENCES.map(x => `<article class="exp ${x.kind ? 'feat ' + x.kind : ''}">${vis(x)}
     <div class="eb"><h3>${esc(x.title)}</h3>
-    <dl><dt>Qué haríamos</dt><dd>${esc(x.what)}</dd><dt>Para quién</dt><dd>${esc(x.who)}</dd><dt>Proyectos afines</dt><dd>${x.projects.map(pn).map(esc).join(' · ')}</dd><dt>Objetivo</dt><dd>${esc(x.goal)}</dd></dl></div></article>`).join('');
+    <dl><dt>Qué sucede</dt><dd>${esc(x.what)}</dd><dt>Para quién</dt><dd>${esc(x.who)}</dd><dt>Proyectos afines</dt><dd>${x.projects.map(pn).map(esc).join(' · ')}</dd><dt>Cómo participa Prisa Media</dt><dd>${esc(x.brands)}</dd><dt>Qué buscamos</dt><dd>${esc(x.goal)}</dd></dl></div></article>`).join('');
 }
 
 /* ================= Showroom ================= */
@@ -848,7 +840,7 @@ $('#mtabs').addEventListener('click', e => {
 }
 
 /* ================= 12 meses ================= */
-const KEY = 'cpx-meses-v2';
+const KEY = 'cpx-meses-v3';
 let MONTHS = D.MONTHS.map(m => ({ ...m }));
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(s) && s.length === 12) MONTHS = s; } catch (e) {}
 const TH = { Contenido: 40, Digital: 54, Experiencia: 70, Evento: 86 };
@@ -868,9 +860,10 @@ function renderMonth() {
       <p class="tt">Tipo de acción: <b>${esc(m.territory)}</b></p></div>
     <div class="body">
       <div class="idea"><h5>Idea o formato propuesto</h5><p>${esc(m.idea)}</p><p class="fmt">${esc(m.format)}</p></div>
+      <div><h5>Público</h5><p>${esc(m.audience || '')}</p></div>
       <div><h5>Medio o talento potencial</h5><p>${esc(m.channel)}</p>${chLogos(m.channel)}</div>
       <div><h5>Objetivo de comunicación</h5><p>${esc(m.objective)}</p></div>
-      <div style="grid-column:1/-1"><h5>Posible experiencia</h5><p>${esc(m.activation)}</p></div>
+      <div><h5>Experiencia recomendada</h5><p>${esc(m.activation)}</p></div>
     </div>`;
 }
 const setMonth = i => { curM = i; renderTrack(); renderMonth(); };
@@ -881,7 +874,7 @@ $('#track').addEventListener('keydown', e => {
 setMonth(0);
 
 /* Editor */
-const FIELDS = [['idea', 'Idea'], ['format', 'Formato propuesto'], ['channel', 'Medio o talento potencial'], ['objective', 'Objetivo de comunicación'], ['activation', 'Posible experiencia']];
+const FIELDS = [['audience', 'Público'], ['idea', 'Idea'], ['format', 'Formato propuesto'], ['channel', 'Medio o talento potencial'], ['objective', 'Objetivo de comunicación'], ['activation', 'Posible experiencia']];
 const ed = $('#ed');
 function openEd() {
   const m = MONTHS[curM];
@@ -956,9 +949,9 @@ const secs = $$('main > section');
 secs.forEach(s => { const k = s.querySelector('.kicker b'); if (k && s.dataset.cap) k.textContent = s.dataset.cap; });
 let curS = 0;
 $('#dots').innerHTML = secs.map((s, i) => `<button data-i="${i}" aria-label="${esc(s.dataset.name)}"><span>${esc(s.dataset.name)}</span></button>`).join('');
-const CAPS = ['', 'Lo que construimos juntos en 2026', 'La oportunidad de hacer algo diferente', 'Un lugar para lo que viene', 'Cada proyecto, una manera diferente de entrar en la conversación', 'Así lo vamos a hacer', 'Así imaginamos el año', 'El ecosistema Prisa Media'];
+const CAPS = ['', 'Lo que construimos juntos', 'Lo que aprendimos', 'La gran revelación', 'Cada proyecto, una historia diferente', 'Nuestra propuesta 2027', 'Nuestra propuesta para los 12 meses', 'Un ecosistema para construir juntos'];
 $('#menuNav').innerHTML = secs.map((s, i) => { const c = +s.dataset.cap, first = i === 0 || secs[i - 1].dataset.cap !== s.dataset.cap;
-  return `${first && c ? `<p class="mcap"><small>Capítulo ${c}</small>${esc(CAPS[c])}</p>` : ''}<button data-i="${i}" class="${c ? 'sub' : ''}"><small>${c || ''}</small>${esc(s.dataset.name)}</button>`; }).join('');
+  return `${first && c ? `<p class="mcap"><small>Acto ${c}</small>${esc(CAPS[c])}</p>` : ''}<button data-i="${i}" class="${c ? 'sub' : ''}"><small>${c || ''}</small>${esc(s.dataset.name)}</button>`; }).join('');
 function go(id) {
   const el = typeof id === 'number' ? secs[Math.max(0, Math.min(secs.length - 1, id))] : document.getElementById(id);
   if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -986,7 +979,7 @@ $('#buildBtn').onclick = () => {
   const c = $('#endCity'); c.classList.remove('go'); void c.offsetWidth;
   c.querySelectorAll('.bld,.lit').forEach(n => { n.style.animation = 'none'; void n.getBoundingClientRect(); n.style.animation = ''; });
   c.classList.add('go');
-  toast('Gracias por recorrer la propuesta. Construyamos juntos el próximo año.');
+  toast('Gracias. Elijamos juntos las iniciativas de la estrategia definitiva 2027.');
 };
 
 const onScroll = () => {
@@ -998,7 +991,7 @@ const onScroll = () => {
   if (idx !== curS || !$('#dots .on')) {
     curS = idx;
     $$('#dots button').forEach((b, i) => b.classList.toggle('on', i === idx));
-    const dark = !['partida', 'audiencias', 'publicos', 'hacer', 'experiencias', 'meses', 'ecosistema'].includes(secs[idx].id);
+    const dark = !['aprendimos', 'experiencias', 'meses', 'ecosistema'].includes(secs[idx].id);
     $('#dots').style.color = dark ? '#F8F4EE' : '#141313';
     document.querySelector('.top').style.setProperty('--tc', dark ? '#fff' : '#141313');
   }
@@ -1008,7 +1001,7 @@ addEventListener('resize', onScroll);
 onScroll();
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('go'); }), { threshold: .2 });
-$$('.city:not(.go)').forEach(c => io.observe(c));
+$$('.city:not(.go), #premisa, #concepto').forEach(c => io.observe(c));
 
 document.addEventListener('keydown', e => {
   const tag = (e.target.tagName || '').toLowerCase();

@@ -58,6 +58,7 @@ window.CP_DATA = {
       links: [['Video del proyecto', 'https://www.youtube.com/watch?v=UnOwJ5kZjA0'], ['Recorrido 360°', 'https://www.construccionesplanificadas.com/recorrido-360-apartamento-tipo-b-serraclara/'], ['Brochure', 'https://www.construccionesplanificadas.com/brochure-serraclara/']],
       different: 'Escala de barrio en el norte de Bogotá: 640 apartamentos en cuatro torres, con piscina, squash, salas premium, teatrino y 7 locales comerciales a un paso, junto al CTIC.',
       motive: 'Para quien quiere comenzar una nueva etapa en comunidad.',
+      read: { attr: 'Escala de barrio en el norte: piscina, squash, teatrino y locales a un paso.', pub: 'Familias y parejas que cambian de vivienda', motive: 'Comenzar una nueva etapa en comunidad.', terr: 'Serraclara en escena', terrLine: 'Las zonas comunes se vuelven escenario: la vida de barrio contada desde el teatrino.', opp: 'Íntimos de Bésame en el teatrino y una serie de historias de quienes empiezan allí.' },
       story: { title: 'Serraclara en escena', text: 'El teatrino y las salas premium se convierten en set: íntimos musicales, funciones y conversaciones con talentos que muestran cómo se vive en comunidad.' },
       tourImg: 'fachada',
       hotspots: [
@@ -99,6 +100,7 @@ window.CP_DATA = {
       links: [['Video del proyecto', 'https://www.youtube.com/watch?v=-UKeI3BKGKo'], ['Maqueta web', 'https://tallerpizarra.co/Maquetas/Robledales/'], ['Brochure', 'https://www.construccionesplanificadas.com/brochure-robledales-h/']],
       different: 'Lujo rodeado de naturaleza: 16 hectáreas con miradores, plazas ecológicas y un club deportivo completo (tenis, pádel, squash, golf y escalada), con las áreas más amplias del portafolio.',
       motive: 'Para quien quiere crecer y darse más espacio.',
+      read: { attr: '16 hectáreas de naturaleza, club deportivo completo y las áreas más amplias del portafolio.', pub: 'Compradores de vivienda premium', motive: 'Darse más espacio y vivir rodeado de naturaleza.', terr: 'La vida en reserva', terrLine: 'La exclusividad contada con calma: naturaleza, deporte y espacio.', opp: 'Contenido editorial en Caracol Radio y encuentros privados con recorrido guiado.' },
       story: { title: 'La vida en reserva', text: 'Una serie sobre espacio, tiempo y bienestar grabada en sus miradores y senderos, y foros con públicos de alto perfil donde el proyecto es anfitrión.' },
       tourImg: 'r2',
       hotspots: [
@@ -142,6 +144,7 @@ window.CP_DATA = {
       links: [['Video del proyecto', 'https://www.youtube.com/watch?v=GMhNWbkfn4Q'], ['Recorrido 360°', 'https://www.construccionesplanificadas.com/recorrido-360-apartamento-tipo-1-rpinar24/'], ['Brochure', 'https://www.construccionesplanificadas.com/brochure-pinar24/']],
       different: 'Vivienda VIS con vida de club: 1.345 apartaestudios de 28 m² y más de quince zonas comunes, de home cinema y sports bar a coworking, sauna y turco.',
       motive: 'Para quien quiere independizarse.',
+      read: { attr: '1.345 apartaestudios de 28 m² con vida de club: home cinema, sports bar y coworking.', pub: 'Quienes se independizan y primeros compradores VIS', motive: 'Tener el primer lugar propio.', terr: 'Mi primer lugar', terrLine: 'La independencia contada con humor, cercanía y primeras veces.', opp: 'Tropicana y Los40, las marcas con más afinidad en vivienda VIS, con retos de talentos y remotos en sala.' },
       story: { title: 'Mi primer lugar', text: 'Historias de independencia contadas por talentos musicales desde el home cinema, el coworking y el sports bar, y contenidos que resuelven las preguntas de quien compra por primera vez.' },
       tourImg: 'aerea2',
       hotspots: [
@@ -194,6 +197,7 @@ window.CP_DATA = {
       links: [['Video del proyecto', 'https://www.youtube.com/watch?v=aCT5lmNYbnA'], ['Recorrido 360°', 'https://www.construccionesplanificadas.com/recorrido-360-apartamento-tipo-1-boaterra-selva'], ['Brochure', 'https://www.construccionesplanificadas.com/boaterra-zelva/']],
       different: 'Un proyecto mixto sobre la Calle 26: 431 apartamentos en ocho tipologías, 15 locales, piscina, teatrino y un cupo de bicicleta por cada apartamento.',
       motive: 'Para quien quiere cambiar de entorno y moverse distinto.',
+      read: { attr: '431 apartamentos en ocho tipologías sobre la Calle 26, con teatrino, piscina y un cupo de bicicleta por apartamento.', pub: 'Familias y compradores que buscan otro entorno', motive: 'Moverse distinto y crecer en un proyecto mixto.', terr: 'Ciudad en movimiento', terrLine: 'Una vida que se mueve: bicicleta, corredor de la Calle 26 y espacios para compartir.', opp: 'Radioacktiva con retos en bicicleta por el corredor y un estreno en el teatrino.' },
       story: { title: 'Ciudad en movimiento', text: 'Retos en bicicleta y entretenimiento con Radioacktiva, con la conexión de la Calle 26 como protagonista, y un teatrino que se presta para estrenos con la audiencia.' },
       tourImg: 'aerea',
       hotspots: [
@@ -243,6 +247,7 @@ window.CP_DATA = {
       links: [['Video del proyecto', 'https://www.youtube.com/watch?v=mP90UHobmIQ'], ['Recorrido 360°', 'https://www.construccionesplanificadas.com/conplanificadas/recorrido-360-apartamento-tipo-2-alsacia-arbore/'], ['Brochure web', 'https://arbore.ekoospaces.com/']],
       different: 'Listo para vivir y medible en sostenibilidad: 348 apartamentos con balcón y el primer proyecto de vivienda de CP con precertificación EDGE, con ahorros declarados de energía y agua.',
       motive: 'Para quien está empezando una nueva etapa.',
+      read: { attr: '348 apartamentos listos para vivir, con balcón y precertificación EDGE.', pub: 'Primeros compradores y parejas que estrenan', motive: 'Estrenar sin esperar.', terr: 'Listo para vivir', terrLine: 'El día uno en casa: lo que pasa cuando por fin se recibe la llave.', opp: 'Lifestyle con talento grabado en el proyecto y una Sección Prime sobre vivienda sostenible.' },
       story: { title: 'Listo para vivir', text: 'El día uno en casa: historias de quienes estrenan, contadas desde el balcón, la terraza de yoga y el parque de mascotas.' },
       tourImg: 'hero',
       hotspots: [
@@ -293,6 +298,7 @@ window.CP_DATA = {
       typesNote: '',
       different: 'La torre residencial del universo Boaterra: 336 viviendas en dos torres de 22 pisos, 14 tipologías y precertificación EDGE, sobre la Calle 26.',
       motive: 'Para quien quiere invertir o vivir conectado al corredor de la Calle 26.',
+      read: { attr: 'Dos torres de 22 pisos, 14 tipologías y precertificación EDGE dentro del universo Boaterra.', pub: 'Inversionistas y profesionales', motive: 'Invertir o vivir donde todo sucede.', terr: 'Vive, invierte y trabaja donde todo sucede', terrLine: 'La ubicación como argumento: vivir y trabajar en el mismo corredor.', opp: 'Una conversación sobre inversión en Caracol Radio con voceros de Construcciones Planificadas.' },
       story: { title: 'Vive, invierte y trabaja donde todo sucede', text: 'Una serie que recorre el universo Boaterra completo: vivir en Rocca o Zelva, trabajar en Oficinas y tener la ciudad a la mano.' },
       tourImg: 'semiaerea',
       hotspots: [
@@ -333,6 +339,7 @@ window.CP_DATA = {
       links: [['Video', 'https://www.youtube.com/watch?v=aCT5lmNYbnA'], ['Brochure', 'https://www.construccionesplanificadas.com/brochure-boaterra-oficinas/'], ['Ficha del proyecto', 'https://www.construccionesplanificadas.com/portfolio/oficinas/']],
       different: 'El componente empresarial del universo Boaterra: oficinas de 104 a 1.600 m² y locales sobre la Av. El Dorado, en el corredor empresarial de Bogotá.',
       motive: 'Para empresas y profesionales que quieren hacer crecer su negocio.',
+      read: { attr: 'Oficinas de 104 a 1.600 m² y locales sobre la Av. El Dorado.', pub: 'Empresarios, emprendedores y profesionales', motive: 'Hacer crecer el negocio.', terr: 'Donde crecen los negocios', terrLine: 'Historias de negocios que pasan al siguiente nivel.', opp: 'Entrevistas de negocios, Sección Prime y contenido digital para empresarios en Caracol Radio.' },
       story: { title: 'Donde crecen los negocios', text: 'Foros y entrevistas con empresarios en la terraza panorámica, y una serie de Caracol Radio sobre cómo se elige la sede de una empresa.' },
       tourImg: 'fachada',
       hotspots: [
@@ -374,6 +381,7 @@ window.CP_DATA = {
       links: [['Ficha CEMSA', 'https://www.construccionesplanificadas.com/portfolio/cemsa/'], ['Ficha Torre T6', 'https://www.construccionesplanificadas.com/portfolio/ciudad-empresarial-nueva-t6-construcciones-planificadas/']],
       different: 'Una ciudad empresarial de 723.000 m² sobre la Calle 26, conectada con Gran Estación y la Gobernación. Su Torre T6 ofrece oficinas de 250 a 1.500 m² con precertificación LEED Gold.',
       motive: 'Para empresas que buscan una sede estratégica para operar y crecer.',
+      read: { attr: 'Torre T6 de 16 pisos en una ciudad empresarial de 723.000 m², con precertificación LEED Gold.', pub: 'Gerentes, directivos y empresas', motive: 'Elegir una sede estratégica para operar y crecer.', terr: 'El futuro de las sedes corporativas', terrLine: 'Autoridad y datos para una decisión que toma una junta directiva.', opp: 'Un foro de Caracol Radio con tomadores de decisión, en el auditorio de la Torre T6 (por validar).' },
       story: { title: 'Foro Ciudad Empresarial', text: 'Un foro de Caracol Radio con gerentes y tomadores de decisión en el auditorio de CEMSA, sobre el futuro del trabajo y de las sedes corporativas.' },
       tourImg: 't6ext',
       hotspots: [
@@ -437,11 +445,9 @@ window.CP_DATA = {
       ['besame', 'Afinidad 123 en No VIS: el nuevo estilo de vida contado desde lo emocional.', 'Cápsulas de historias'],
       ['radioacktiva', 'La afinidad No VIS más alta, para activar coworking, gimnasio y zonas húmedas.', 'Retos con talento']] },
     oficinas: { seg: 'EMP', brands: [
-      ['caracol', 'Para empresarios y tomadores de decisión, Caracol Radio es más pertinente que las emisoras musicales: credibilidad, análisis y conversación de negocios.', 'Foros, entrevistas y Sección Prime'],
-      ['estereo', 'Caracol Estéreo, si se confirman su oferta y sus datos de audiencia.', 'Por confirmar']] },
+      ['caracol', 'Para empresarios y tomadores de decisión, Caracol Radio es más pertinente que las emisoras musicales: credibilidad, análisis y conversación de negocios.', 'Foros, entrevistas y Sección Prime']] },
     cemsa: { seg: 'EMP', brands: [
-      ['caracol', 'Una decisión corporativa necesita un medio de autoridad: foros con gerentes, análisis y entrevistas en Caracol Radio.', 'Foro Ciudad Empresarial'],
-      ['estereo', 'Caracol Estéreo, si se confirman su oferta y sus datos de audiencia.', 'Por confirmar']] }
+      ['caracol', 'Una decisión corporativa necesita un medio de autoridad: foros con gerentes, análisis y entrevistas en Caracol Radio.', 'Foro Ciudad Empresarial']] }
   },
 
   /* Proyecto de alto valor: nombre y diferencial por confirmar con la ejecutiva. */
@@ -460,25 +466,32 @@ window.CP_DATA = {
 
   /* Públicos (capítulo 4). Proyectos posibles: propuesta inicial por validar con la información comercial. */
   PUBLICS: [
-    { id: 'indep', name: 'Quienes buscan independizarse', need: 'Comenzar una nueva etapa en un espacio propio.', values: ['Ubicación y conexión', 'Zonas comunes', 'Acceso a la compra'], focus: 'Cercanía, humor e historias de primera vez.', media: ['tropicana', 'los40'], projects: ['pinar24'], formats: 'Contenido con talento, retos digitales, remotos en sala', img: ['pinar24', 'habitacion'] },
-    { id: 'first', name: 'Primeros compradores', need: 'Acceder a su primera propiedad.', values: ['Claridad del proceso', 'Financiación y subsidios', 'Acabados y entrega'], focus: 'Contenidos que resuelven preguntas, con un tono cálido.', media: ['tropicana', 'besame', 'los40'], projects: ['pinar24', 'alsacia'], formats: 'Sección Prime de preguntas, remotos, ferias', img: ['alsacia', 'verde'] },
-    { id: 'inv', name: 'Inversionistas', need: 'Encontrar oportunidades y evaluar el potencial de un proyecto.', values: ['Ubicación', 'Atributos del proyecto', 'Demanda del sector'], focus: 'Información, análisis y conversación experta.', media: ['caracol'], projects: ['rocca', 'boaterra', 'serraclara', 'pinar24'], formats: 'Conversaciones de inversión, foros, contenido digital', img: ['rocca', 'aerea26'] },
-    { id: 'prem', name: 'Compradores de vivienda premium', need: 'Vivir con más espacio, arquitectura y exclusividad.', values: ['Arquitectura', 'Exclusividad y ubicación', 'Espacios y experiencias'], focus: 'Contenido editorial y experiencias privadas.', media: ['caracol', 'besame'], projects: ['robledales', 'alto-valor'], formats: 'Experiencias exclusivas, lifestyle, íntimos', img: ['robledales', 'r3'] },
-    { id: 'empr', name: 'Empresarios y emprendedores', need: 'Espacios para desarrollar o expandir su negocio.', values: ['Ubicación estratégica', 'Oficinas y locales flexibles', 'Conectividad'], focus: 'Historias de negocios que crecen.', media: ['caracol'], projects: ['oficinas', 'cemsa', 'rocca', 'serraclara'], formats: 'Entrevistas, foros, Sección Prime', img: ['oficinas', 'juntas'] },
-    { id: 'dir', name: 'Directivos y tomadores de decisión', need: 'Decidir dónde opera y crece su empresa.', values: ['Imagen corporativa', 'Eficiencia operativa', 'Sostenibilidad certificada'], focus: 'Autoridad, datos y conversación de alto nivel.', media: ['caracol'], projects: ['cemsa', 'oficinas'], formats: 'Foros empresariales, eventos de networking', img: ['cemsa', 't6interior'] },
-    { id: 'emp', name: 'Empresas', need: 'Sedes corporativas y ubicaciones estratégicas para su operación.', values: ['Áreas de 250 a 1.600 m²', 'Corredor de la Calle 26', 'Servicios y movilidad'], focus: 'Contenido corporativo y visitas guiadas.', media: ['caracol'], projects: ['cemsa', 'oficinas'], formats: 'Foros, visitas guiadas, contenido corporativo', img: ['cemsa', '3'] }
+    { id: 'indep', name: 'Quienes quieren independizarse', need: 'Comenzar una etapa en un espacio propio.', values: ['Ubicación y conexión', 'Zonas comunes', 'Acceso a la compra'], media: ['tropicana', 'los40'], projects: ['pinar24'], formats: 'Retos con talentos, video vertical, remotos en sala', img: ['pinar24', 'habitacion'] },
+    { id: 'first', name: 'Primeros compradores', need: 'Acceder a su primera propiedad con claridad.', values: ['Claridad del proceso', 'Acabados y entrega', 'Listo para vivir'], media: ['tropicana', 'besame', 'los40'], projects: ['pinar24', 'alsacia'], formats: 'Sección Prime de preguntas, lifestyle, ferias', img: ['alsacia', 'verde'] },
+    { id: 'fam', name: 'Familias que cambian de vivienda', need: 'Más espacio o un nuevo entorno para la etapa que viene.', values: ['Espacio y tipologías', 'Zonas para todos', 'Entorno y servicios'], media: ['besame', 'radioacktiva', 'caracol'], projects: ['serraclara', 'boaterra', 'alsacia'], formats: 'Íntimos musicales, historias y retos con talento', img: ['serraclara', 'ninos'] },
+    { id: 'inv', name: 'Inversionistas', need: 'Evaluar el potencial de una oportunidad.', values: ['Ubicación', 'Atributos del proyecto', 'Demanda del sector'], media: ['caracol'], projects: ['rocca', 'boaterra', 'oficinas'], formats: 'Conversaciones de inversión, podcast, foros', img: ['rocca', 'aerea26'] },
+    { id: 'prem', name: 'Compradores premium', need: 'Una propiedad a la altura de lo que han construido.', values: ['Arquitectura', 'Exclusividad', 'Naturaleza y espacio'], media: ['caracol', 'besame'], projects: ['robledales', 'alto-valor'], formats: 'Contenido editorial, encuentros privados', img: ['robledales', 'r3'] },
+    { id: 'empr', name: 'Empresarios y emprendedores', need: 'Un espacio para que su negocio crezca.', values: ['Ubicación estratégica', 'Oficinas y locales flexibles', 'Conectividad'], media: ['caracol'], projects: ['oficinas', 'rocca'], formats: 'Entrevistas, Sección Prime, contenido digital', img: ['oficinas', 'juntas'] },
+    { id: 'dir', name: 'Gerentes y directivos', need: 'Decidir dónde opera y crece su empresa.', values: ['Imagen corporativa', 'Eficiencia operativa', 'Sostenibilidad certificada'], media: ['caracol'], projects: ['cemsa', 'oficinas'], formats: 'Foros empresariales, entrevistas', img: ['cemsa', 't6interior'] },
+    { id: 'emp', name: 'Empresas que necesitan sede', need: 'Espacios corporativos para su operación.', values: ['Áreas amplias', 'Corredor de la Calle 26', 'Servicios y movilidad'], media: ['caracol'], projects: ['cemsa', 'oficinas'], formats: 'Foros, visitas guiadas, contenido corporativo', img: ['cemsa', '3'] }
   ],
 
   /* Capítulo 1: recap 2026. Las métricas sin valor se muestran como "por validar".
      Completar con el FLOW 2026 y la data de emisoras. Cada cifra: nombre, unidad, periodo y fuente. */
   RECAP: {
-    stats: [
-      { label: 'Proyectos promovidos', value: '7', unit: 'proyectos', period: '2026', source: 'Equipo comercial Prisa Media' },
-      { label: 'Cuñas emitidas', value: '', unit: 'cuñas', period: '2026', source: '' },
-      { label: 'Remotos y directos', value: '', unit: 'transmisiones', period: '2026', source: '' },
-      { label: 'Contenidos con talento', value: '', unit: 'piezas', period: '2026', source: '' },
-      { label: 'Reproducciones de video', value: '', unit: 'reproducciones', period: '2026', source: '' },
-      { label: 'Audiencia de las emisoras', value: '', unit: 'oyentes', period: 'Por definir', source: '' }
+    scope: [
+      { value: '7', label: 'proyectos de Construcciones Planificadas acompañados', source: 'Equipo comercial Prisa Media' },
+      { value: '6', label: 'ejecuciones documentadas en esta presentación', source: 'Material 2026 compartido por la ejecutiva' }
+    ],
+    stations: ['los40', 'caracol', 'besame'],
+    stationsNote: 'Emisoras que aparecen en el material 2026. Impresentables y otras participaciones: emisora por confirmar.',
+    /* Cinco familias de datos que no se mezclan. Completar cada item con valor, periodo y fuente. */
+    families: [
+      { id: 'res', name: 'Resultados de la campaña', hint: 'Registros, visitas o citas atribuidas', items: [] },
+      { id: 'aud', name: 'Audiencias de los medios', hint: 'Oyentes de las emisoras que participaron', items: [] },
+      { id: 'cont', name: 'Indicadores de contenido', hint: 'Cuñas, menciones, piezas, remotos', items: [] },
+      { id: 'reach', name: 'Alcance e impresiones', hint: 'Personas alcanzadas e impresiones digitales', items: [] },
+      { id: 'part', name: 'Participación e interacciones', hint: 'Reproducciones, interacciones, asistentes', items: [] }
     ],
     hitos: [
       { date: '19 y 20 de septiembre', type: 'Contenido digital', brand: 'los40', title: 'Un talento de Los40 invita a la Expo Vivienda Caracol', text: 'Video vertical grabado en un proyecto de CP: “No solo vienes a dormir”.', media: 'video', src: 'assets/v/los40-reel-cp.mp4', poster: 'assets/v/los40-reel-cp.jpg', vertical: true },
@@ -496,13 +509,8 @@ window.CP_DATA = {
     { id: 'caracol', name: 'Caracol Radio', header: 'assets/t/caracol-talentos.jpg', note: 'Programas por confirmar para cada talento.', people: [
       { n: 'Julio Sánchez', p: 'Programa por confirmar', img: 'assets/t/car-julio.jpg', idea: 'Una conversación sobre inversión inmobiliaria y ciudad, con voceros de CP, para inversionistas y compradores premium.' },
       { n: 'Jorge Espinosa', p: 'Programa por confirmar', img: 'assets/t/car-jorge.jpg', idea: 'Recorrido en directo por la Torre T6 de CEMSA: cómo se construye la oficina de 2027.' }] },
-    { id: 'estereo', name: 'Caracol Estéreo', header: 'assets/t/caracol-estereo.jpg', note: 'Antes W Radio. Oferta comercial y datos de audiencia por confirmar.', people: [
-      { n: 'Maestros & Éxitos Musicales', p: 'Espacio del material compartido', img: '', idea: 'Un íntimo de clásicos para invitados de un proyecto premium, con la música como excusa para conocer el lugar.' }] },
-    { id: 'tropicana', name: 'Tropicana', header: 'assets/t/trop-grupo.jpg', note: 'Nombres y programas por confirmar.', people: [
-      { n: 'Talento Tropicana', p: 'Por confirmar', img: 'assets/t/trop-1.jpg', idea: 'La cocina de lo que viene: una receta rápida en la cocina de un apartaestudio de Pinar 24.' },
-      { n: 'Talento Tropicana', p: 'Por confirmar', img: 'assets/t/trop-2.jpg', idea: 'Reto al aire: encontrar las zonas comunes de Pinar 24 antes de que termine la canción.' },
-      { n: 'Talento Tropicana', p: 'Por confirmar', img: 'assets/t/trop-3.jpg', idea: 'Historias de primera vivienda contadas por la audiencia.' },
-      { n: 'Talento Tropicana', p: 'Por confirmar', img: 'assets/t/trop-4.jpg', idea: 'Remoto en sala de ventas con música en vivo.' }] },
+    { id: 'tropicana', name: 'Tropicana', header: 'assets/t/trop-grupo.jpg', note: 'Nombres y programas por confirmar: por eso aún no asignamos ideas a cada persona.', people: [
+      { n: 'Talentos de Tropicana', p: 'Nombres y programas por confirmar', img: 'assets/t/trop-grupo.jpg', idea: 'Mi primer lugar: retos al aire en las zonas comunes de Pinar 24 e historias de primera vivienda contadas por la audiencia.' }] },
     { id: 'los40', name: 'Los40', header: 'assets/t/inexpertas.jpg', note: 'Inexpertas: lunes a viernes, 8 a 10 a. m. Composición de audiencia según el material compartido (59% mujeres, 41% hombres); fuente por confirmar. Impresentables: emisora por validar.', people: [
       { n: 'Impresentables', p: 'Remoto desde Pinar 24 (2026)', img: 'assets/t/imp-1.jpg', idea: 'Amoblar en vivo un apartaestudio de 28 m² con ideas de la audiencia.' },
       { n: 'Impresentables', p: 'Remoto desde Pinar 24 (2026)', img: 'assets/t/imp-2.jpg', idea: 'Reto entre talentos por el universo Boaterra: quién descubre más atributos.' },
@@ -513,7 +521,7 @@ window.CP_DATA = {
       { n: 'Catalina Bernal', p: 'El Gallo · curaduría musical', img: 'assets/t/gallo-catalina.jpg', idea: 'La banda sonora de cada proyecto: una playlist para cada universo.' },
       { n: 'Lucho Gardeazábal', p: 'El Gallo · humor ácido', img: 'assets/t/gallo-lucho.jpg', idea: 'Lo que nadie te dice antes de comprar: humor con preguntas reales.' }] },
     { id: 'besame', name: 'Bésame', header: 'assets/r26/besame-remoto.jpg', note: 'Talentos y programas por confirmar.', people: [
-      { n: 'Talento Bésame', p: 'Remoto en sala de ventas (2026)', img: '', idea: 'Íntimo romántico en el teatrino de Serraclara para parejas que empiezan una nueva etapa.' }] },
+      { n: 'Bésame', p: 'Talento por confirmar', img: 'assets/r26/besame-remoto.jpg', idea: 'Íntimo romántico en el teatrino de Serraclara para parejas que empiezan una nueva etapa.' }] },
     { id: 'otros', name: 'Por asignar', header: '', note: 'Talento compartido sin emisora asociada en el material.', people: [
       { n: 'Isabela McCausland', p: 'Emisora por confirmar', img: 'assets/t/isabela.jpg', idea: 'Contenido de lifestyle grabado dentro de un proyecto.' }] }
   ],
@@ -522,18 +530,19 @@ window.CP_DATA = {
   IDEAS: [
     { title: 'El talento visita el proyecto', sub: 'y descubre sus atributos en primera persona', talent: 'assets/t/car-jorge.jpg', who: 'Caracol Radio', bg: ['cemsa', 't6interior'], project: 'cemsa', platform: 'Radio + video horizontal', role: 'Reportero que recorre la Torre T6 y pregunta lo que un gerente preguntaría.' },
     { title: 'Los locutores construyen el edificio', sub: 'cada respuesta correcta suma un piso', talent: 'assets/t/gallo-pacho.jpg', who: 'Radioacktiva · El Gallo', bg: ['boaterra', 'aerea'], project: 'boaterra', platform: 'Radio + video + juego digital', role: 'Competidores: el reto revela los atributos del proyecto.', demo: 'demo-talent' },
-    { title: 'Reto entre talentos', sub: '60 segundos para descubrir espacios y beneficios', talent: 'assets/t/trop-2.jpg', who: 'Tropicana', bg: ['pinar24', 'coworking'], project: 'pinar24', platform: 'Video vertical + menciones', role: 'Exploradores: corren por las zonas comunes y las presentan.' },
+    { title: 'Reto entre talentos', sub: '60 segundos para descubrir espacios y beneficios', talent: 'assets/t/trop-grupo.jpg', who: 'Talentos de Tropicana', bg: ['pinar24', 'coworking'], project: 'pinar24', platform: 'Video vertical + menciones', role: 'Exploradores: corren por las zonas comunes y las presentan.' },
     { title: 'Lifestyle dentro del proyecto', sub: 'un día viviendo allí', talent: 'assets/t/isabela.jpg', who: 'Talento por asignar', bg: ['alsacia', 'yoga'], project: 'alsacia', platform: 'Reel + historias', role: 'Anfitriona: muestra la rutina posible en el proyecto.' },
-    { title: 'La cocina de lo que viene', sub: 'una receta en la cocina de un apartamento', talent: 'assets/t/trop-1.jpg', who: 'Tropicana', bg: ['boaterra', 'salaT6'], project: 'boaterra', platform: 'Video + radio', role: 'Cocinero invitado: la cocina del proyecto es el set.' },
+    { title: 'La cocina de lo que viene', sub: 'una receta en la cocina de un apartamento', talent: 'assets/t/trop-grupo.jpg', who: 'Talentos de Tropicana', bg: ['boaterra', 'salaT6'], project: 'boaterra', platform: 'Video + radio', role: 'Cocinero invitado: la cocina del proyecto es el set.' },
     { title: 'Hablemos de inversión', sub: 'una conversación a la medida del público', talent: 'assets/t/car-julio.jpg', who: 'Caracol Radio', bg: ['rocca', 'aerea26'], project: 'rocca', platform: 'Radio + podcast', role: 'Entrevistador: conversa con voceros de CP sobre ubicación y potencial.' }
   ],
 
   /* Capítulo 5C: experiencias y eventos (no confirmados) */
   EXPERIENCES: [
-    { title: 'Íntimos musicales en salas de ventas', img: 'assets/r26/besame-remoto.jpg', ref: 'Referencia: remoto de Bésame en 2026', what: 'Un artista de nuestras emisoras canta en el proyecto para un grupo de invitados registrados.', who: 'Parejas, familias y primeros compradores', projects: ['serraclara', 'alsacia', 'pinar24'], goal: 'Tráfico a sala de ventas y conocimiento del lugar.' },
-    { title: 'Foros empresariales', img: 'assets/p/cemsa-t6amen.jpg', ref: 'Render: amenidades de la Torre T6', what: 'Un foro de Caracol Radio con empresarios, gerentes y voceros de CP sobre sedes, ciudad y negocios.', who: 'Empresarios, directivos y tomadores de decisión', projects: ['cemsa', 'oficinas'], goal: 'Relación con decisores y citas comerciales calificadas.' },
-    { title: 'Experiencias exclusivas para proyectos premium', img: 'assets/p/robledales-r2.jpg', ref: 'Render: club house de Robledales Reservado', what: 'Encuentros privados con invitados estratégicos, contenido especializado y recorrido guiado.', who: 'Compradores premium e inversionistas', projects: ['robledales', 'alto-valor'], goal: 'Visitas calificadas y conversación de alto nivel.' },
-    { title: 'Experiencias en ferias inmobiliarias', img: 'assets/r26/feria-stand.jpg', ref: 'Referencia: stand en Vive Expo 2026', what: 'El stand se vuelve estudio: contenido en vivo, juego digital, registro con QR y talentos invitados.', who: 'Visitantes de ferias, de todos los públicos', projects: ['pinar24', 'alsacia', 'boaterra'], goal: 'Registro de interesados conectado con el equipo comercial.' }
+    { kind: 'intimo', title: 'Íntimos musicales en salas de ventas', img: 'assets/p/serraclara-salaE.jpg', ref: 'Montaje conceptual sobre un render de Serraclara', what: 'Un artista de nuestras emisoras canta en la sala de ventas o en una zona común para un grupo pequeño de invitados registrados.', who: 'Parejas, familias y primeros compradores', projects: ['serraclara', 'alsacia', 'pinar24'], brands: 'Bésame o Tropicana convocan al aire, transmiten fragmentos y publican el contenido.', goal: 'Que la audiencia conozca el proyecto en persona, con un recuerdo emocional.' },
+    { kind: 'foro', title: 'Foros empresariales', img: 'assets/p/cemsa-t6amen.jpg', ref: 'Montaje conceptual sobre un render de la Torre T6', what: 'Una conversación de alto nivel sobre sedes, ciudad y negocios, con empresarios, gerentes y voceros de CP.', who: 'Empresarios, directivos y tomadores de decisión', projects: ['cemsa', 'oficinas'], brands: 'Caracol Radio modera, transmite y convierte el foro en contenido editorial.', goal: 'Relación con decisores y citas comerciales calificadas.' },
+    { title: 'Encuentros exclusivos para proyectos premium', img: 'assets/p/robledales-r2.jpg', ref: 'Render: club house de Robledales Reservado', what: 'Encuentros privados con invitados estratégicos, contenido especializado y recorrido guiado.', who: 'Compradores premium e inversionistas', projects: ['robledales', 'alto-valor'], brands: 'Caracol Radio con contenido editorial; la invitación es privada.', goal: 'Visitas calificadas y conversación de alto nivel.' },
+    { title: 'Activaciones en ferias inmobiliarias', img: 'assets/r26/feria-stand.jpg', ref: 'Referencia: stand en Vive Expo 2026', what: 'El stand se vuelve estudio: contenido en vivo, juego digital, registro con QR y talentos invitados.', who: 'Visitantes de ferias, de todos los públicos', projects: ['pinar24', 'alsacia', 'boaterra'], brands: 'Las emisoras afines a cada proyecto transmiten y llevan talentos al stand.', goal: 'Registro de interesados conectado con el equipo comercial.' },
+    { title: 'Experiencias de marca en los proyectos', img: 'assets/p/boaterra-cinema.jpg', ref: 'Render: teatrino de Boaterra Zelva', what: 'Un estreno en el teatrino, una clase en la terraza o un reto deportivo: el espacio del proyecto es el lugar del plan.', who: 'Audiencias de cada emisora, según el proyecto', projects: ['boaterra', 'robledales', 'alsacia'], brands: 'Radioacktiva, Los40 o Bésame convocan y cuentan la experiencia.', goal: 'Que la gente use el espacio antes de decidir vivir en él.' }
   ],
 
   /* Criterios para elegir el medio (capítulo 4) */
@@ -568,10 +577,10 @@ window.CP_DATA = {
 
   /* Capítulo 5: cómo lo vamos a hacer */
   TERRITORIES: [
-    { id: 'talentos', name: 'Radio con talentos', verb: 'Voces que la audiencia ya escucha, con un rol creativo' },
-    { id: 'formatos', name: 'Formatos diferenciales', verb: 'La marca integrada en nuestros formatos' },
-    { id: 'experiencias', name: 'Experiencias y eventos', verb: 'Del aire a la sala de ventas' },
-    { id: 'showroom', name: 'Experiencias digitales', verb: 'Herramientas que terminan en un interesado' }
+    { id: 'talentos', name: 'Historias que conectan', verb: 'Talentos y contenidos radiales' },
+    { id: 'formatos', name: 'Formatos que hacen visible cada proyecto', verb: 'Cómo se ve CP en nuestros medios' },
+    { id: 'experiencias', name: 'Experiencias que nos encuentran', verb: 'Eventos y encuentros' },
+    { id: 'showroom', name: 'Experiencias que nos acercan a la decisión', verb: 'Experiencias digitales' }
   ],
 
   /* Ecosistema Prisa Media (Sección 5). Logos oficiales en assets/brands/<logo>.png (color) y <logo>-w.png (blanco), tomados de LOGOS_1.pptx. */
@@ -581,7 +590,6 @@ window.CP_DATA = {
     { id: 'los40', logo: 'los40', name: 'Los40', group: 'Marca', role: 'Música actual para decidir', text: 'Segunda afinidad en vivienda VIS. El tono para hablar de independencia y primeras decisiones.', fit: ['pinar24'] },
     { id: 'radioacktiva', logo: 'radioacktiva', name: 'Radioacktiva', group: 'Marca', role: 'Entretenimiento que mueve', text: 'La afinidad más alta del segmento No VIS. Retos, humor y entretenimiento que sacan el proyecto del plano.', fit: ['boaterra', 'serraclara', 'robledales'] },
     { id: 'besame', logo: 'besame', name: 'Bésame', group: 'Marca', role: 'La marca de la vivienda No VIS', text: 'Afinidad 123 en No VIS con una audiencia amplia del segmento, y presente también en VIS. Emoción para contar nuevas etapas que empiezan en casa.', fit: ['alsacia', 'serraclara', 'robledales', 'boaterra', 'pinar24'] },
-    { id: 'estereo', name: 'Caracol Estéreo', group: 'Marca', role: 'Por confirmar', text: 'Antes W Radio. Puede sumar para proyectos premium y empresariales si se confirman su oferta comercial y sus datos de audiencia.', fit: ['robledales', 'cemsa', 'oficinas'] },
     { id: 'digital', name: 'Plataformas digitales', group: 'Capacidad', role: 'Interacción medible', text: 'Video, web, redes y formatos de alto impacto que convierten la atención en interacción.', fit: [] },
     { id: 'talentos', name: 'Talentos', group: 'Capacidad', role: 'Voz y personalidad', text: 'Personalidades que prestan su voz y su estilo para que cada proyecto tenga una historia propia.', fit: [] },
     { id: 'eventos', name: 'Eventos', group: 'Capacidad', role: 'Del aire al encuentro', text: 'Íntimos, foros y experiencias en salas de ventas que llevan la audiencia al proyecto.', fit: [] },
@@ -591,18 +599,18 @@ window.CP_DATA = {
   /* Modelo de 12 meses — PROPUESTA POR VALIDAR.
      project: id de PROJECTS, o 'portafolio', o cualquier texto libre. */
   MONTHS: [
-    { m: 'Enero', project: 'portafolio', territory: 'Contenido', idea: 'Lo que construimos juntos: los talentos cuentan qué empezó en 2026 y qué viene en 2027.', format: 'Cápsulas con talentos', channel: 'Caracol Radio · Tropicana · Bésame', objective: 'Presentar el concepto del año.', activation: 'Landing de registro “Lo que viene para mí”' },
-    { m: 'Febrero', project: 'pinar24', territory: 'Contenido', idea: 'Mi primer lugar: historias de independencia.', format: 'Reto entre talentos + video vertical', channel: 'Tropicana · Los40', objective: 'Conectar con quien quiere independizarse.', activation: 'Reto digital con registro' },
-    { m: 'Marzo', project: 'cemsa', territory: 'Evento', idea: 'Foro Ciudad Empresarial: el futuro de las sedes corporativas.', format: 'Foro + entrevistas', channel: 'Caracol Radio', objective: 'Llegar a directivos y tomadores de decisión.', activation: 'Foro con invitados en CEMSA' },
-    { m: 'Abril', project: 'boaterra', territory: 'Experiencia', idea: 'Ciudad en movimiento: reto en bicicleta por la Calle 26.', format: 'Reto con talento + superimposición', channel: 'Radioacktiva', objective: 'Mostrar la vida conectada del universo Boaterra.', activation: 'Recorrido en bicicleta con la audiencia' },
-    { m: 'Mayo', project: 'alsacia', territory: 'Contenido', idea: 'Listo para vivir: un día en Alsacia Arboré.', format: 'Lifestyle con talento', channel: 'Bésame · Caracol Radio', objective: 'Emocionar a quien estrena vivienda.', activation: 'Contenido grabado en el proyecto' },
-    { m: 'Junio', project: 'robledales', territory: 'Experiencia', idea: 'La vida en reserva: encuentro privado con invitados estratégicos.', format: 'Experiencia exclusiva + contenido editorial', channel: 'Caracol Radio · Caracol Estéreo (por confirmar)', objective: 'Visitas calificadas de compradores premium.', activation: 'Recorrido guiado y conversación' },
-    { m: 'Julio', project: 'portafolio', territory: 'Digital', idea: 'La ciudad a tu alcance: el mapa del portafolio.', format: 'Herramienta digital + menciones', channel: 'Caracol Radio · Bésame · Tropicana', objective: 'Hacer útil la ubicación de cada proyecto.', activation: 'Mapa compartible por proyecto' },
-    { m: 'Agosto', project: 'serraclara', territory: 'Evento', idea: 'Serraclara en escena: íntimo musical en el teatrino.', format: 'Íntimo musical + transmisión', channel: 'Bésame', objective: 'Llevar invitados al proyecto.', activation: 'Invitados por registro previo' },
-    { m: 'Septiembre', project: 'portafolio', territory: 'Evento', idea: 'La feria como estudio: contenido en vivo, juego y registro con QR.', format: 'Experiencia en feria inmobiliaria', channel: 'Caracol Radio · Tropicana · Los40', objective: 'Captar interesados en temporada de ferias.', activation: 'Stand con talentos y juego digital' },
-    { m: 'Octubre', project: 'rocca', territory: 'Contenido', idea: 'Hablemos de inversión: ubicación, atributos y potencial.', format: 'Conversación con talento + podcast', channel: 'Caracol Radio', objective: 'Llegar a inversionistas.', activation: 'Sesión de preguntas con voceros de CP' },
-    { m: 'Noviembre', project: 'oficinas', territory: 'Contenido', idea: 'Donde crecen los negocios: empresarios en la terraza panorámica.', format: 'Sección Prime + entrevistas', channel: 'Caracol Radio', objective: 'Conectar con empresarios y emprendedores.', activation: 'Visitas guiadas a la sala de ventas' },
-    { m: 'Diciembre', project: 'alto-valor', territory: 'Experiencia', idea: 'Lanzamiento privado del proyecto de alto valor.', format: 'Experiencia exclusiva + contenido editorial', channel: 'Caracol Radio', objective: 'Abrir la conversación con los primeros compradores.', activation: 'Encuentro privado por invitación' }
+    { m: 'Enero', audience: 'Todos los públicos del portafolio', project: 'portafolio', territory: 'Contenido', idea: 'Lo que construimos juntos: los talentos cuentan qué empezó en 2026 y qué viene en 2027.', format: 'Cápsulas con talentos', channel: 'Caracol Radio · Tropicana · Bésame', objective: 'Presentar el concepto del año.', activation: 'Landing de registro “Lo que viene para mí”' },
+    { m: 'Febrero', audience: 'Quienes quieren independizarse', project: 'pinar24', territory: 'Contenido', idea: 'Mi primer lugar: historias de independencia.', format: 'Reto entre talentos + video vertical', channel: 'Tropicana · Los40', objective: 'Conectar con quien quiere independizarse.', activation: 'Reto digital con registro' },
+    { m: 'Marzo', audience: 'Gerentes y directivos', project: 'cemsa', territory: 'Evento', idea: 'Foro Ciudad Empresarial: el futuro de las sedes corporativas.', format: 'Foro + entrevistas', channel: 'Caracol Radio', objective: 'Llegar a directivos y tomadores de decisión.', activation: 'Foro con invitados en CEMSA' },
+    { m: 'Abril', audience: 'Familias que buscan otro entorno', project: 'boaterra', territory: 'Experiencia', idea: 'Ciudad en movimiento: reto en bicicleta por la Calle 26.', format: 'Reto con talento + superimposición', channel: 'Radioacktiva', objective: 'Mostrar la vida conectada del universo Boaterra.', activation: 'Recorrido en bicicleta con la audiencia' },
+    { m: 'Mayo', audience: 'Primeros compradores', project: 'alsacia', territory: 'Contenido', idea: 'Listo para vivir: un día en Alsacia Arboré.', format: 'Lifestyle con talento', channel: 'Bésame · Caracol Radio', objective: 'Emocionar a quien estrena vivienda.', activation: 'Contenido grabado en el proyecto' },
+    { m: 'Junio', audience: 'Compradores premium', project: 'robledales', territory: 'Experiencia', idea: 'La vida en reserva: encuentro privado con invitados estratégicos.', format: 'Experiencia exclusiva + contenido editorial', channel: 'Caracol Radio', objective: 'Visitas calificadas de compradores premium.', activation: 'Recorrido guiado y conversación' },
+    { m: 'Julio', audience: 'Todos los públicos', project: 'portafolio', territory: 'Digital', idea: 'La ciudad a tu alcance: el mapa del portafolio.', format: 'Herramienta digital + menciones', channel: 'Caracol Radio · Bésame · Tropicana', objective: 'Hacer útil la ubicación de cada proyecto.', activation: 'Mapa compartible por proyecto' },
+    { m: 'Agosto', audience: 'Familias y parejas', project: 'serraclara', territory: 'Evento', idea: 'Serraclara en escena: íntimo musical en el teatrino.', format: 'Íntimo musical + transmisión', channel: 'Bésame', objective: 'Llevar invitados al proyecto.', activation: 'Invitados por registro previo' },
+    { m: 'Septiembre', audience: 'Visitantes de ferias', project: 'portafolio', territory: 'Evento', idea: 'La feria como estudio: contenido en vivo, juego y registro con QR.', format: 'Experiencia en feria inmobiliaria', channel: 'Caracol Radio · Tropicana · Los40', objective: 'Captar interesados en temporada de ferias.', activation: 'Stand con talentos y juego digital' },
+    { m: 'Octubre', audience: 'Inversionistas', project: 'rocca', territory: 'Contenido', idea: 'Hablemos de inversión: ubicación, atributos y potencial.', format: 'Conversación con talento + podcast', channel: 'Caracol Radio', objective: 'Llegar a inversionistas.', activation: 'Sesión de preguntas con voceros de CP' },
+    { m: 'Noviembre', audience: 'Empresarios y emprendedores', project: 'oficinas', territory: 'Contenido', idea: 'Donde crecen los negocios: empresarios en la terraza panorámica.', format: 'Sección Prime + entrevistas', channel: 'Caracol Radio', objective: 'Conectar con empresarios y emprendedores.', activation: 'Visitas guiadas a la sala de ventas' },
+    { m: 'Diciembre', audience: 'Compradores premium e inversionistas', project: 'alto-valor', territory: 'Experiencia', idea: 'Lanzamiento privado del proyecto de alto valor.', format: 'Experiencia exclusiva + contenido editorial', channel: 'Caracol Radio', objective: 'Abrir la conversación con los primeros compradores.', activation: 'Encuentro privado por invitación' }
   ],
 
   /* Embudo (Sección 6) */
