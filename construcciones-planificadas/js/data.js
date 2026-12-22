@@ -481,9 +481,9 @@ window.CP_DATA = {
   RECAP: {
     /* Resultados mayo–octubre 2026. Fuentes: TGI CO 2026 R3 (radio) y Metricool 2026 (redes). */
     stats: [
-      { value: '1.609.000', label: 'personas alcanzadas al mes en radio, aproximadamente', detail: 'Antena y streaming de Caracol Radio, Los40 y Bésame', source: 'TGI CO 2026 R3', kind: 'Alcance en radio' },
-      { value: '427.533', label: 'visualizaciones con solo 2 videos', detail: 'Amplificados en Instagram y TikTok de Los40 y Caracol Radio', source: 'Metricool 2026', kind: 'Video en redes' },
-      { value: '9.082', label: 'interacciones', detail: 'Engagement de 2,1%', source: 'Metricool 2026', kind: 'Participación' }
+      { value: '1.609.000', label: 'personas al mes en radio', detail: 'Aprox. · antena y streaming', source: 'TGI CO 2026 R3', kind: 'Alcance en radio' },
+      { value: '427.533', label: 'visualizaciones con solo 2 videos', detail: 'Instagram y TikTok', source: 'Metricool 2026', kind: 'Video en redes' },
+      { value: '9.082', label: 'interacciones', detail: '2,1% de engagement', source: 'Metricool 2026', kind: 'Participación' }
     ],
     amplified: ['pinar24', 'alsacia', 'serraclara', 'robledales', 'boaterra', 'cemsa'],
     stations: ['caracol', 'los40', 'besame'],

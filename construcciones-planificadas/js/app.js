@@ -451,9 +451,9 @@ function closeSheet() {
 /* ================= Capítulo 1: lo que construimos juntos ================= */
 {
   const R = D.RECAP;
-  $('#rescope').innerHTML = `<div class="rstats">${R.stats.map((x, i) => `<div class="rst" style="--i:${i}"><small>${esc(x.kind)} · mayo a octubre 2026</small><b data-n="${esc(x.value)}">${esc(x.value)}</b><span>${esc(x.label)}</span><em>${esc(x.detail)}</em><i>Fuente: ${esc(x.source)}</i></div>`).join('')}</div>
-    <div class="ramp"><div><small>Proyectos amplificados</small><div class="rpj">${R.amplified.map(id => `<span style="--c:${PJ[id].color}">${esc(PJ[id].name)}</span>`).join('')}</div></div>
-    <div><small>Emisoras</small><div class="stl">${R.stations.map(id => `<img src="${blogo(id, true)}" alt="${esc(BNAME(id))}">`).join('')}</div></div></div>`;
+  $('#rlogos').innerHTML = R.stations.map(id => `<img src="${blogo(id, true)}" alt="${esc(BNAME(id))}">`).join('');
+  $('#rstats').innerHTML = R.stats.map(x => `<div class="rs2"><b>${esc(x.value)}</b><span>${esc(x.label)}</span><small>${esc(x.detail)} · ${esc(x.source)}</small></div>`).join('');
+  $('#rpj').innerHTML = '<small>Proyectos amplificados</small>' + R.amplified.map(id => `<span style="--c:${PJ[id].color}">${esc(PJ[id].name)}</span>`).join('');
   $('#retl').innerHTML = R.hitos.map((x, i) => `<article class="hito ${x.vertical ? 'v' : ''}">
       <button class="hm" data-h="${i}" aria-label="Ver ${esc(x.title)}">${x.media === 'video' ? `<img src="${asset(x.poster)}" alt=""><span class="play">▶</span>` : `<img src="${asset(x.src)}" alt="">`}</button>
       <div class="ht"><div class="hb">${x.brand ? blogoHtml(x.brand, true) : ''}<span>${esc(x.type)}</span></div><b>${esc(x.title)}</b><p>${esc(x.text)}</p><small>${esc(x.date)}</small></div></article>`).join('');
@@ -551,12 +551,11 @@ if ($('#premCity')) makeCity($('#premCity'), { seed: 9, n: 13, base: '#262022', 
 /* ================= Afinidad proyectos TOP ================= */
 if ($('#topg')) {
   const T = D.TOP, ymin = 60, ymax = 160;
-  const bub = T.brands.map(([id, r, y], i) => { const n = parseFloat(r.replace(/\./g, '')); const d = Math.max(22, Math.sqrt(n / 236000) * 120);
+  const bub = T.brands.map(([id, r, y], i) => { const n = parseFloat(r.replace(/\./g, '')); const d = Math.max(16, Math.sqrt(n / 236000) * 84);
     return `<div class="tbub${y < 100 ? ' lo' : ''}" style="left:${12 + i * 19}%;bottom:${(y - ymin) / (ymax - ymin) * 100}%;--d:${d.toFixed(0)}px"><i></i><img src="${blogo(id, true)}" alt="${esc(BNAME(id))}"><b>${r}</b></div>`; }).join('');
-  $('#topg').innerHTML = `<div class="tlead"><b>${T.leaders.value}</b><p>${esc(T.leaders.label)}</p><small>Fuente: ${esc(T.leaders.source)}</small></div>
-    <div class="tmain"><div class="tchart"><small class="tct">Audiencia: ${esc(T.target)}</small><div class="tplot"><span class="tideal">Afinidad ideal (100)</span>${bub}</div><small class="tsrc">Tamaño = personas alcanzadas. Altura = afinidad, aproximada a la gráfica de la fuente. Fuente: ${esc(T.source)}</small></div>
-    <div class="tside"><div class="treach"><small>Alcance Prisa Media</small><b>${T.reach}</b><div><span><b>${T.cov}</b> cobertura</span><span><b>${T.aff}</b> afinidad</span></div></div>
-      <p>${esc(T.profile)}</p><div class="tpj"><small>Proyectos donde aplica</small>${T.projects.map(id => `<span style="--c:${PJ[id].color}">${esc(PJ[id].name)}</span>`).join('')}</div></div></div>`;
+  $('#topg').innerHTML = `<div class="tk"><b>${T.leaders.value}</b><span>de los líderes de opinión se informan en radio con Caracol</span><small>${esc(T.leaders.source)}</small></div>
+    <div class="tk red"><b>${T.reach}</b><span>líderes empresariales y de alto poder adquisitivo alcanzados por Prisa Media</span><small>${T.cov} cobertura · ${T.aff} afinidad · ${esc(T.source)}</small></div>
+    <div class="tchart"><div class="tplot"><span class="tideal">Afinidad 100</span>${bub}</div><small class="tsrc">Alcance por emisora · altura = afinidad aprox. · ${esc(T.source)}</small></div>`;
 }
 
 /* ================= Showroom ================= */
