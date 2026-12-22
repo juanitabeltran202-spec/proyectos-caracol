@@ -147,7 +147,7 @@ function contar(){$$('#balance-2026 [data-n]').forEach(e=>{const n=+e.dataset.n,
 
 /* ---------- Selecciones simples ---------- */
 const elegir=(sel,fn,ev='onclick')=>{const L=$$(sel);L.forEach((b,i)=>b[ev]=()=>{L.forEach(z=>z.classList.toggle('on',z===b));fn&&fn(i)})};
-elegir('.objs button');elegir('.caps button');elegir('.agenda article');elegir('.agenda article',0,'onfocusin');
+elegir('.objs button');elegir('.caps button');$$('.fila').forEach((f,i)=>elegir(`.fila:nth-of-type(${i+2}) article`));
 $$('.agenda article').forEach(a=>a.addEventListener('focusin',()=>a.click()));
 elegir('.exp button',i=>mob||(i===1?lanzar(pO,1,0):lanzar(pP,.5,i?1:0)));
 const mk=$$('mark');elegir('.tri button',i=>mk.forEach((m,j)=>m.classList.toggle('on',i===j)));
@@ -177,9 +177,8 @@ function medir(){const w=innerWidth,h=innerHeight;mob=w<820||w/h<.95;raiz.classN
  if(mob){k=Math.min(w/390,h/740);X=(w-390*k)/2;Y=0;H=h/k;raiz.style.setProperty('--k',k);$('#stage').style.transform=''}else{const util=h-58;k=Math.min(w/1600,util/900);X=(w-1600*k)/2;Y=(util-900*k)/2;ex=X/k;ey=Math.max(Y,0)/k;$('#stage').style.transform=`translate(${X}px,${Y}px) scale(${k})`}
  $('#mundo').setAttribute('transform',`translate(${X} ${Y}) scale(${k})`);
  FOTOS.forEach(f=>{const r=(mob?f.m:f.d)?.();f.im.setAttribute('href',`img/${mob&&f.ms||f.src}.webp`);if(r)['x','y','width','height'].forEach((a,i)=>f.im.setAttribute(a,r[i]))});
- if(vista){hacia=desde=poseDe(actual);const ag=$('.agenda');ag&&fija()}}
-function fija(){if(mob)return;const a=$$('.agenda article')[2];$('.agenda').style.setProperty('--fija',a.offsetLeft+a.offsetWidth+20+'px')}
+ if(vista){hacia=desde=poseDe(actual);}}
 addEventListener('resize',medir);medir();
 const ini=escenas.findIndex(s=>'#'+s.id===location.hash);ir(ini<0?0:ini,true);
-(function cuadro(t){pintar(t);const id=escenas[actual].id;if(id==='marcas')mover(redes[0],t);if(id==='besame')mover(redes[1],t);if(id==='ecosistema-360')girar();if(id==='eventos')fija();requestAnimationFrame(cuadro)})(performance.now());
+(function cuadro(t){pintar(t);const id=escenas[actual].id;if(id==='marcas')mover(redes[0],t);if(id==='besame')mover(redes[1],t);if(id==='ecosistema-360')girar();requestAnimationFrame(cuadro)})(performance.now());
 })();
