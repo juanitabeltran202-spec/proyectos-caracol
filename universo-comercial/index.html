@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><script>if(!/\/(index\.html)?$/.test(location.pathname))location.replace(location.pathname+"/"+location.hash)</script>
+<title>Universo Comercial Prisa Media</title>
+<meta name="claude:search" content="Plataforma comercial interactiva con un planeta navegable: cada continente es una marca de Prisa Media y Colombia es el país central con sus ciudades. Permite buscar tarifas, eventos, formatos, audiencias y documentos, con enlace a la fuente original. Portal de ventas, buscador de tarifas, centro de recursos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800;900&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="estilos.css"></head><body>
+<header id="top"><a class="logo" href="#inicio">Universo Comercial<small>Prisa Media Colombia</small></a>
+<nav id="nav" aria-label="Principal"><a href="#marcas">Marcas</a><a href="#colombia">Colombia</a><a href="#tarifas">Tarifas</a><a href="#eventos">Eventos</a><a href="#formatos">Formatos</a><a href="#data">Data</a><a href="#casos">Casos</a><a href="#herramientas">Herramientas</a></nav>
+<button id="abrir" class="lupa" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Buscar</button></header>
+<section id="hero"><div class="intro"><h1>Todo Prisa Media en un solo planeta</h1><p>Seis marcas, un país y todo lo que necesitas para venderlos. Entra por un continente, por Colombia o pregunta directo.</p>
+<form id="hform" role="search"><label class="sr" for="hq">Buscar en el universo comercial</label><input id="hq" type="search" autocomplete="off" placeholder="¿Cuánto cuesta una cuña en Tropicana Medellín?"><button>Buscar</button></form><div id="ejem" class="chips"></div></div>
+<div id="mundo"><canvas id="globo" role="img" aria-label="Planeta con seis continentes, uno por marca, y Colombia en el centro"></canvas><div id="lunas"></div><p id="pista">Arrastra para girar. Toca un continente para entrar.</p></div></section>
+<main id="vista" tabindex="-1"><p class="carga">Cargando el universo…</p></main>
+<footer><div><b>SharePoint sigue siendo la fuente oficial.</b> Esta plataforma lo resume, lo ordena y siempre enlaza al documento original. Corte de la información: 22 de diciembre de 2026.</div><a href="#fuentes">Fuentes</a></footer>
+<dialog id="busca" aria-label="Buscador"><div class="bq"><label class="sr" for="q">Buscar</label><input id="q" type="search" autocomplete="off" placeholder="Marca, ciudad, formato, evento, programa…"><button id="cerrar" type="button">Cerrar</button></div><div id="bf" class="chips"></div><div id="br" aria-live="polite"></div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script><script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
+<script src="buscador.js"></script><script src="planeta.js"></script><script src="app.js"></script></body></html>
