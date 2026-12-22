@@ -122,7 +122,7 @@ makeCity($('#endCity'), {
 /* ================= Concepto: una razón, un lugar ================= */
 const asset = u => (window.__a ? window.__a(u) : u); /* resuelve rutas en la versión de un solo archivo */
 const pimg = (p, k) => (p.galleryExtra && p.galleryExtra[k]) || asset(`assets/p/${p.id}-${k}.jpg`);
-{
+if ($('#tower')) {
   const M = D.MOTIVES.map(m => m[0]), n = M.length;
   /* imagen real asociada a cada motivación (mismo orden que MOTIVES) */
   const MI = D.MOTIVES.map(m => [m[1], m[2]]);
@@ -152,7 +152,7 @@ const T = D.TGI, TB = Object.fromEntries(T.brands.map(b => [b.id, b]));
 const blogo = (id, w) => asset(`assets/brands/${id}${w ? '-w' : ''}.png`);
 const unum = u => parseFloat(String(u).replace(/\./g, '').replace(',', '.'));
 const small = m => m < 50 ? '*' : '';
-const BNAME = id => TB[id] ? TB[id].name : (id === 'estereo' ? 'Caracol Estéreo' : id);
+const BNAME = id => TB[id] ? TB[id].name : ({ estereo: 'Caracol Estéreo', as: 'AS Colombia' }[id] || id);
 const blogoHtml = (id, w, cls = '') => id === 'estereo' ? `<span class="btext ${cls}">Caracol Estéreo</span>` : `<img class="${cls}" src="${blogo(id, w)}" alt="${esc(BNAME(id))}">`;
 const segName = s => s === 'VIS' ? 'Vivienda VIS' : s === 'NoVIS' ? 'Vivienda No VIS' : 'Empresarial';
 function fitRows(pid, light) {
@@ -478,7 +478,7 @@ function closeSheet() {
   vs(); setInterval(() => { vi = (vi + 1) % V.length; vs(); }, 2600);
   $('#voices').addEventListener('mouseover', e => { const f = e.target.closest('.vc'); if (f) { vi = +f.style.getPropertyValue('--i'); vs(); } });
 }
-makeCity($('#premCity'), { seed: 9, n: 13, base: '#262022', redP: .1, win: .45, grid: 'rgba(255,255,255,.06)' });
+if ($('#premCity')) makeCity($('#premCity'), { seed: 9, n: 13, base: '#262022', redP: .1, win: .45, grid: 'rgba(255,255,255,.06)' });
 
 /* ================= Criterio de medios: público → motivación → proyecto → medio → formato ================= */
 {
@@ -503,12 +503,12 @@ makeCity($('#premCity'), { seed: 9, n: 13, base: '#262022', redP: .1, win: .45, 
   av.addEventListener('mouseover', e => { const b = e.target.closest('button'); if (!b) return; $$('#avenue button').forEach(x => x.classList.toggle('on', x === b)); $('#runner').style.width = `calc(${b.dataset.i * 25}% + 8px)`; });
   /* talentos */
   const TT = D.TALENTS;
-  $('#ttabs').innerHTML = TT.map((t, i) => `<button role="tab" data-i="${i}">${['caracol', 'tropicana', 'los40', 'radioacktiva', 'besame'].includes(t.id) ? `<img src="${blogo(t.id, true)}" alt="${esc(t.name)}">` : `<span>${esc(t.name)}</span>`}</button>`).join('');
+  $('#ttabs').innerHTML = TT.map((t, i) => `<button role="tab" data-i="${i}">${['caracol', 'tropicana', 'los40', 'radioacktiva', 'besame', 'as'].includes(t.id) ? `<img src="${blogo(t.id, true)}" alt="${esc(t.name)}">` : `<span>${esc(t.name)}</span>`}</button>`).join('');
   const setT = i => {
     const t = TT[i];
     $$('#ttabs button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
     $('#tpanel').innerHTML = `<div class="th">${t.header ? `<img src="${asset(t.header)}" alt="${esc(t.name)}">` : ''}<div><h3>${esc(t.name)}</h3><p>${esc(t.note)}</p></div></div>
-      <div class="tgrid">${t.people.map(x => `<article class="tc">${x.img ? `<img src="${asset(x.img)}" alt="${esc(x.n)}">` : `<div class="tph">Foto por cargar</div>`}
+      <div class="tgrid">${t.people.map(x => `<article class="tc${x.wide ? ' wide' : ''}">${x.img ? `<img src="${asset(x.img)}" alt="${esc(x.n)}">` : `<div class="tph">Foto por cargar</div>`}
         <div><b>${esc(x.n)}</b><small>${esc(x.p)}</small><p><em>Idea para CP</em>${esc(x.idea)}</p></div></article>`).join('')}</div>`;
   };
   $('#ttabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setT(+b.dataset.i); });
@@ -533,6 +533,14 @@ makeCity($('#premCity'), { seed: 9, n: 13, base: '#262022', redP: .1, win: .45, 
   $('#exps').innerHTML = D.EXPERIENCES.map(x => `<article class="exp ${x.kind ? 'feat ' + x.kind : ''}">${vis(x)}
     <div class="eb"><h3>${esc(x.title)}</h3>
     <p class="ew">${esc(x.what)}</p><dl>${x.kind ? `<dt>Para quién</dt><dd>${esc(x.who)}</dd><dt>Prisa Media</dt><dd>${esc(x.brands)}</dd>` : ''}<dt>Qué buscamos</dt><dd>${esc(x.goal)}</dd></dl><p class="epj">${x.projects.map(pn).map(esc).join(' · ')}</p></div></article>`).join('');
+}
+
+/* ================= Eventos 2027 y alcance remoto ================= */
+{
+  if ($('#ev27')) $('#ev27').innerHTML = D.EVENTS27.map(e => `<article class="ev" data-b="${e.b}"><div class="evt"><span class="evlogo"><img src="${blogo(e.b, true)}" alt="${esc(BNAME(e.b))}"></span><em>${esc(e.when)}</em></div>
+    <h4>${esc(e.name)}</h4><p>${esc(e.what)}</p><p class="evcp"><b>Cómo entra CP</b>${esc(e.cp)}</p><small>${esc(PJ[e.pj].name)}</small></article>`).join('');
+  const IC = { radio: '<path d="M4 9h16v11H4z M8 9l9-5 M8 14.5a1.5 1.5 0 1 0 0 .01 M13 13h4 M13 16h4"/>', web: '<path d="M3 5h18v14H3z M3 9h18 M6 7h.01 M8 7h.01 M7 13h6 M7 16h10"/>', live: '<path d="M3 6h13v12H3z M16 10l5-3v10l-5-3 M7 10l4 2-4 2z"/>', chat: '<path d="M4 5h16v11H9l-5 4z M8 10h8 M8 13h5"/>' };
+  if ($('#remote')) $('#remote').innerHTML = D.REMOTE.map((r, i) => `<div class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[r.ic]}</svg><small>0${i + 1}</small><h4>${esc(r.t)}</h4><p>${esc(r.d)}</p></div>`).join('');
 }
 
 /* ================= Showroom ================= */
@@ -903,7 +911,7 @@ const secs = $$('main > section');
 secs.forEach(s => { const k = s.querySelector('.kicker b'); if (k && s.dataset.cap) k.textContent = s.dataset.cap; });
 let curS = 0;
 $('#dots').innerHTML = secs.map((s, i) => `<button data-i="${i}" aria-label="${esc(s.dataset.name)}"><span>${esc(s.dataset.name)}</span></button>`).join('');
-const CAPS = ['', 'Lo que construimos juntos', 'Lo que aprendimos', 'La gran revelación', 'Cada proyecto, una historia diferente', 'Nuestra propuesta 2027', 'Nuestra propuesta para los 12 meses', 'Un ecosistema para construir juntos'];
+const CAPS = ['', 'Lo que construimos juntos', 'Lo que aprendimos', 'Un lugar para lo que viene', 'Nuestra propuesta 2027', 'Nuestra propuesta para los 12 meses', 'Un ecosistema para construir juntos'];
 $('#menuNav').innerHTML = secs.map((s, i) => { const c = +s.dataset.cap, first = i === 0 || secs[i - 1].dataset.cap !== s.dataset.cap;
   return `${first && c ? `<p class="mcap"><small>Acto ${c}</small>${esc(CAPS[c])}</p>` : ''}<button data-i="${i}" class="${c ? 'sub' : ''}"><small>${c || ''}</small>${esc(s.dataset.name)}</button>`; }).join('');
 function go(id) {
@@ -956,7 +964,7 @@ addEventListener('resize', onScroll);
 onScroll();
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('go'); }), { threshold: .2 });
-$$('.city:not(.go), #premisa, #concepto').forEach(c => io.observe(c));
+$$('.city:not(.go)').forEach(c => io.observe(c));
 
 document.addEventListener('keydown', e => {
   const tag = (e.target.tagName || '').toLowerCase();

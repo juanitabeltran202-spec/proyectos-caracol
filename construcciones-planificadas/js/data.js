@@ -505,32 +505,39 @@ window.CP_DATA = {
 
   /* Capítulo 5A: talentos por emisora. Nombres y programas solo cuando están confirmados en el material. */
   TALENTS: [
-    { id: 'caracol', name: 'Caracol Radio', header: 'assets/t/caracol-talentos.jpg', note: 'Programas por confirmar para cada talento.', people: [
-      { n: 'Julio Sánchez', p: 'Programa por confirmar', img: 'assets/t/car-julio.jpg', idea: 'Una conversación sobre inversión inmobiliaria y ciudad, con voceros de CP, para inversionistas y compradores premium.' },
-      { n: 'Jorge Espinosa', p: 'Programa por confirmar', img: 'assets/t/car-jorge.jpg', idea: 'Recorrido en directo por la Torre T6 de CEMSA: cómo se construye la oficina de 2027.' }] },
-    { id: 'tropicana', name: 'Tropicana', header: 'assets/t/trop-grupo.jpg', note: 'Nombres y programas por confirmar: por eso aún no asignamos ideas a cada persona.', people: [
-      { n: 'Talentos de Tropicana', p: 'Nombres y programas por confirmar', img: 'assets/t/trop-grupo.jpg', idea: 'Mi primer lugar: retos al aire en las zonas comunes de Pinar 24 e historias de primera vivienda contadas por la audiencia.' }] },
-    { id: 'los40', name: 'Los40', header: 'assets/t/inexpertas.jpg', note: 'Inexpertas: lunes a viernes, 8 a 10 a. m. Composición de audiencia según el material compartido (59% mujeres, 41% hombres); fuente por confirmar. Impresentables: emisora por validar.', people: [
-      { n: 'Impresentables', p: 'Remoto desde Pinar 24 (2026)', img: 'assets/t/imp-1.jpg', idea: 'Amoblar en vivo un apartaestudio de 28 m² con ideas de la audiencia.' },
-      { n: 'Impresentables', p: 'Remoto desde Pinar 24 (2026)', img: 'assets/t/imp-2.jpg', idea: 'Reto entre talentos por el universo Boaterra: quién descubre más atributos.' },
-      { n: 'Isabela McCausland', p: 'Los40', img: 'assets/t/isabela.jpg', idea: 'Lifestyle: un día viviendo en Alsacia Arboré, del yoga en la terraza al parque de mascotas.' },
-      { n: 'Inexpertas', p: 'Lunes a viernes, 8 a 10 a. m.', img: 'assets/t/inexpertas.jpg', idea: 'Historias de primera vivienda contadas por la audiencia del programa.' }] },
-    { id: 'radioacktiva', name: 'Radioacktiva', header: 'assets/t/gallo-card.jpg', note: 'El Gallo, 6 a 10 a. m. (talentos 2026 según el material compartido).', people: [
-      { n: 'Pacho Cardona', p: 'El Gallo · capitanía del programa', img: 'assets/t/gallo-pacho.jpg', idea: 'El Gallo construye: los locutores compiten por levantar su edificio respondiendo sobre el proyecto.' },
-      { n: 'El Champion', p: 'El Gallo · insolencias sin filtro', img: 'assets/t/gallo-champion.jpg', idea: 'Reto en bicicleta por la Calle 26 hasta Boaterra Zelva.' },
-      { n: 'Catalina Bernal', p: 'El Gallo · curaduría musical', img: 'assets/t/gallo-catalina.jpg', idea: 'La banda sonora de cada proyecto: una playlist para cada universo.' },
-      { n: 'Lucho Gardeazábal', p: 'El Gallo · humor ácido', img: 'assets/t/gallo-lucho.jpg', idea: 'Lo que nadie te dice antes de comprar: humor con preguntas reales.' }] },
-    { id: 'besame', name: 'Bésame', header: 'assets/r26/besame-remoto.jpg', note: 'Talentos y programas por confirmar.', people: [
-      { n: 'Bésame', p: 'Talento por confirmar', img: 'assets/r26/besame-remoto.jpg', idea: 'Íntimo romántico en el teatrino de Serraclara para parejas que empiezan una nueva etapa.' }] },
+    { id: 'caracol', name: 'Caracol Radio', header: 'assets/t/caracol-talentos.jpg', note: 'Credibilidad y conversación para los proyectos de alto estrato, inversión y empresariales.', people: [
+      { n: 'Julio Sánchez', p: 'Caracol Radio', img: 'assets/t/car-julio.jpg', idea: 'Una conversación sobre inversión inmobiliaria y ciudad, con voceros de CP, para inversionistas y compradores de alto estrato.' },
+      { n: 'Jorge Espinosa', p: 'Caracol Radio', img: 'assets/t/car-jorge.jpg', idea: 'Recorrido en directo por la Torre T6 de CEMSA: cómo se construye la oficina de 2027.' }] },
+    { id: 'los40', name: 'Los40', header: '', note: 'Programas y grupos de talentos con los que Los40 conecta con jóvenes, primeros compradores y una audiencia adulta joven.', people: [
+      { wide: 1, n: 'Impresentables', p: 'Tercera temporada', img: 'assets/t/los40-impresentables.jpg', idea: 'Amoblar en vivo un apartaestudio de 28 m² en Pinar 24 con las ideas de la audiencia.' },
+      { wide: 1, n: '+De40', p: 'Rafa Cifuentes · Carlos Montoya · Tato Cepeda', img: 'assets/t/los40-masde40.jpg', idea: 'Lo que viene después de los 40: nuevas etapas, inversión y cambio de vivienda, contado con humor desde Serraclara o Rocca.' },
+      { wide: 1, n: 'Team Hater', p: 'Los40', img: 'assets/t/los40-teamhater.jpg', idea: 'Team Hater vs. el apartamento: el grupo debate sin filtro lo que sí y lo que no importa al comprar vivienda, y el proyecto responde.' },
+      { n: 'Isabela McCausland', p: 'Los40', img: 'assets/t/isabela.jpg', idea: 'Lifestyle: un día viviendo en Alsacia Arboré, del yoga en la terraza al parque de mascotas.' }] },
+    { id: 'tropicana', name: 'Tropicana', header: 'assets/t/trop-camion.jpg', note: 'La emisora que está en los barrios y con la gente: la mayor afinidad con compradores de vivienda VIS.', people: [
+      { wide: 1, n: 'La Tropa Roja', p: 'Natalia Rodríguez · Diego Giraldo (DJ) · Jhon Acevedo · José Faraón', img: 'assets/t/trop-troparoja.jpg', idea: 'El camión rojo llega a Pinar 24: la Tropa Roja cuenta en directo cómo amanece el barrio y recorre el proyecto con los vecinos.' },
+      { wide: 1, n: 'Las ExtraOrdinarias', p: 'Dariana Garzón · Juliana Cardona', img: 'assets/t/trop-extraordinarias.jpg', idea: 'Mujeres que estrenan: historias de mujeres que compraron su primera vivienda, con visita a Pinar 24 o Alsacia Arboré.' }] },
+    { id: 'radioacktiva', name: 'Radioacktiva', header: 'assets/t/gallo-card.jpg', note: 'Talentos de El Gallo · lunes a viernes, 6 a 10 a. m.', people: [
+      { n: 'Pacho Cardona', p: 'El Gallo', img: 'assets/t/gallo-pacho.jpg', idea: 'El Gallo construye: los locutores compiten por levantar su edificio respondiendo sobre el proyecto.' },
+      { n: 'El Champion', p: 'El Gallo', img: 'assets/t/gallo-champion.jpg', idea: 'Reto en bicicleta por la Calle 26 hasta Boaterra Zelva.' },
+      { n: 'Catalina Bernal', p: 'El Gallo', img: 'assets/t/gallo-catalina.jpg', idea: 'La banda sonora de cada proyecto: una playlist para cada universo.' },
+      { n: 'Lucho Gardeazábal', p: 'El Gallo', img: 'assets/t/gallo-lucho.jpg', idea: 'Lo que nadie te dice antes de comprar: humor con preguntas reales.' }] },
+    { id: 'besame', name: 'Bésame', header: 'assets/r26/besame-remoto.jpg', note: 'Emoción, familia y nuevas etapas: la emisora para parejas y familias que cambian de vivienda.', people: [
+      { n: 'Inexpertas', p: 'Bésame · lunes a viernes, 8 a 10 a. m.', img: 'assets/t/inexpertas.jpg', idea: 'Historias de primera vivienda y de cambio de casa contadas por las oyentes del programa.' },
+      { n: 'Bésame en vivo', p: 'Remoto en sala de ventas', img: 'assets/r26/besame-remoto.jpg', idea: 'Íntimo romántico en el teatrino de Serraclara para parejas que empiezan una nueva etapa.' }] },
+    { id: 'as', name: 'AS Colombia', header: '', note: 'La plataforma deportiva de Prisa Media en video, web, radio y redes. Audiencia 18+ de nivel socioeconómico medio y alto (60% hombres, 40% mujeres).', people: [
+      { wide: 1, n: 'MorninGol', p: 'Carlos Alemán · Liche Durán · Adrián Magnoli · Juan C. Ortiz · L-V 7 a 10 a. m.', img: 'assets/t/as-morningol.jpg', idea: 'El partido se ve en el sports bar de Pinar 24: transmisión y previa en vivo desde el proyecto.' },
+      { wide: 1, n: 'Rock & Gol del AS', p: 'Rafa Cifuentes · Luis K Guerrero · Cristian Pinzón · Sara Arciniegas · L-V 10 a. m. a 12 m.', img: 'assets/t/as-rockgol.jpg', idea: 'Fútbol, rock y terraza: un programa en vivo desde la terraza BBQ de Boaterra Rocca.' },
+      { wide: 1, n: 'El Pulso del Fútbol', p: 'César Augusto Londoño · Steven Arce · L-V 1 a 2 p. m.', img: 'assets/t/as-pulso.jpg', idea: 'Deporte y bienestar en Robledales Reservado: una conversación en su club deportivo.' },
+      { wide: 1, n: 'Bankeados', p: 'Carlos Alemán · Champion · AS + Radioacktiva', img: 'assets/t/as-bankeados.jpg', idea: 'Reto de penaltis en la cancha de un proyecto, con la audiencia votando en redes.' }] }
   ],
 
   /* Capítulo 5A: ideas de contenido donde el talento tiene un rol creativo */
   IDEAS: [
     { title: 'El talento visita el proyecto', sub: 'y descubre sus atributos en primera persona', talent: 'assets/t/car-jorge.jpg', who: 'Caracol Radio', bg: ['cemsa', 't6interior'], project: 'cemsa', platform: 'Radio + video horizontal', role: 'Reportero que recorre la Torre T6 y pregunta lo que un gerente preguntaría.' },
     { title: 'Los locutores construyen el edificio', sub: 'cada respuesta correcta suma un piso', talent: 'assets/t/gallo-pacho.jpg', who: 'Radioacktiva · El Gallo', bg: ['boaterra', 'aerea'], project: 'boaterra', platform: 'Radio + video + juego digital', role: 'Competidores: el reto revela los atributos del proyecto.', demo: 'demo-talent' },
-    { title: 'Reto entre talentos', sub: '60 segundos para descubrir espacios y beneficios', talent: 'assets/t/trop-grupo.jpg', who: 'Talentos de Tropicana', bg: ['pinar24', 'coworking'], project: 'pinar24', platform: 'Video vertical + menciones', role: 'Exploradores: corren por las zonas comunes y las presentan.' },
+    { title: 'Reto entre talentos', sub: '60 segundos para descubrir espacios y beneficios', talent: 'assets/t/trop-troparoja.jpg', who: 'Tropicana · La Tropa Roja', bg: ['pinar24', 'coworking'], project: 'pinar24', platform: 'Video vertical + menciones', role: 'Exploradores: corren por las zonas comunes y las presentan.' },
     { title: 'Lifestyle dentro del proyecto', sub: 'un día viviendo allí', talent: 'assets/t/isabela.jpg', who: 'Los40 · Isabela McCausland', bg: ['alsacia', 'yoga'], project: 'alsacia', platform: 'Reel + historias', role: 'Anfitriona: muestra la rutina posible en el proyecto.' },
-    { title: 'La cocina de lo que viene', sub: 'una receta en la cocina de un apartamento', talent: 'assets/t/trop-grupo.jpg', who: 'Talentos de Tropicana', bg: ['boaterra', 'salaT6'], project: 'boaterra', platform: 'Video + radio', role: 'Cocinero invitado: la cocina del proyecto es el set.' },
+    { title: 'La cocina de lo que viene', sub: 'una receta en la cocina de un apartamento', talent: 'assets/t/trop-extraordinarias.jpg', who: 'Tropicana · Las ExtraOrdinarias', bg: ['boaterra', 'salaT6'], project: 'boaterra', platform: 'Video + radio', role: 'Cocinero invitado: la cocina del proyecto es el set.' },
     { title: 'Hablemos de inversión', sub: 'una conversación a la medida del público', talent: 'assets/t/car-julio.jpg', who: 'Caracol Radio', bg: ['rocca', 'aerea26'], project: 'rocca', platform: 'Radio + podcast', role: 'Entrevistador: conversa con voceros de CP sobre ubicación y potencial.' }
   ],
 
@@ -541,6 +548,27 @@ window.CP_DATA = {
     { title: 'Encuentros privados en Robledales Reservado', img: 'assets/p/robledales-r2.jpg', ref: 'Render: club house de Robledales Reservado', what: 'Encuentros privados con invitados estratégicos, contenido especializado y recorrido guiado.', who: 'Compradores de alto patrimonio e inversionistas', projects: ['robledales'], brands: 'Caracol Radio con contenido editorial; la invitación es privada.', goal: 'Visitas calificadas y conversación de alto nivel.' },
     { title: 'Activaciones en ferias inmobiliarias', img: 'assets/r26/feria-stand.jpg', ref: 'Referencia: stand en Vive Expo 2026', what: 'El stand se vuelve estudio: contenido en vivo, juego digital, registro con QR y talentos invitados.', who: 'Visitantes de ferias, de todos los públicos', projects: ['pinar24', 'alsacia', 'boaterra'], brands: 'Las emisoras afines a cada proyecto transmiten y llevan talentos al stand.', goal: 'Registro de interesados conectado con el equipo comercial.' },
     { title: 'Experiencias de marca en los proyectos', img: 'assets/p/boaterra-cinema.jpg', ref: 'Render: teatrino de Boaterra Zelva', what: 'Un estreno en el teatrino, una clase en la terraza o un reto deportivo: el espacio del proyecto es el lugar del plan.', who: 'Audiencias de cada emisora, según el proyecto', projects: ['boaterra', 'robledales', 'alsacia'], brands: 'Radioacktiva, Los40 o Bésame convocan y cuentan la experiencia.', goal: 'Que la gente use el espacio antes de decidir vivir en él.' }
+  ],
+
+  /* Eventos 2027 de las marcas musicales (fuente: Musicales 2027, Prisa Media). Bogotá y nacionales. */
+  EVENTS27: [
+    { b: 'tropicana', when: 'Feb 5 al 28', name: 'Tour Cómo Amaneció Mi Barrio', what: 'Programa en vivo cada viernes desde un barrio.', cp: 'Un viernes desde Pinar 24: el barrio y el proyecto al aire.', pj: 'pinar24' },
+    { b: 'los40', when: 'Febrero', name: 'Jhonny Rivera · Concierto para un barrio', what: 'Concierto con artistas invitados, los Impresentables y un regalo para la comunidad.', cp: 'CP como aliado del regalo a la comunidad, cerca de Pinar 24.', pj: 'pinar24' },
+    { b: 'besame', when: 'Febrero', name: 'Íntimo Bésame · Juan Fernando Velasco', what: 'Íntimo musical de Bésame.', cp: 'Invitados de CP en el íntimo y una versión en un proyecto.', pj: 'serraclara' },
+    { b: 'los40', when: 'Marzo', name: 'Básico de 40', what: 'Presentaciones de artistas, aforo de 500 personas.', cp: 'Entradas para registrados de Alsacia Arboré y Pinar 24.', pj: 'alsacia' },
+    { b: 'tropicana', when: 'Marzo', name: 'Resuelve Con Ellas', what: 'Historias de mujeres que hacen, inspiran y solucionan, cada mañana.', cp: 'Mujeres que compraron su primera vivienda.', pj: 'pinar24' },
+    { b: 'besame', when: 'Marzo', name: 'Foro de la Mujer', what: 'Foro de Bésame dedicado a la mujer.', cp: 'Independencia y patrimonio: la vivienda como decisión propia.', pj: 'alsacia' },
+    { b: 'radioacktiva', when: 'Primer semestre', name: 'Rock’n Roll House · Temporada 2', what: 'Asados con bandas en casas.', cp: 'Una edición en la terraza BBQ de Boaterra Rocca.', pj: 'rocca' },
+    { b: 'radioacktiva', when: 'Primer semestre', name: 'Rock’n Gol · Final de la Champions League', what: 'La final de la Champions League con Radioacktiva y AS.', cp: 'La final se ve desde el sports bar de Pinar 24 o la terraza de Rocca.', pj: 'rocca' },
+    { b: 'los40', when: 'Mayo', name: '+De40 El Show', what: 'El podcast de Los40 en vivo.', cp: 'Episodio sobre nuevas etapas y cambio de vivienda.', pj: 'serraclara' },
+    { b: 'besame', when: 'Junio', name: 'Feria del Hogar, Salud y Belleza', what: 'Feria de Bésame del primer semestre.', cp: 'Stand de CP con recorrido virtual y registro.', pj: 'boaterra' }
+  ],
+  /* Cómo llevamos el proyecto a quien no puede ir (Línea 4) */
+  REMOTE: [
+    { ic: 'radio', t: 'En la programación', d: 'Secciones fijas donde la audiencia llama, pregunta y participa: “Pregúntele al asesor” al aire, concursos y votaciones que llevan al registro.' },
+    { ic: 'web', t: 'En nuestros sitios web', d: 'Un especial de cada proyecto en los sitios de nuestras marcas y en AS.com, con recorrido virtual, mapa y formulario de cita.' },
+    { ic: 'live', t: 'En vivo desde el proyecto', d: 'Transmisiones en YouTube, Instagram y TikTok desde las zonas comunes, con preguntas del chat respondidas en directo.' },
+    { ic: 'chat', t: 'Uno a uno', d: 'Recorrido guiado por videollamada o WhatsApp con un asesor, para quien vive lejos o no tiene tiempo de ir.' }
   ],
 
   /* Criterios para elegir el medio (capítulo 4) */
@@ -598,11 +626,11 @@ window.CP_DATA = {
      project: id de PROJECTS, o 'portafolio', o cualquier texto libre. */
   MONTHS: [
     { m: 'Enero', audience: 'Todos los públicos del portafolio', project: 'portafolio', territory: 'Contenido', idea: 'Lo que construimos juntos: los talentos cuentan qué empezó en 2026 y qué viene en 2027.', format: 'Cápsulas con talentos', channel: 'Caracol Radio · Tropicana · Bésame', objective: 'Presentar el concepto del año.', activation: 'Landing de registro “Lo que viene para mí”' },
-    { m: 'Febrero', audience: 'Quienes quieren independizarse', project: 'pinar24', territory: 'Contenido', idea: 'Mi primer lugar: historias de independencia.', format: 'Reto entre talentos + video vertical', channel: 'Tropicana · Los40', objective: 'Conectar con quien quiere independizarse.', activation: 'Reto digital con registro' },
+    { m: 'Febrero', audience: 'Quienes quieren independizarse', project: 'pinar24', territory: 'Evento', idea: 'Mi primer lugar: un viernes del Tour Cómo Amaneció Mi Barrio desde Pinar 24.', format: 'Remoto en vivo + video vertical', channel: 'Tropicana · La Tropa Roja', objective: 'Conectar con quien quiere independizarse.', activation: 'Tour Cómo Amaneció Mi Barrio (Tropicana, febrero)' },
     { m: 'Marzo', audience: 'Gerentes y directivos', project: 'cemsa', territory: 'Evento', idea: 'Foro Ciudad Empresarial: el futuro de las sedes corporativas.', format: 'Foro + entrevistas', channel: 'Caracol Radio', objective: 'Llegar a directivos y tomadores de decisión.', activation: 'Foro con invitados en CEMSA' },
-    { m: 'Abril', audience: 'Familias que buscan otro entorno', project: 'boaterra', territory: 'Experiencia', idea: 'Ciudad en movimiento: reto en bicicleta por la Calle 26.', format: 'Reto con talento + superimposición', channel: 'Radioacktiva', objective: 'Mostrar la vida conectada del universo Boaterra.', activation: 'Recorrido en bicicleta con la audiencia' },
-    { m: 'Mayo', audience: 'Primeros compradores', project: 'alsacia', territory: 'Contenido', idea: 'Listo para vivir: un día en Alsacia Arboré.', format: 'Lifestyle con talento', channel: 'Bésame · Caracol Radio', objective: 'Emocionar a quien estrena vivienda.', activation: 'Contenido grabado en el proyecto' },
-    { m: 'Junio', audience: 'Compradores premium', project: 'robledales', territory: 'Experiencia', idea: 'La vida en reserva: encuentro privado con invitados estratégicos.', format: 'Experiencia exclusiva + contenido editorial', channel: 'Caracol Radio', objective: 'Visitas calificadas de compradores premium.', activation: 'Recorrido guiado y conversación' },
+    { m: 'Abril', audience: 'Familias que buscan otro entorno', project: 'boaterra', territory: 'Experiencia', idea: 'Ciudad en movimiento: reto en bicicleta por la Calle 26 con El Gallo.', format: 'Reto con talento + superimposición', channel: 'Radioacktiva', objective: 'Mostrar la vida conectada del universo Boaterra.', activation: 'Rock’n Roll House T2 en la terraza de Rocca' },
+    { m: 'Mayo', audience: 'Primeros compradores', project: 'alsacia', territory: 'Contenido', idea: 'Listo para vivir: un día en Alsacia Arboré con Isabela McCausland.', format: 'Lifestyle con talento', channel: 'Los40', objective: 'Emocionar a quien estrena vivienda.', activation: '+De40 El Show en vivo (Los40, mayo)' },
+    { m: 'Junio', audience: 'Compradores de alto estrato', project: 'robledales', territory: 'Experiencia', idea: 'La vida en reserva: encuentro privado y una conversación de El Pulso del Fútbol en el club deportivo.', format: 'Experiencia exclusiva + contenido editorial', channel: 'Caracol Radio · AS Colombia', objective: 'Visitas calificadas de compradores de alto estrato.', activation: 'Feria del Hogar, Salud y Belleza (Bésame, junio)' },
     { m: 'Julio', audience: 'Todos los públicos', project: 'portafolio', territory: 'Digital', idea: 'La ciudad a tu alcance: el mapa del portafolio.', format: 'Herramienta digital + menciones', channel: 'Caracol Radio · Bésame · Tropicana', objective: 'Hacer útil la ubicación de cada proyecto.', activation: 'Mapa compartible por proyecto' },
     { m: 'Agosto', audience: 'Familias y parejas', project: 'serraclara', territory: 'Evento', idea: 'Serraclara en escena: íntimo musical en el teatrino.', format: 'Íntimo musical + transmisión', channel: 'Bésame', objective: 'Llevar invitados al proyecto.', activation: 'Invitados por registro previo' },
     { m: 'Septiembre', audience: 'Visitantes de ferias', project: 'portafolio', territory: 'Evento', idea: 'La feria como estudio: contenido en vivo, juego y registro con QR.', format: 'Experiencia en feria inmobiliaria', channel: 'Caracol Radio · Tropicana · Los40', objective: 'Captar interesados en temporada de ferias.', activation: 'Stand con talentos y juego digital' },

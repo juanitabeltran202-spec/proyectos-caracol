@@ -1227,3 +1227,48 @@ ol.read .tnar{display:block;font:600 24px/1.1 var(--disp);color:var(--c);margin-
 @media(max-width:900px){.voices{grid-template-columns:1fr 1fr}.vc{aspect-ratio:4/5}}
 #retl .hm img{object-fit:contain;background:#0d0d0e}
 .rescope{grid-template-columns:auto minmax(0,1fr)}
+
+/* ===================== v5 ===================== */
+.prem2{margin-top:clamp(26px,4vh,40px);display:grid;gap:6px;font:600 clamp(24px,2.6vw,40px)/1.08 var(--disp);letter-spacing:-.02em}
+.prem2 p:not(:last-child){opacity:.45}
+.prem2 b{color:var(--red);font-weight:600}
+#proyectos .cpt{color:#fff;font-size:clamp(44px,5.4vw,86px);line-height:.95}
+#proyectos .cpts{margin-top:10px;font:500 clamp(18px,1.6vw,24px)/1.2 var(--disp);color:var(--red)}
+/* talentos: tarjetas de grupo completas */
+.tgrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.tc.wide{grid-column:span 2}
+.tc.wide>img{aspect-ratio:auto;height:auto;object-fit:contain;background:#000}
+.th img{object-fit:contain;background:#000;max-height:320px}
+@media(max-width:700px){.tc.wide{grid-column:auto}}
+/* eventos 2027 */
+.ev27{margin-top:clamp(36px,6vh,64px)}
+.evh small{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--red);font-weight:700}
+.evh h3{margin-top:6px}
+.evh p{margin-top:8px;max-width:60ch;color:var(--mute)}
+.evl{margin-top:18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.ev{border-radius:16px;padding:14px;display:grid;gap:8px;align-content:start;color:#fff;background:#1b1b1d}
+.ev[data-b=tropicana]{background:#C8102E}.ev[data-b=los40]{background:#1d1d1f}.ev[data-b=besame]{background:#B0124F}.ev[data-b=radioacktiva]{background:#3b1d6e}
+.evt{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.evlogo{height:26px;display:flex;align-items:center}
+.evlogo img{height:100%;width:auto;max-width:96px;object-fit:contain}
+.evt em{font-style:normal;font-size:11px;font-weight:700;background:rgba(255,255,255,.18);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.ev h4{font:600 17px/1.15 var(--disp)}
+.ev p{font-size:13px;opacity:.85;line-height:1.35}
+.ev .evcp{opacity:1;background:rgba(255,255,255,.12);border-radius:10px;padding:8px}
+.ev .evcp b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.ev small{font-size:12px;opacity:.7}
+@media(max-width:1100px){.evl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* para quien no puede ir */
+.remote{margin:24px 0 8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rm{background:var(--graph);border-radius:18px;padding:18px;color:var(--warm);display:grid;gap:8px;align-content:start;border-top:3px solid var(--red)}
+.rm svg{width:34px;height:34px;color:#fff}
+.rm small{font-size:12px;opacity:.5}
+.rm h4{font:600 20px/1.1 var(--disp);color:#fff}
+.rm p{font-size:14px;line-height:1.45;opacity:.8}
+.rmt{margin:30px 0 14px;color:#fff}
+@media(max-width:900px){.remote{grid-template-columns:1fr 1fr}}
+/* criterio: logos sin deformar */
+.cmd{align-items:flex-start}
+.cmd img{height:auto!important;width:auto!important;max-height:24px;max-width:92px;object-fit:contain;flex:none}
+.cvs>div{align-items:flex-start}
+@media(max-width:700px){.evl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.ev{flex:none;width:78%;scroll-snap-align:start}}
