@@ -150,8 +150,8 @@ addEventListener('touchend',e=>{if(!tx)return;const dx=e.changedTouches[0].clien
 addEventListener('hashchange',()=>{const i=escenas.findIndex(s=>'#'+s.id===location.hash);if(i>=0)ir(i)});
 
 /* ---------- Encuadre ---------- */
-function medir(){const w=innerWidth,h=innerHeight;mob=w<820||w/h<1.05;raiz.className=mob?'mob':'desk';
- if(mob){k=w/390;X=Y=0;H=h/k;$('#stage').style.transform=''}else{const util=h-58;k=Math.min(w/1600,util/900);X=(w-1600*k)/2;Y=(util-900*k)/2;ex=X/k;ey=Math.max(Y,0)/k;$('#stage').style.transform=`translate(${X}px,${Y}px) scale(${k})`}
+function medir(){const w=innerWidth,h=innerHeight;mob=w<820||w/h<.95;raiz.className=mob?'mob':'desk';
+ if(mob){k=Math.min(w/390,h/740);X=(w-390*k)/2;Y=0;H=h/k;raiz.style.setProperty('--k',k);$('#stage').style.transform=''}else{const util=h-58;k=Math.min(w/1600,util/900);X=(w-1600*k)/2;Y=(util-900*k)/2;ex=X/k;ey=Math.max(Y,0)/k;$('#stage').style.transform=`translate(${X}px,${Y}px) scale(${k})`}
  $('#mundo').setAttribute('transform',`translate(${X} ${Y}) scale(${k})`);
  FOTOS.forEach(f=>{const r=(mob?f.m:f.d)?.();f.im.setAttribute('href',`img/${mob&&f.ms||f.src}.webp`);if(r)['x','y','width','height'].forEach((a,i)=>f.im.setAttribute(a,r[i]))});
  if(vista){hacia=desde=poseDe(actual);const ag=$('.agenda');ag&&fija()}}

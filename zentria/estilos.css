@@ -105,17 +105,17 @@ label{display:block;color:var(--p);font-weight:600}input{display:block;width:100
 .desk .t1{left:950px;top:30px}.desk .t2{left:660px;top:520px}.desk .t3{left:1240px;top:520px}
 
 /* ===== Móvil ===== */
-.mob body{font-size:17px}.mob #stage section{position:fixed;inset:0;overflow-y:auto;padding:96px 22px 100px}
+.mob body{font-size:17px}.mob #stage section{position:fixed;inset:0;overflow-y:auto;padding:calc(96px*max(1,var(--k,1))) max(22px,calc(50vw - 300px)) 100px}
 .mob h2{font-size:32px;margin-bottom:18px}.mob #portada h1{font-size:33px}.mob #portada h1 b{font-size:50px}.mob #portada{padding-top:28px!important}.mob .marca{width:150px;margin-bottom:34px}.mob #portada p{margin:10px 0 18px}.mob .prisa{position:absolute;right:22px;top:26px;width:110px}
 .mob #balance-2026 h2{font-size:24px;font-weight:600;text-transform:none;line-height:1.2;margin-top:8px}.mob .sub{font-size:15px}.mob .sub b{color:var(--p);display:block}
 .mob .kpis{border-radius:28px;padding:20px 22px;display:grid;gap:16px}.mob .kpis strong{font-size:46px;line-height:1}.mob .kpis h3{font-size:16px}.mob .kpis p{font-size:15px}
 .mob .terr{margin:22px 0}.mob .terr h3{font-size:16px;color:var(--p)}.mob .terr div{display:flex;justify-content:space-between;font-size:14px}.mob .terr strong{display:block;font-size:36px;line-height:1.2}
-.mob .mapa{position:relative;height:calc(100vw - 20px);margin:10px 0}.mob .mapa text{font-size:23px}.mob .leyenda button{min-height:44px}.mob .fuente{display:block;margin-top:14px;font-size:13px}
+.mob .mapa{position:relative;height:min(calc(100vw - 20px),600px);margin:10px 0}.mob .mapa text{font-size:23px}.mob .leyenda button{min-height:44px}.mob .fuente{display:block;margin-top:14px;font-size:13px}
 .mob .red{width:100%;height:520px}.mob .objs button{display:block;margin-bottom:28px}.mob .objs img{width:80%;margin-bottom:12px}.mob .objs i{font-size:64px}.mob .objs b{font-size:21px}
 .mob .caps{display:grid;gap:12px}.mob .caps button{height:104px;border-radius:52px;padding-left:26px;font-size:14px;line-height:1.25;transition:height .5s,background .4s}.mob .caps button.on{height:160px}.mob .caps b{font-size:19px}.mob .caps span{flex:0 0 44%}.mob .caps img{width:50%;height:100%;object-fit:cover;border-radius:52px}
 .mob .exp{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px;justify-items:center}.mob .exp .hub{width:170px;height:170px;gap:10px;order:3}.mob .exp .hub img{max-width:100px;max-height:40px}.mob .exp button{width:150px;text-align:center;font-size:15px;font-weight:600;line-height:1.2}.mob .exp span{width:150px;height:150px;margin-bottom:8px;border:6px solid var(--o)}.mob .exp .on span{border-color:var(--p)}.mob .n3{order:4}
 .mob .ojo{margin-bottom:28px}.mob .ojo .m{width:100%;margin-bottom:10px}.mob .ojo .lg{height:40px;margin-bottom:8px}.mob .ojo.b .lg{height:28px}
-.mob #eventos{padding-top:250px!important}.mob #eventos h2{font-size:44px;margin-bottom:6px}.mob .agenda{background:var(--p);border-radius:28px;padding:20px;margin-top:20px;display:grid;gap:12px}.mob .fija{color:#fff}.mob article{padding:18px;border-radius:20px}.mob article div img{max-height:120px;max-width:100%;margin-bottom:10px}.mob label{font-size:14px;margin-top:10px}.mob input{font-size:17px;min-height:40px}
+.mob #eventos{padding-top:calc(250px*var(--k,1))!important}.mob #eventos h2{font-size:44px;margin-bottom:6px}.mob .agenda{background:var(--p);border-radius:28px;padding:20px;margin-top:20px;display:grid;gap:12px}.mob .fija{color:#fff}.mob article{padding:18px;border-radius:20px}.mob article div img{max-height:120px;max-width:100%;margin-bottom:10px}.mob label{font-size:14px;margin-top:10px}.mob input{font-size:17px;min-height:40px}
 .mob #besame h2{color:var(--p);font-size:48px}.mob #besame p{margin-bottom:12px}
 .mob .tabs button{padding:8px 0;min-height:44px}.mob .tabs b{font-size:19px}.mob .tabs .on b{font-size:25px}.mob .rueda{position:relative;width:340px;height:340px;margin:20px auto 0}.mob .rueda::before{content:'';position:absolute;inset:55px;border-radius:50%;border:4px solid var(--o)}.mob .rueda .hub{width:136px;height:136px;gap:4px}.mob .rueda .hub img{width:96px}.mob .rueda button{border-width:4px}
 .mob .fin{text-align:center}.mob .fin h2{font-size:23px}.mob .logos{gap:26px}.mob .logos img{width:125px}
@@ -123,3 +123,4 @@ label{display:block;color:var(--p);font-weight:600}input{display:block;width:100
 .mob #puntos,.mob #bFull{display:none}.mob #menu ol{columns:1}
 @media(max-width:1000px){#puntos button{width:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mob #un-proposito{padding-top:36px!important}
