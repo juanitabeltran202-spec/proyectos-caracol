@@ -547,17 +547,26 @@ window.CP_DATA = {
 
   /* Eventos 2027 de las marcas musicales (fuente: Musicales 2027, Prisa Media). Bogotá y nacionales. */
   EVENTS27: [
-    { b: 'tropicana', when: 'Feb 5 al 28', name: 'Tour Cómo Amaneció Mi Barrio', what: 'Programa en vivo cada viernes desde un barrio.', cp: 'Un viernes desde Pinar 24: el barrio y el proyecto al aire.', pj: 'pinar24' },
-    { b: 'los40', when: 'Febrero', name: 'Jhonny Rivera · Concierto para un barrio', what: 'Concierto con artistas invitados, los Impresentables y un regalo para la comunidad.', cp: 'CP como aliado del regalo a la comunidad, cerca de Pinar 24.', pj: 'pinar24' },
-    { b: 'besame', when: 'Febrero', name: 'Íntimo Bésame · Juan Fernando Velasco', what: 'Íntimo musical de Bésame.', cp: 'Invitados de CP en el íntimo y una versión en un proyecto.', pj: 'serraclara' },
-    { b: 'los40', when: 'Marzo', name: 'Básico de 40', what: 'Presentaciones de artistas, aforo de 500 personas.', cp: 'Entradas para registrados de Alsacia Arboré y Pinar 24.', pj: 'alsacia' },
-    { b: 'tropicana', when: 'Marzo', name: 'Resuelve Con Ellas', what: 'Historias de mujeres que hacen, inspiran y solucionan, cada mañana.', cp: 'Mujeres que compraron su primera vivienda.', pj: 'pinar24' },
-    { b: 'besame', when: 'Marzo', name: 'Foro de la Mujer', what: 'Foro de Bésame dedicado a la mujer.', cp: 'Independencia y patrimonio: la vivienda como decisión propia.', pj: 'alsacia' },
-    { b: 'radioacktiva', when: 'Primer semestre', name: 'Rock’n Roll House · Temporada 2', what: 'Asados con bandas en casas.', cp: 'Una edición en la terraza BBQ de Boaterra Rocca.', pj: 'rocca' },
-    { b: 'radioacktiva', when: 'Primer semestre', name: 'Rock’n Gol · Final de la Champions League', what: 'La final de la Champions League con Radioacktiva y AS.', cp: 'La final se ve desde el sports bar de Pinar 24 o la terraza de Rocca.', pj: 'rocca' },
-    { b: 'los40', when: 'Mayo', name: '+De40 El Show', what: 'El podcast de Los40 en vivo.', cp: 'Episodio sobre nuevas etapas y cambio de vivienda.', pj: 'serraclara' },
-    { b: 'besame', when: 'Junio', name: 'Feria del Hogar, Salud y Belleza', what: 'Feria de Bésame del primer semestre.', cp: 'Stand de CP con recorrido virtual y registro.', pj: 'boaterra' }
+    { k: 'intimo', b: 'besame', when: 'Íntimo Bésame · febrero', name: 'Juan Fernando Velasco', sub: 'Íntimo en la sala de ventas', venue: 'serraclara', img: 'assets/p/serraclara-salaE.jpg', cp: 'Una versión del Íntimo Bésame con Juan Fernando Velasco para 60 invitados de CP, en la sala de ventas.' },
+    { k: 'foro', b: 'caracol', when: 'Propuesta Caracol Radio', name: 'Foro Ciudad Empresarial', sub: 'El futuro de las sedes corporativas', venue: 'cemsa', img: 'assets/p/cemsa-t6amen.jpg', cp: 'Empresarios y directivos en el auditorio de la Torre T6, moderado y transmitido por Caracol Radio.' },
+    { k: 'barrio', b: 'tropicana', when: 'Tropicana · febrero 5 al 28', name: 'Cómo Amaneció Mi Barrio', sub: 'En vivo desde Pinar 24', venue: 'pinar24', img: 'assets/p/pinar24-fachada.jpg', cp: 'Un viernes del tour se transmite desde Pinar 24 con la Tropa Roja.' },
+    { k: 'show', b: 'los40', when: 'Los40 · mayo', name: '+De40 El Show', sub: 'El podcast en vivo desde el teatrino', venue: 'boaterra', img: 'assets/p/boaterra-cinema.jpg', cp: 'Un episodio en vivo en el teatrino de Boaterra Zelva sobre nuevas etapas.' },
+    { k: 'house', b: 'radioacktiva', when: 'Radioacktiva · temporada 2', name: 'Rock’n Roll House', sub: 'Asado con banda en la terraza', venue: 'rocca', img: 'assets/p/rocca-bbq.jpg', cp: 'Una edición en la terraza BBQ de Boaterra Rocca.' },
+    { k: 'gol', b: 'radioacktiva', when: 'Radioacktiva + AS', name: 'Rock’n Gol · Final de la Champions', sub: 'La final en el sports bar', venue: 'pinar24', img: 'assets/p/pinar24-sportbar.jpg', cp: 'La final se ve en el sports bar de Pinar 24, con transmisión en vivo.' },
+    { k: 'feria', b: 'besame', when: 'Bésame · junio', name: 'Feria del Hogar, Salud y Belleza', sub: 'Stand con recorrido virtual', venue: 'alsacia', img: 'assets/r26/feria-stand.jpg', cp: 'Stand de CP con recorrido virtual y registro de interesados.' }
   ],
+  /* Afinidad de los proyectos TOP (empresariales y alto estrato). Fuentes en cada dato. */
+  TOP: {
+    leaders: { value: '57%', label: '6 de cada 10 líderes de opinión en Colombia se informan en radio con Caracol', source: 'Panel de Opinión, Cifras y Conceptos, septiembre 2025' },
+    target: 'Líderes empresariales y alto poder adquisitivo',
+    profile: 'Principalmente hombres (59%), de niveles socioeconómicos 4 a 6 (51%) y entre 25 y 54 años (64%).',
+    reach: '394.000', cov: '35%', aff: '129',
+    /* y = posición aproximada en la gráfica de la fuente (no es la cifra exacta de afinidad) */
+    brands: [['caracol', '236.000', 131], ['tropicana', '161.000', 141], ['besame', '102.000', 102], ['radioacktiva', '17.700', 116], ['los40', '13.500', 80]],
+    source: 'TGI Choices R3 2026',
+    projects: ['robledales', 'cemsa', 'oficinas', 'rocca']
+  },
+
   /* Cómo llevamos el proyecto a quien no puede ir (Línea 4) */
   REMOTE: [
     { ic: 'radio', t: 'En la programación', d: 'Secciones fijas donde la audiencia llama, pregunta y participa: “Pregúntele al asesor” al aire, concursos y votaciones que llevan al registro.' },

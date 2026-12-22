@@ -513,11 +513,11 @@ if ($('#premCity')) makeCity($('#premCity'), { seed: 9, n: 13, base: '#262022', 
   $('#ttabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setT(+b.dataset.i); });
   setT(0);
   /* ideas de contenido */
-  $('#ideas').innerHTML = D.IDEAS.map(x => { const p = PJ[x.project];
+  if ($('#ideas')) $('#ideas').innerHTML = D.IDEAS.map(x => { const p = PJ[x.project];
     return `<article class="icard"><div class="iv" style="background-image:url(${pimg(PJ[x.bg[0]], x.bg[1])})"><img class="it" src="${asset(x.talent)}" alt=""><span class="ilive">${esc(x.who)}</span>
       <div class="icap"><b>${esc(x.title)}</b><span>${esc(x.sub)}</span></div><span class="ipj">${esc(p.name)}</span></div>
       <div class="ib"><p><small>Rol del talento</small>${esc(x.role)}</p><p><small>Plataforma</small>${esc(x.platform)}</p>${x.demo ? `<button class="btn" data-demo-go="${x.demo}" style="color:#fff">Jugar la demo →</button>` : ''}</div></article>`; }).join('');
-  $('#ideas').addEventListener('click', e => { const b = e.target.closest('[data-demo-go]'); if (b) { showDemo(b.dataset.demoGo); go('showroom'); } });
+  if ($('#ideas')) $('#ideas').addEventListener('click', e => { const b = e.target.closest('[data-demo-go]'); if (b) { showDemo(b.dataset.demoGo); go('showroom'); } });
   /* experiencias */
   const pn = id => PJ[id].name;
   const vis = x => x.kind === 'intimo'
@@ -529,17 +529,34 @@ if ($('#premCity')) makeCity($('#premCity'), { seed: 9, n: 13, base: '#262022', 
         <svg class="mstage" viewBox="0 0 400 260" aria-hidden="true"><g fill="rgba(10,14,22,.92)">${[130, 200, 270].map(x => `<circle cx="${x}" cy="150" r="12"/><path d="M${x - 18} 196q18-40 36 0z"/><rect x="${x - 22}" y="196" width="44" height="6" rx="2"/>`).join('')}</g><rect x="96" y="204" width="208" height="3" fill="#C9A45C"/></svg>
         <div class="lower"><img src="${blogo('caracol', true)}" alt="Caracol Radio"><div><b>Foro Ciudad Empresarial</b><span>El futuro de las sedes corporativas · propuesta</span></div></div><span class="eref">${esc(x.ref)}</span></div>`
     : `<div class="ei"><img src="${asset(x.img)}" alt=""><span>${esc(x.ref)}</span></div>`;
-  $('#exps').innerHTML = D.EXPERIENCES.map(x => `<article class="exp ${x.kind ? 'feat ' + x.kind : ''}">${vis(x)}
+  if ($('#exps')) $('#exps').innerHTML = D.EXPERIENCES.map(x => `<article class="exp ${x.kind ? 'feat ' + x.kind : ''}">${vis(x)}
     <div class="eb"><h3>${esc(x.title)}</h3>
     <p class="ew">${esc(x.what)}</p><dl>${x.kind ? `<dt>Para quién</dt><dd>${esc(x.who)}</dd><dt>Prisa Media</dt><dd>${esc(x.brands)}</dd>` : ''}<dt>Qué buscamos</dt><dd>${esc(x.goal)}</dd></dl><p class="epj">${x.projects.map(pn).map(esc).join(' · ')}</p></div></article>`).join('');
 }
 
 /* ================= Eventos 2027 y alcance remoto ================= */
 {
-  if ($('#ev27')) $('#ev27').innerHTML = D.EVENTS27.map(e => `<article class="ev" data-b="${e.b}"><div class="evt"><span class="evlogo"><img src="${blogo(e.b, true)}" alt="${esc(BNAME(e.b))}"></span><em>${esc(e.when)}</em></div>
-    <h4>${esc(e.name)}</h4><p>${esc(e.what)}</p><p class="evcp"><b>Cómo entra CP</b>${esc(e.cp)}</p><small>${esc(PJ[e.pj].name)}</small></article>`).join('');
+  const evDeco = k => k === 'intimo'
+      ? `<div class="evspot"></div><svg class="evstage" viewBox="0 0 400 140" aria-hidden="true"><g fill="#0c0a0a">${[40, 90, 140, 260, 310, 360].map((x, j) => `<circle cx="${x}" cy="${104 - (j % 2) * 4}" r="11"/><path d="M${x - 17} 140q17-32 34 0z"/>`).join('')}<rect x="198" y="44" width="2.4" height="96"/><circle cx="199.2" cy="42" r="5"/></g></svg>`
+      : k === 'foro' ? `<svg class="evstage" viewBox="0 0 400 140" aria-hidden="true"><g fill="rgba(8,12,22,.95)">${[150, 200, 250].map(x => `<circle cx="${x}" cy="88" r="10"/><path d="M${x - 15} 126q15-34 30 0z"/>`).join('')}<rect x="120" y="126" width="160" height="3" fill="#C9A45C"/></g></svg>`
+      : k === 'barrio' || k === 'show' || k === 'gol' ? `<span class="evlive">EN VIVO</span>` : '';
+  if ($('#ev27')) $('#ev27').innerHTML = D.EVENTS27.map((e, i) => `<article class="evc ${e.k}${i < 2 ? ' big' : ''}">
+    <div class="evm"><img src="${asset(e.img)}" alt="" loading="lazy"><div class="evshade"></div>${evDeco(e.k)}
+      <div class="evlock"><img src="${blogo(e.b, true)}" alt="${esc(BNAME(e.b))}"><small>${esc(e.when)}</small><b>${esc(e.name)}</b><span>${esc(e.sub)} · ${esc(PJ[e.venue].name)}</span></div></div>
+    <p>${esc(e.cp)}</p></article>`).join('');
   const IC = { radio: '<path d="M4 9h16v11H4z M8 9l9-5 M8 14.5a1.5 1.5 0 1 0 0 .01 M13 13h4 M13 16h4"/>', web: '<path d="M3 5h18v14H3z M3 9h18 M6 7h.01 M8 7h.01 M7 13h6 M7 16h10"/>', live: '<path d="M3 6h13v12H3z M16 10l5-3v10l-5-3 M7 10l4 2-4 2z"/>', chat: '<path d="M4 5h16v11H9l-5 4z M8 10h8 M8 13h5"/>' };
   if ($('#remote')) $('#remote').innerHTML = D.REMOTE.map((r, i) => `<div class="rm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[r.ic]}</svg><small>0${i + 1}</small><h4>${esc(r.t)}</h4><p>${esc(r.d)}</p></div>`).join('');
+}
+
+/* ================= Afinidad proyectos TOP ================= */
+if ($('#topg')) {
+  const T = D.TOP, ymin = 60, ymax = 160;
+  const bub = T.brands.map(([id, r, y], i) => { const n = parseFloat(r.replace(/\./g, '')); const d = Math.max(22, Math.sqrt(n / 236000) * 120);
+    return `<div class="tbub${y < 100 ? ' lo' : ''}" style="left:${12 + i * 19}%;bottom:${(y - ymin) / (ymax - ymin) * 100}%;--d:${d.toFixed(0)}px"><i></i><img src="${blogo(id, true)}" alt="${esc(BNAME(id))}"><b>${r}</b></div>`; }).join('');
+  $('#topg').innerHTML = `<div class="tlead"><b>${T.leaders.value}</b><p>${esc(T.leaders.label)}</p><small>Fuente: ${esc(T.leaders.source)}</small></div>
+    <div class="tmain"><div class="tchart"><small class="tct">Audiencia: ${esc(T.target)}</small><div class="tplot"><span class="tideal">Afinidad ideal (100)</span>${bub}</div><small class="tsrc">Tamaño = personas alcanzadas. Altura = afinidad, aproximada a la gráfica de la fuente. Fuente: ${esc(T.source)}</small></div>
+    <div class="tside"><div class="treach"><small>Alcance Prisa Media</small><b>${T.reach}</b><div><span><b>${T.cov}</b> cobertura</span><span><b>${T.aff}</b> afinidad</span></div></div>
+      <p>${esc(T.profile)}</p><div class="tpj"><small>Proyectos donde aplica</small>${T.projects.map(id => `<span style="--c:${PJ[id].color}">${esc(PJ[id].name)}</span>`).join('')}</div></div></div>`;
 }
 
 /* ================= Showroom ================= */
@@ -910,7 +927,7 @@ const secs = $$('main > section');
 secs.forEach(s => { const k = s.querySelector('.kicker b'); if (k && s.dataset.cap) k.textContent = s.dataset.cap; });
 let curS = 0;
 $('#dots').innerHTML = secs.map((s, i) => `<button data-i="${i}" aria-label="${esc(s.dataset.name)}"><span>${esc(s.dataset.name)}</span></button>`).join('');
-const CAPS = ['', 'Lo que construimos juntos', 'Lo que aprendimos', 'Un lugar para lo que viene', 'Nuestra propuesta 2027', 'Nuestra propuesta para los 12 meses', 'Un ecosistema para construir juntos'];
+const CAPS = ['', 'Lo que construimos juntos', 'Lo que aprendimos', 'Un lugar para lo que viene', 'Nuestra propuesta 2027', 'Nuestra propuesta para los 12 meses', 'Ecosistema y afinidad'];
 $('#menuNav').innerHTML = secs.map((s, i) => { const c = +s.dataset.cap, first = i === 0 || secs[i - 1].dataset.cap !== s.dataset.cap;
   return `${first && c ? `<p class="mcap"><small>Acto ${c}</small>${esc(CAPS[c])}</p>` : ''}<button data-i="${i}" class="${c ? 'sub' : ''}"><small>${c || ''}</small>${esc(s.dataset.name)}</button>`; }).join('');
 function go(id) {
