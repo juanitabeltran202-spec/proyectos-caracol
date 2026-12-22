@@ -479,19 +479,14 @@ window.CP_DATA = {
   /* Capítulo 1: recap 2026. Las métricas sin valor se muestran como "por validar".
      Completar con el FLOW 2026 y la data de emisoras. Cada cifra: nombre, unidad, periodo y fuente. */
   RECAP: {
-    scope: [
-      { value: '7', label: 'proyectos de Construcciones Planificadas acompañados', source: 'Equipo comercial Prisa Media' }
+    /* Resultados mayo–octubre 2026. Fuentes: TGI CO 2026 R3 (radio) y Metricool 2026 (redes). */
+    stats: [
+      { value: '1.609.000', label: 'personas alcanzadas al mes en radio, aproximadamente', detail: 'Antena y streaming de Caracol Radio, Los40 y Bésame', source: 'TGI CO 2026 R3', kind: 'Alcance en radio' },
+      { value: '427.533', label: 'visualizaciones con solo 2 videos', detail: 'Amplificados en Instagram y TikTok de Los40 y Caracol Radio', source: 'Metricool 2026', kind: 'Video en redes' },
+      { value: '9.082', label: 'interacciones', detail: 'Engagement de 2,1%', source: 'Metricool 2026', kind: 'Participación' }
     ],
-    stations: ['los40', 'caracol', 'besame'],
-    stationsNote: 'Según el material 2026.',
-    /* Cinco familias de datos que no se mezclan. Completar cada item con valor, periodo y fuente. */
-    families: [
-      { id: 'res', name: 'Resultados de la campaña', hint: 'Registros, visitas o citas atribuidas', items: [] },
-      { id: 'aud', name: 'Audiencias de los medios', hint: 'Oyentes de las emisoras que participaron', items: [] },
-      { id: 'cont', name: 'Indicadores de contenido', hint: 'Cuñas, menciones, piezas, remotos', items: [] },
-      { id: 'reach', name: 'Alcance e impresiones', hint: 'Personas alcanzadas e impresiones digitales', items: [] },
-      { id: 'part', name: 'Participación e interacciones', hint: 'Reproducciones, interacciones, asistentes', items: [] }
-    ],
+    amplified: ['pinar24', 'alsacia', 'serraclara', 'robledales', 'boaterra', 'cemsa'],
+    stations: ['caracol', 'los40', 'besame'],
     hitos: [
       { date: '19 y 20 de septiembre', type: 'Contenido digital', brand: 'los40', title: 'Un talento de Los40 invita a la Expo Vivienda Caracol', text: 'Video vertical grabado en un proyecto de CP: “No solo vienes a dormir”.', media: 'video', src: 'assets/v/los40-reel-cp.mp4', poster: 'assets/v/los40-reel-cp.jpg', vertical: true },
       { date: 'Sábado 26 de septiembre · 9:00 a 11:00 a. m.', type: 'Remoto', brand: '', title: 'Impresentables desde Pinar 24', text: 'Transmisión desde Av. La Esperanza con Av. Ciudad de Cali: “Un proyecto VIS diseñado para tu próximo comienzo”.', media: 'img', src: 'assets/r26/impresentables-pinar.jpg', vertical: true },

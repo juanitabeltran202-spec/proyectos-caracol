@@ -451,10 +451,9 @@ function closeSheet() {
 /* ================= Capítulo 1: lo que construimos juntos ================= */
 {
   const R = D.RECAP;
-  $('#rescope').innerHTML = R.scope.map(x => `<div class="rsc"><b>${esc(x.value)}</b><span>${esc(x.label)}</span><small>Fuente: ${esc(x.source)}</small></div>`).join('') +
-    `<div class="rsc st"><div class="stl">${R.stations.map(id => `<img src="${blogo(id, true)}" alt="${esc(BNAME(id))}">`).join('')}</div><span>Emisoras que participaron</span><small>${esc(R.stationsNote)}</small></div>`;
-  if (!R.families.some(f => f.items.length)) $('.refam').remove(); else $('#fams').innerHTML = R.families.map((f, i) => `<div class="fam"><small>${String(i + 1).padStart(2, '0')}</small><h4>${esc(f.name)}</h4>
-    ${f.items.length ? f.items.map(x => `<div class="fv"><b>${esc(x.value)}</b><span>${esc(x.label)}</span><em>${esc(x.period)} · Fuente: ${esc(x.source)}</em></div>`).join('') : `<div class="fv nov"><b>—</b><span>${esc(f.hint)}</span><em>Dato por cargar con su fuente</em></div>`}</div>`).join('');
+  $('#rescope').innerHTML = `<div class="rstats">${R.stats.map((x, i) => `<div class="rst" style="--i:${i}"><small>${esc(x.kind)} · mayo a octubre 2026</small><b data-n="${esc(x.value)}">${esc(x.value)}</b><span>${esc(x.label)}</span><em>${esc(x.detail)}</em><i>Fuente: ${esc(x.source)}</i></div>`).join('')}</div>
+    <div class="ramp"><div><small>Proyectos amplificados</small><div class="rpj">${R.amplified.map(id => `<span style="--c:${PJ[id].color}">${esc(PJ[id].name)}</span>`).join('')}</div></div>
+    <div><small>Emisoras</small><div class="stl">${R.stations.map(id => `<img src="${blogo(id, true)}" alt="${esc(BNAME(id))}">`).join('')}</div></div></div>`;
   $('#retl').innerHTML = R.hitos.map((x, i) => `<article class="hito ${x.vertical ? 'v' : ''}">
       <button class="hm" data-h="${i}" aria-label="Ver ${esc(x.title)}">${x.media === 'video' ? `<img src="${asset(x.poster)}" alt=""><span class="play">▶</span>` : `<img src="${asset(x.src)}" alt="">`}</button>
       <div class="ht"><div class="hb">${x.brand ? blogoHtml(x.brand, true) : ''}<span>${esc(x.type)}</span></div><b>${esc(x.title)}</b><p>${esc(x.text)}</p><small>${esc(x.date)}</small></div></article>`).join('');
