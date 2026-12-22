@@ -1,9 +1,33 @@
-{
+(async()=>{
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const QUIETO=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const NS='http://www.w3.org/2000/svg',svgEl=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
 const escenas=$$('#stage section'),raiz=document.documentElement;
 let actual=0,mob=false,k=1,X=0,Y=0,ex=0,ey=0,H=844;
+
+/* ---------- Textos: textos.json manda sobre el HTML; ?editar activa la edición ---------- */
+const campos=Object.fromEntries($$('#stage [k]').map(e=>[e.getAttribute('k'),e])),EDITAR=new URLSearchParams(location.search).has('editar');
+const cifra=v=>{const m=/^\s*([\d.]*\d(?:,(\d+))?)(.*)$/.exec(v);return m&&{n:+m[1].replace(/\./g,'').replace(',','.'),d:(m[2]||'').length,s:m[3]}};
+const poner=(k,v)=>{const e=campos[k];if(!e||typeof v!=='string')return;if('n' in e.dataset){const c=cifra(v);if(c){e.dataset.n=c.n;e.dataset.d=c.d;e.dataset.s=c.s}if(EDITAR)e.textContent=v}else e.textContent=v};
+const publicado={};
+const carga=fetch('textos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(t=>{for(const k in t)if(campos[k]&&typeof t[k]==='string'){publicado[k]=t[k];poner(k,t[k])}}).catch(()=>{});
+await(EDITAR?carga:Promise.race([carga,new Promise(f=>setTimeout(f,1500))]));
+if(EDITAR){const CL='zentria-borrador',est=$('#edEstado');let bor={};try{bor=JSON.parse(localStorage.getItem(CL))||{}}catch{}
+ for(const k in campos)publicado[k]??=campos[k].textContent;
+ const guardar=()=>{for(const k in bor)if(!campos[k]||bor[k]===publicado[k])delete bor[k];const n=Object.keys(bor).length;est.textContent=n?`${n} ${n>1?'cambios':'cambio'} sin publicar`:'Haz clic en un texto para editarlo';$('#edDescartar').disabled=$('#edPublicar').disabled=!n;try{localStorage.setItem(CL,JSON.stringify(bor))}catch{}};
+ $('#edicion').hidden=false;raiz.dataset.editar='';
+ for(const k in campos){const e=campos[k];if(k in bor)poner(k,bor[k]);e.contentEditable='true';e.spellcheck=true;
+  e.addEventListener('input',()=>{bor[k]=e.textContent.replace(/\s+/g,' ').trim();guardar()});
+  e.addEventListener('blur',()=>{const v=e.textContent.replace(/\s+/g,' ').trim(),malo=!v||('n' in e.dataset&&!cifra(v));if(malo){delete bor[k];poner(k,publicado[k]);guardar()}else poner(k,v)});
+  e.addEventListener('paste',x=>{x.preventDefault();document.execCommand('insertText',false,x.clipboardData.getData('text/plain').replace(/\s+/g,' '))});
+  e.addEventListener('keydown',x=>{x.stopPropagation();if(x.key==='Enter'){x.preventDefault();e.blur()}else if(x.key===' '&&e.closest('button')){x.preventDefault();document.execCommand('insertText',false,' ')}});
+  e.addEventListener('keyup',x=>{if(x.key===' ')x.preventDefault()})}
+ guardar();
+ $('#edDescartar').onclick=()=>{for(const k in bor)poner(k,publicado[k]);bor={};guardar()};
+ const panel=$('#edPanel'),tx=$('#edTexto'),cop=$('#edCopiar');
+ $('#edPublicar').onclick=()=>{tx.value=JSON.stringify({...publicado,...bor},null,1);cop.textContent='Copiar textos';panel.hidden=false;cop.focus()};
+ cop.onclick=()=>{const ok=()=>cop.textContent='Copiado';(navigator.clipboard?.writeText(tx.value)||Promise.reject()).then(ok).catch(()=>{tx.focus();tx.select();document.execCommand('copy')&&ok()})};
+ $('#edCerrar').onclick=()=>panel.hidden=true}
 
 /* ---------- Cintas: cada escena tiene su pose (dos curvas cúbicas por cinta) ---------- */
 const kc=.5523,cx=1140,cy=440,R=270;
@@ -118,7 +142,7 @@ $$('.leyenda button').forEach(b=>b.onclick=()=>enfocar(foco===b.dataset.r?null:b
 [['Barranquilla','atl',.45,.2,-95,-12],['Medellín','ant',.62,.62,-120,-14],['Bogotá','dc',.5,.25,105,4],['Cali','vac',.62,.72,-105,14]].forEach(([n,id,fx,fy,dx,dy])=>{
  const b=deptos.find(p=>p.dataset.id===id).getBBox(),x=b.x+b.width*fx,y=b.y+b.height*fy,g=svgEl('g',{},ms),w=mob?150:n.length*10+36;
  svgEl('line',{x1:x,y1:y,x2:x+dx,y2:y+dy,stroke:P,'stroke-width':2},g);svgEl('rect',{x:x+dx-w/2,y:y+dy-16,width:w,height:32,rx:16},g);svgEl('text',{x:x+dx,y:y+dy+6},g).textContent=n;svgEl('circle',{cx:x,cy:y,r:7},g)});
-function contar(){$$('#balance-2026 [data-n]').forEach(e=>{const n=+e.dataset.n,d=+(e.dataset.d||0),f=v=>v.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d})+(e.dataset.s||'');if(QUIETO){e.textContent=f(n);return}
+function contar(){$$('#balance-2026 [data-n]').forEach(e=>{const n=+e.dataset.n,d=+(e.dataset.d||0),f=v=>v.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d})+(e.dataset.s||'');if(EDITAR)return;if(QUIETO){e.textContent=f(n);return}
  const t=performance.now()+400,c=++e.v||(e.v=1);(function p(){if(e.v!==c)return;const u=Math.max(0,Math.min(1,(performance.now()-t)/1500));e.textContent=f(n*(1-(1-u)**4));u<1&&requestAnimationFrame(p)})()})}
 
 /* ---------- Selecciones simples ---------- */
@@ -127,7 +151,6 @@ elegir('.objs button');elegir('.caps button');elegir('.agenda article');elegir('
 $$('.agenda article').forEach(a=>a.addEventListener('focusin',()=>a.click()));
 elegir('.exp button',i=>mob||(i===1?lanzar(pO,1,0):lanzar(pP,.5,i?1:0)));
 const mk=$$('mark');elegir('.tri button',i=>mk.forEach((m,j)=>m.classList.toggle('on',i===j)));
-$$('.agenda input').forEach(i=>{try{i.value=localStorage.getItem('zentria-'+i.id)||''}catch{}i.oninput=()=>{try{localStorage.setItem('zentria-'+i.id,i.value)}catch{}}});
 
 /* ---------- Navegación ---------- */
 const pts=$('#puntos'),lista=$('#menu ol'),menu=$('#menu'),bM=$('#bMenu');
@@ -143,8 +166,8 @@ function ir(i,ya){i=Math.max(0,Math.min(escenas.length-1,i));abrir(false);if(i==
  try{history.replaceState(null,'','#'+id)}catch{}}
 $$('[data-ir]').forEach(b=>b.onclick=()=>ir(+b.dataset.ir));$('#bAtras').onclick=()=>ir(actual-1);$('#bSig').onclick=()=>ir(actual+1);
 $('#bFull').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():raiz.requestFullscreen?.();p?.catch?.(()=>{})};
-addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(['ArrowRight','PageDown'].includes(e.key))ir(actual+1);else if(['ArrowLeft','PageUp'].includes(e.key))ir(actual-1);else if(e.key==='Home')ir(0);else if(e.key==='End')ir(99);else if(e.key==='Escape')abrir(false);else if(e.key===' '&&!e.target.closest('button,article')){e.preventDefault();ir(actual+1)}});
-let rueda0=0;addEventListener('wheel',e=>{if(mob||!menu.hidden||e.ctrlKey)return;const n=performance.now(),d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(d)<18||n-rueda0<1100)return;rueda0=n;ir(actual+Math.sign(d))},{passive:true});
+addEventListener('keydown',e=>{if(e.target.isContentEditable||e.target.matches('input,textarea')||!$('#edPanel').hidden)return;if(['ArrowRight','PageDown'].includes(e.key))ir(actual+1);else if(['ArrowLeft','PageUp'].includes(e.key))ir(actual-1);else if(e.key==='Home')ir(0);else if(e.key==='End')ir(99);else if(e.key==='Escape')abrir(false);else if(e.key===' '&&!e.target.closest('button,article')){e.preventDefault();ir(actual+1)}});
+let rueda0=0;addEventListener('wheel',e=>{if(mob||!menu.hidden||!$('#edPanel').hidden||e.ctrlKey)return;const n=performance.now(),d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(d)<18||n-rueda0<1100)return;rueda0=n;ir(actual+Math.sign(d))},{passive:true});
 let tx=null;addEventListener('touchstart',e=>{tx=e.target.closest('.nodo,.rueda,input,#menu')?null:[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
 addEventListener('touchend',e=>{if(!tx)return;const dx=e.changedTouches[0].clientX-tx[0],dy=e.changedTouches[0].clientY-tx[1];if(Math.abs(dx)>60&&Math.abs(dx)>1.6*Math.abs(dy))ir(actual-Math.sign(dx))},{passive:true});
 addEventListener('hashchange',()=>{const i=escenas.findIndex(s=>'#'+s.id===location.hash);if(i>=0)ir(i)});
@@ -159,4 +182,4 @@ function fija(){if(mob)return;const a=$$('.agenda article')[2];$('.agenda').styl
 addEventListener('resize',medir);medir();
 const ini=escenas.findIndex(s=>'#'+s.id===location.hash);ir(ini<0?0:ini,true);
 (function cuadro(t){pintar(t);const id=escenas[actual].id;if(id==='marcas')mover(redes[0],t);if(id==='besame')mover(redes[1],t);if(id==='ecosistema-360')girar();if(id==='eventos')fija();requestAnimationFrame(cuadro)})(performance.now());
-}
+})();

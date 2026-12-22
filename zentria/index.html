@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>/* /zentria -> /zentria/ para que carguen estilos e imágenes */if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.hash)</script>
+<script>/* /zentria -> /zentria/ para que carguen estilos e imágenes */if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
 <title>Presentación Zentria 2027</title>
 <meta name="claude:search" content="Presentación interactiva de Prisa Media para Zentria: balance de campaña 2026 con mapa de Colombia y plataforma de comunicación 2027, El bienestar nos encuentra. Se recorre con flechas, clic o deslizando; logos arrastrables, rueda 360 y agenda de eventos.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,111 +18,99 @@
 </svg>
 
 <main id="stage">
-<section id="portada" data-t="Portada">
-  <img class="marca" src="img/l-zentria.webp" alt="Zentria">
-  <div class="txt"><h1>El bienestar nos <b>encuentra.</b></h1><p>Plataforma de comunicación 2027.</p>
-  <button class="cta" data-ir="1">Comenzar el recorrido</button></div>
-  <img class="prisa" src="img/l-prisa.webp" alt="Prisa Media">
+<section data-t="Portada" id="portada">
+<img alt="Zentria" class="marca" src="img/l-zentria.webp"/>
+<div class="txt"><h1><t-x k="portada-01">El bienestar nos</t-x> <b><t-x k="portada-02">encuentra.</t-x></b></h1><p><t-x k="portada-03">Plataforma de comunicación 2027.</t-x></p>
+<button class="cta" data-ir="1"><t-x k="portada-04">Comenzar el recorrido</t-x></button></div>
+<img alt="Prisa Media" class="prisa" src="img/l-prisa.webp"/>
 </section>
-
-<section id="balance-2026" data-t="Balance 2026">
-  <div class="txt"><p class="sub"><b>Balance de campaña.</b> Marzo a noviembre 2026, Caracol Radio + Tropicana</p>
-  <h2>9 meses a tu lado: cubrimos todo el territorio nacional con esta estrategia de comunicación.</h2></div>
-  <div class="kpis">
-    <div><strong data-n="100" data-s="%"></strong><h3>Salidas cumplidas</h3><p>332 salidas en 163 días de emisión</p></div>
-    <div><strong data-n="2.45" data-d="2" data-s=" M"></strong><h3>Oyentes al mes</h3><p>En antena (FM/AM), con cobertura nacional</p></div>
-    <div><strong data-n="5.9" data-d="1" data-s=" M"></strong><h3>Oyentes en streaming</h3><p>Caracol Radio + Tropicana, de marzo a noviembre</p></div>
-  </div>
-  <div class="terr"><h3>Presencia en todo el territorio</h3>
-    <div><span><strong data-n="25"></strong> departamentos</span><span><strong data-n="44"></strong> ciudades</span><span><strong data-n="631"></strong> municipios</span></div></div>
-  <div class="mapa"><svg viewBox="-10 -10 633 714" role="img" aria-label="Mapa de Colombia con las regiones de mayor alcance"></svg><output></output></div>
-  <div class="leyenda"><p>Mayor alcance concentrado en 3 regiones del país. Toca una para verla.</p>
-    <button data-r="andina">Región Andina</button><button data-r="pacifica">Región Pacífica</button><button data-r="costa">Región Costa</button><button data-r="nacional">Cobertura nacional</button></div>
-  <small class="fuente">Fuente: Triton 2026, TGI R3 2026</small>
+<section data-t="Balance 2026" id="balance-2026">
+<div class="txt"><p class="sub"><b><t-x k="balance-2026-01">Balance de campaña.</t-x></b> <t-x k="balance-2026-02">Marzo a noviembre 2026, Caracol Radio + Tropicana</t-x></p>
+<h2><t-x k="balance-2026-03">9 meses a tu lado: cubrimos todo el territorio nacional con esta estrategia de comunicación.</t-x></h2></div>
+<div class="kpis">
+<div><strong data-n="100" data-s="%" k="balance-2026-cifra-1"></strong><h3><t-x k="balance-2026-04">Salidas cumplidas</t-x></h3><p><t-x k="balance-2026-05">332 salidas en 163 días de emisión</t-x></p></div>
+<div><strong data-d="2" data-n="2.45" data-s=" M" k="balance-2026-cifra-2"></strong><h3><t-x k="balance-2026-06">Oyentes al mes</t-x></h3><p><t-x k="balance-2026-07">En antena (FM/AM), con cobertura nacional</t-x></p></div>
+<div><strong data-d="1" data-n="5.9" data-s=" M" k="balance-2026-cifra-3"></strong><h3><t-x k="balance-2026-08">Oyentes en streaming</t-x></h3><p><t-x k="balance-2026-09">Caracol Radio + Tropicana, de marzo a noviembre</t-x></p></div>
+</div>
+<div class="terr"><h3><t-x k="balance-2026-10">Presencia en todo el territorio</t-x></h3>
+<div><span><strong data-n="25" k="balance-2026-cifra-4"></strong> <t-x k="balance-2026-11">departamentos</t-x></span><span><strong data-n="44" k="balance-2026-cifra-5"></strong> <t-x k="balance-2026-12">ciudades</t-x></span><span><strong data-n="631" k="balance-2026-cifra-6"></strong> <t-x k="balance-2026-13">municipios</t-x></span></div></div>
+<div class="mapa"><svg aria-label="Mapa de Colombia con las regiones de mayor alcance" role="img" viewbox="-10 -10 633 714"></svg><output></output></div>
+<div class="leyenda"><p><t-x k="balance-2026-14">Mayor alcance concentrado en 3 regiones del país. Toca una para verla.</t-x></p>
+<button data-r="andina"><t-x k="balance-2026-15">Región Andina</t-x></button><button data-r="pacifica"><t-x k="balance-2026-16">Región Pacífica</t-x></button><button data-r="costa"><t-x k="balance-2026-17">Región Costa</t-x></button><button data-r="nacional"><t-x k="balance-2026-18">Cobertura nacional</t-x></button></div>
+<small class="fuente"><t-x k="balance-2026-19">Fuente: Triton 2026, TGI R3 2026</t-x></small>
 </section>
-
-<section id="marcas" data-t="Ecosistema de marcas">
-  <h2>Un ecosistema de marcas que nos conecta con Colombia.</h2>
-  <p class="pista">Arrastra las marcas o toca una para llevarla al centro.</p>
-  <div class="red" id="redMarcas"></div>
+<section data-t="Ecosistema de marcas" id="marcas">
+<h2><t-x k="marcas-01">Un ecosistema de marcas que nos conecta con Colombia.</t-x></h2>
+<p class="pista"><t-x k="marcas-02">Arrastra las marcas o toca una para llevarla al centro.</t-x></p>
+<div class="red" id="redMarcas"></div>
 </section>
-
-<section id="objetivos" data-t="Qué queremos lograr">
-  <h2>¿Qué queremos lograr?</h2>
-  <div class="objs">
-    <button class="on"><img src="img/posicion.webp" alt=""><span><i>01</i><b>Posicionamiento.</b><em>Fortalecer a Zentria como referente estratégico de salud y bienestar.</em></span></button>
-    <button><img src="img/conexion.webp" alt=""><span><i>02</i><b>Conexión.</b><em>Acercar a Zentria a líderes, comunidades, pacientes y nuevos públicos.</em></span></button>
-  </div>
+<section data-t="Qué queremos lograr" id="objetivos">
+<h2><t-x k="objetivos-01">¿Qué queremos lograr?</t-x></h2>
+<div class="objs">
+<button class="on"><img alt="" src="img/posicion.webp"/><span><i><t-x k="objetivos-02">01</t-x></i><b><t-x k="objetivos-03">Posicionamiento.</t-x></b><em><t-x k="objetivos-04">Fortalecer a Zentria como referente estratégico de salud y bienestar.</t-x></em></span></button>
+<button><img alt="" src="img/conexion.webp"/><span><i><t-x k="objetivos-05">02</t-x></i><b><t-x k="objetivos-06">Conexión.</t-x></b><em><t-x k="objetivos-07">Acercar a Zentria a líderes, comunidades, pacientes y nuevos públicos.</t-x></em></span></button>
+</div>
 </section>
-
-<section id="audiencias" data-t="A quiénes queremos llegar">
-  <h2>A quienes le queremos llegar</h2>
-  <div class="caps">
-    <button><span><b>Autoridades</b> locales y nacionales</span><img src="img/autoridades.webp" alt=""></button>
-    <button class="on"><span><b>Comunidad</b> por regiones</span><img src="img/comunidad.webp" alt=""></button>
-    <button><span><b>Pacientes</b> y usuarios</span><img src="img/pacientes.webp" alt=""></button>
-    <button><span><b>Medios</b> y organizaciones sociales</span><img src="img/medios.webp" alt=""></button>
-  </div>
+<section data-t="A quiénes queremos llegar" id="audiencias">
+<h2><t-x k="audiencias-01">A quienes le queremos llegar</t-x></h2>
+<div class="caps">
+<button><span><b><t-x k="audiencias-02">Autoridades</t-x></b> <t-x k="audiencias-03">locales y nacionales</t-x></span><img alt="" src="img/autoridades.webp"/></button>
+<button class="on"><span><b><t-x k="audiencias-04">Comunidad</t-x></b> <t-x k="audiencias-05">por regiones</t-x></span><img alt="" src="img/comunidad.webp"/></button>
+<button><span><b><t-x k="audiencias-06">Pacientes</t-x></b> <t-x k="audiencias-07">y usuarios</t-x></span><img alt="" src="img/pacientes.webp"/></button>
+<button><span><b><t-x k="audiencias-08">Medios</t-x></b> <t-x k="audiencias-09">y organizaciones sociales</t-x></span><img alt="" src="img/medios.webp"/></button>
+</div>
 </section>
-
-<section id="conversaciones" data-t="Una experiencia, muchas conversaciones">
-  <h2>Una experiencia, muchas conversaciones.</h2>
-  <div class="exp">
-    <div class="hub"><img src="img/l-caracol-b.webp" alt="Caracol Radio"><img src="img/l-tropicana-b.webp" alt="Tropicana"><img src="img/l-besame-b.webp" alt="Bésame"></div>
-    <button class="n1"><span><img src="img/digital.webp" alt=""></span><b>Digital y redes</b></button>
-    <button class="n2"><span><img src="img/editorial.webp" alt=""></span><b>Contenido editorial</b></button>
-    <button class="n3"><span><img src="img/regiones.webp" alt=""></span><b>Experiencias y regiones</b></button>
-  </div>
+<section data-t="Una experiencia, muchas conversaciones" id="conversaciones">
+<h2><t-x k="conversaciones-01">Una experiencia, muchas conversaciones.</t-x></h2>
+<div class="exp">
+<div class="hub"><img alt="Caracol Radio" src="img/l-caracol-b.webp"/><img alt="Tropicana" src="img/l-tropicana-b.webp"/><img alt="Bésame" src="img/l-besame-b.webp"/></div>
+<button class="n1"><span><img alt="" src="img/digital.webp"/></span><b><t-x k="conversaciones-02">Digital y redes</t-x></b></button>
+<button class="n2"><span><img alt="" src="img/editorial.webp"/></span><b><t-x k="conversaciones-03">Contenido editorial</t-x></b></button>
+<button class="n3"><span><img alt="" src="img/regiones.webp"/></span><b><t-x k="conversaciones-04">Experiencias y regiones</t-x></b></button>
+</div>
 </section>
-
-<section id="todo-el-ano" data-t="El encuentro continúa todo el año">
-  <h2>El encuentro continúa todo el año.</h2>
-  <div class="ojo a"><img class="m" src="img/radio.webp" alt=""><img class="lg" src="img/l-caracol-c.webp" alt="Caracol Radio"><p>Continuidad junto a Julio Sánchez, conversación, actualidad y credibilidad.</p></div>
-  <div class="ojo b"><img class="m" src="img/pantallas.webp" alt=""><img class="lg" src="img/l-tropicana-c.webp" alt="Tropicana"><p>Nueva frecuencia y nuevas audiencias, desde la cercanía.</p></div>
+<section data-t="El encuentro continúa todo el año" id="todo-el-ano">
+<h2><t-x k="todo-el-ano-01">El encuentro continúa todo el año.</t-x></h2>
+<div class="ojo a"><img alt="" class="m" src="img/radio.webp"/><img alt="Caracol Radio" class="lg" src="img/l-caracol-c.webp"/><p><t-x k="todo-el-ano-02">Continuidad junto a Julio Sánchez, conversación, actualidad y credibilidad.</t-x></p></div>
+<div class="ojo b"><img alt="" class="m" src="img/pantallas.webp"/><img alt="Tropicana" class="lg" src="img/l-tropicana-c.webp"/><p><t-x k="todo-el-ano-03">Nueva frecuencia y nuevas audiencias, desde la cercanía.</t-x></p></div>
 </section>
-
-<section id="eventos" data-t="Eventos">
-  <div class="txt"><h2>Eventos.</h2><p>Zentria estará presente en los lugares de impacto.</p></div>
-  <div class="agenda"><div class="fija"><h3>Agenda fija</h3><p>Agenda fija de encuentros.</p></div>
-    <article class="on" tabindex="0"><div><img src="img/l-ideas.webp" alt="VI Festival de las Ideas"></div><h4>Festival de las Ideas.</h4><p>2027</p></article>
-    <article tabindex="0"><div><img src="img/l-pensamiento.webp" alt="Festival del Pensamiento"></div><h4>Festival del Pensamiento.</h4><p>2027</p></article>
-    <article tabindex="0" class="vacio"><h4>Visión 2026.</h4><label>Ciudad<input id="ciudad1" autocomplete="off" placeholder="Por definir"></label><label>Fecha<input id="fecha1" autocomplete="off" placeholder="Por definir"></label></article>
-    <article tabindex="0" class="vacio fuera"><h4>Encuentro</h4><label>Ciudad<input id="ciudad2" autocomplete="off" placeholder="Por definir"></label><label>Fecha<input id="fecha2" autocomplete="off" placeholder="Por definir"></label></article>
-    <article tabindex="0" class="vacio fuera"><h4>Encuentro</h4><label>Ciudad<input id="ciudad3" autocomplete="off" placeholder="Por definir"></label><label>Fecha<input id="fecha3" autocomplete="off" placeholder="Por definir"></label></article>
-  </div>
+<section data-t="Eventos" id="eventos">
+<div class="txt"><h2><t-x k="eventos-01">Eventos.</t-x></h2><p><t-x k="eventos-02">Zentria estará presente en los lugares de impacto.</t-x></p></div>
+<div class="agenda"><div class="fija"><h3><t-x k="eventos-03">Agenda fija</t-x></h3><p><t-x k="eventos-04">Agenda fija de encuentros.</t-x></p></div>
+<article class="on" tabindex="0"><div><img alt="VI Festival de las Ideas" src="img/l-ideas.webp"/></div><h4><t-x k="eventos-05">Festival de las Ideas.</t-x></h4><p><t-x k="eventos-06">2027</t-x></p></article>
+<article tabindex="0"><div><img alt="Festival del Pensamiento" src="img/l-pensamiento.webp"/></div><h4><t-x k="eventos-07">Festival del Pensamiento.</t-x></h4><p><t-x k="eventos-08">2027</t-x></p></article>
+<article class="vacio" tabindex="0"><h4><t-x k="eventos-09">Visión 2028.</t-x></h4><p class="dato"><b><t-x k="eventos-10">Ciudad</t-x></b><span><t-x k="eventos-11">Por definir</t-x></span></p><p class="dato"><b><t-x k="eventos-12">Fecha</t-x></b><span><t-x k="eventos-13">Por definir</t-x></span></p></article>
+<article class="vacio fuera" tabindex="0"><h4><t-x k="eventos-14">Empresarios y su compromiso con el país.</t-x></h4><p class="dato"><b><t-x k="eventos-15">Ciudad</t-x></b><span><t-x k="eventos-16">Por definir</t-x></span></p><p class="dato"><b><t-x k="eventos-17">Fecha</t-x></b><span><t-x k="eventos-18">Por definir</t-x></span></p></article>
+<article class="vacio fuera" tabindex="0"><h4><t-x k="eventos-19">Encuentro</t-x></h4><p class="dato"><b><t-x k="eventos-20">Ciudad</t-x></b><span><t-x k="eventos-21">Por definir</t-x></span></p><p class="dato"><b><t-x k="eventos-22">Fecha</t-x></b><span><t-x k="eventos-23">Por definir</t-x></span></p></article>
+</div>
 </section>
-
-<section id="besame" data-t="Bésame">
-  <div class="txt"><h2>Bésame</h2>
-    <p>Bésame amplía las posibilidades de conversación con públicos diversos.</p>
-    <p>Su participación suma nuevas voces al ecosistema de bienestar.</p>
-    <p>Cada colaboración conecta el contenido con experiencias relevantes para la audiencia.</p></div>
-  <div class="red" id="redBesame"></div>
+<section data-t="Bésame" id="besame">
+<div class="txt"><h2><t-x k="besame-01">Bésame</t-x></h2>
+<p><t-x k="besame-02">Bésame amplía las posibilidades de conversación con públicos diversos.</t-x></p>
+<p><t-x k="besame-03">Su participación suma nuevas voces al ecosistema de bienestar.</t-x></p>
+<p><t-x k="besame-04">Cada colaboración conecta el contenido con experiencias relevantes para la audiencia.</t-x></p></div>
+<div class="red" id="redBesame"></div>
 </section>
-
-<section id="ecosistema-360" data-t="Ecosistema 360°">
-  <h2>Ecosistema 360°</h2>
-  <div class="tabs" role="tablist">
-    <button class="on"><b>Contenidos</b><span>Los contenidos abren conversaciones alrededor del bienestar.</span></button>
-    <button><b>Canales</b><span>Los canales de Prisa Media amplifican cada iniciativa.</span></button>
-    <button><b>Experiencias</b><span>Cada punto de contacto refuerza una misma propuesta de valor.</span></button>
-    <button><b>Comunidades</b><span>Las experiencias presenciales conectan con las comunidades.</span></button></div>
-  <div class="rueda"><div class="hub"><img src="img/l-zentria-b.webp" alt="Zentria"><i>×</i><img src="img/l-prisa-h.webp" alt="Prisa Media"></div>
-    <button aria-label="Contenidos"><img src="img/c-contenidos.webp" alt=""></button><button aria-label="Canales"><img src="img/c-canales.webp" alt=""></button><button aria-label="Experiencias"><img src="img/c-experiencias.webp" alt=""></button><button aria-label="Comunidades"><img src="img/c-comunidades.webp" alt=""></button></div>
+<section data-t="Ecosistema 360°" id="ecosistema-360">
+<h2><t-x k="ecosistema-360-01">Ecosistema 360°</t-x></h2>
+<div class="tabs" role="tablist">
+<button class="on"><b><t-x k="ecosistema-360-02">Contenidos</t-x></b><span><t-x k="ecosistema-360-03">Los contenidos abren conversaciones alrededor del bienestar.</t-x></span></button>
+<button><b><t-x k="ecosistema-360-04">Canales</t-x></b><span><t-x k="ecosistema-360-05">Los canales de Prisa Media amplifican cada iniciativa.</t-x></span></button>
+<button><b><t-x k="ecosistema-360-06">Experiencias</t-x></b><span><t-x k="ecosistema-360-07">Cada punto de contacto refuerza una misma propuesta de valor.</t-x></span></button>
+<button><b><t-x k="ecosistema-360-08">Comunidades</t-x></b><span><t-x k="ecosistema-360-09">Las experiencias presenciales conectan con las comunidades.</t-x></span></button></div>
+<div class="rueda"><div class="hub"><img alt="Zentria" src="img/l-zentria-b.webp"/><i>×</i><img alt="Prisa Media" src="img/l-prisa-h.webp"/></div>
+<button aria-label="Contenidos"><img alt="" src="img/c-contenidos.webp"/></button><button aria-label="Canales"><img alt="" src="img/c-canales.webp"/></button><button aria-label="Experiencias"><img alt="" src="img/c-experiencias.webp"/></button><button aria-label="Comunidades"><img alt="" src="img/c-comunidades.webp"/></button></div>
 </section>
-
-<section id="un-proposito" data-t="Un mismo propósito">
-  <div class="fin"><h2><span>Un año de encuentros.</span><span>Muchas formas de conectar.</span><span>Un mismo propósito.</span><span>El bienestar nos encuentra.</span></h2>
-  <div class="logos"><img src="img/l-zentria.webp" alt="Zentria"><img src="img/l-prisa.webp" alt="Prisa Media"></div></div>
+<section data-t="El bienestar" id="el-bienestar">
+<div class="txt"><h2><t-x k="el-bienestar-01">El bienestar</t-x></h2><p><t-x k="el-bienestar-02">Una idea que se convierte en</t-x> <mark><t-x k="el-bienestar-03">historias</t-x></mark>, <mark><t-x k="el-bienestar-04">conversaciones</t-x></mark> y <mark><t-x k="el-bienestar-05">encuentros</t-x></mark>.</p></div>
+<div class="tri"><div class="hub"><div><t-x k="el-bienestar-06">Zentria ×</t-x><br/><t-x k="el-bienestar-07">Prisa Media</t-x></div></div>
+<button class="t1"><span><img alt="" src="img/f-contenidos.webp"/></span><b><t-x k="el-bienestar-08">Contenidos</t-x></b></button>
+<button class="t2"><span><img alt="" src="img/f-conversaciones.webp"/></span><b><t-x k="el-bienestar-09">Conversaciones</t-x></b></button>
+<button class="t3"><span><img alt="" src="img/f-experiencias.webp"/></span><b><t-x k="el-bienestar-10">Experiencias</t-x></b></button></div>
 </section>
-
-<section id="el-bienestar" data-t="El bienestar">
-  <div class="txt"><h2>El bienestar</h2><p>Una idea que se convierte en <mark>historias</mark>, <mark>conversaciones</mark> y <mark>encuentros</mark>.</p>
-  <button class="cta" data-ir="0">Volver al inicio</button></div>
-  <div class="tri"><div class="hub">Zentria ×<br>Prisa Media</div>
-    <button class="t1"><span><img src="img/f-contenidos.webp" alt=""></span><b>Contenidos</b></button>
-    <button class="t2"><span><img src="img/f-conversaciones.webp" alt=""></span><b>Conversaciones</b></button>
-    <button class="t3"><span><img src="img/f-experiencias.webp" alt=""></span><b>Experiencias</b></button></div>
+<section data-t="Un mismo propósito" id="un-proposito">
+<div class="fin"><h2><span><t-x k="un-proposito-01">Un año de encuentros.</t-x></span><span><t-x k="un-proposito-02">Muchas formas de conectar.</t-x></span><span><t-x k="un-proposito-03">Un mismo propósito.</t-x></span><span><t-x k="un-proposito-04">El bienestar nos encuentra.</t-x></span></h2>
+<div class="logos"><img alt="Zentria" src="img/l-zentria.webp"/><img alt="Prisa Media" src="img/l-prisa.webp"/></div></div>
 </section>
 </main>
 
@@ -133,6 +121,10 @@
   <button id="bFull" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </nav>
 <div id="menu" hidden><ol></ol></div>
+<div id="edicion" hidden><span id="edEstado" role="status"></span><button id="edDescartar">Descartar</button><button id="edPublicar">Publicar cambios</button></div>
+<div id="edPanel" hidden role="dialog" aria-label="Publicar cambios"><div><h2>Publicar cambios</h2>
+<ol><li>Copia los textos. <button id="edCopiar">Copiar textos</button></li><li>Abre el archivo en GitHub. <a id="edAbrir" target="_blank" rel="noopener" href="https://github.com/juanitabeltran202-spec/proyectos-caracol/edit/main/zentria/textos.json">Abrir archivo</a></li><li>Allí selecciona todo (Ctrl+A o Cmd+A), pega y presiona <b>Commit changes</b>.</li></ol>
+<p>El enlace del cliente se actualiza en cerca de un minuto.</p><textarea id="edTexto" readonly aria-label="Textos para copiar"></textarea><button id="edCerrar">Cerrar</button></div></div>
 <script src="mapa.js"></script>
 <script src="app.js"></script>
 </body></html>
