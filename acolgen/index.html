@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<script>if(/\/acolgen$/.test(location.pathname))location.replace(location.pathname+"/"+location.hash)</script>
+<meta name="robots" content="noindex,nofollow">
+<title>Balance ACOLGEN 2026</title>
+<meta name="claude:search" content="Balance estratégico de gestión 2026 de ACOLGEN, contado como recorrido web a pantalla completa. Se avanza con scroll, teclado o menú de capítulos: contexto, propósito, estrategia, tres frentes, tablero de resultados y cierre. Escenas 3D de una presa, un embalse, una turbina, un estadio, un auditorio y un barrio de noche. Informe de gestión interactivo, presentación para junta directiva.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/acolgen.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" href="img/hero.jpg">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#inicio" aria-label="ACOLGEN, ir al inicio"><img src="img/acolgen.png" alt="ACOLGEN" width="146" height="31"></a>
+  <button id="abrir" class="btn-menu" aria-expanded="false" aria-controls="menu"><span id="ahora">Inicio</span><i aria-hidden="true"></i></button>
+</header>
+
+<nav id="menu" class="menu" aria-label="Capítulos" hidden>
+  <ol id="lista"></ol>
+  <p>También puede avanzar con las flechas del teclado o la barra espaciadora.</p>
+</nav>
+
+<div class="mando" role="group" aria-label="Recorrido">
+  <div id="tramos" class="tramos"></div>
+  <button id="ant" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button id="sig" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+</div>
+
+<main>
+
+<!-- 1. Portada -->
+<section id="inicio" class="pin portada" data-n="1" data-cap="Inicio">
+  <div class="stage">
+    <div class="foto" id="heroBox"><img src="img/hero.jpg" alt="Presa hidroeléctrica con el vertedero abierto entre montañas"><canvas id="agua" aria-hidden="true"></canvas></div>
+    <div class="velo izq"></div>
+    <div class="b on">
+      <h1><span class="lin"><span>La energía</span></span> <span class="lin"><span>de actuar</span></span> <span class="lin"><span>a tiempo</span></span></h1>
+      <p class="guia">Balance estratégico de gestión 2026</p>
+      <p class="chico">Una alianza al servicio de la prevención, la conciencia ciudadana y la seguridad energética de Colombia.</p>
+    </div>
+    <div class="cinta res" data-b="0" style="--c:4">
+      <a href="#frentes"><strong>3 frentes</strong><p>Mundial, Congreso Anual de Energía y fin de año, entre junio y diciembre.</p></a>
+      <a href="#deporte"><strong>3,3 millones</strong><p>de personas de alcance mensual estimado, en el frente deportivo.</p></a>
+      <a href="#ahorro"><strong>4,84 millones</strong><p>de personas de alcance mensual estimado, en el mensaje de ahorro.</p></a>
+      <a href="#ahorro"><strong>1,8 millones</strong><p>de impresiones de audio digital, en el mensaje de ahorro.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Contexto -->
+<section id="contexto" class="pin" data-n="4" data-cap="El contexto">
+  <div class="stage">
+    <div class="foto capas" id="nivel">
+      <img src="img/niv2.jpg" alt="Embalse con el nivel alto" loading="lazy"><img src="img/niv1.jpg" alt="" loading="lazy"><img src="img/niv0.jpg" alt="Embalse con el nivel bajo y las orillas descubiertas" loading="lazy">
+    </div>
+    <div class="velo izq"></div>
+    <div class="b">
+      <h2>¿Por qué era importante actuar?</h2>
+      <p class="guia">Tres desafíos coincidieron en 2026. Ninguno daba espera.</p>
+    </div>
+    <div class="b">
+      <h2>Riesgo climático</h2>
+      <p class="guia">Un posible fenómeno de El Niño exigía fortalecer la comunicación preventiva.</p>
+    </div>
+    <div class="b">
+      <h2>Desafíos del sistema</h2>
+      <p class="guia">La infraestructura y la inversión hacían parte de las preocupaciones del sector.</p>
+    </div>
+    <div class="b">
+      <h2>Responsabilidad compartida</h2>
+      <p class="guia">Los hábitos de consumo de agua y energía también debían entrar en la conversación.</p>
+    </div>
+    <div class="capa"><div class="pt" data-b="0 2" style="left:66%;top:45%"><p><b>La presa</b> guarda el agua que mueve las turbinas.</p></div><div class="pt inv" data-b="1 2" style="left:75%;top:60%"><p><b>La orilla descubierta</b> es la primera señal de que llueve menos.</p></div><div class="pt inv" data-b="2" style="left:80.3%;top:14%"><p><b>La red</b> lleva la energía hasta los hogares.</p></div><div class="pt" data-b="0 3" style="left:54%;top:65%"><p><b>El embalse</b> es agua y es energía: una misma reserva.</p></div></div>
+    <div class="cinta pasos" data-b="0 1 2 3" style="--c:3"><div data-k="1"><b>Clima</b><p>El riesgo pedía hablar antes de la emergencia.</p><p class="resp">La respuesta: anticipar</p></div><div data-k="2"><b>Sistema</b><p>Un tema técnico necesitaba medios de alcance masivo.</p><p class="resp">La respuesta: amplificar</p></div><div data-k="3"><b>Ciudadanía</b><p>El consumo se decide en la casa, no en la central.</p><p class="resp">La respuesta: sensibilizar</p></div></div>
+  </div>
+</section>
+
+<!-- 3. Propósito -->
+<section id="proposito" class="pin claro" data-n="2" data-cap="El propósito" data-tono="claro">
+  <div class="stage prop">
+    <div class="prop-t">
+      <h2 class="palabras" id="palabras">La seguridad energética también se construye desde los hogares.</h2>
+      <p class="guia" id="propTxt">ACOLGEN identificó la necesidad de anticiparse y promover una cultura de consumo responsable. La generación empieza en el agua, pero el recorrido termina en una decisión de la casa.</p>
+    </div>
+    <div class="viaje" id="viaje">
+      <figure><img src="img/niv2.jpg" alt="Embalse"><figcaption><b>Embalse</b>El agua se guarda para cuando haga falta.</figcaption></figure>
+      <figure><img src="img/t00.jpg" alt="Turbina"><figcaption><b>Generación</b>La fuerza del agua mueve la turbina.</figcaption></figure>
+      <figure><img src="img/red.jpg" alt="Torres de transmisión"><figcaption><b>Transmisión</b>La energía viaja por la red.</figcaption></figure>
+      <figure><img src="img/casa0.jpg" alt="Barrio con luces encendidas"><figcaption><b>Hogar</b>Cada persona decide cómo usarla.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Estrategia -->
+<section id="estrategia" class="pin" data-n="4" data-cap="La estrategia">
+  <div class="stage">
+    <div class="foto"><canvas id="turbina" role="img" aria-label="Rodete de una turbina hidráulica que gira con el avance del recorrido"></canvas></div>
+    <div class="velo izq"></div>
+    <div class="b">
+      <h2>Del desafío técnico a la conversación ciudadana</h2>
+      <dl class="trad">
+        <dt>Seguridad energética</dt><dd>Que la energía no falte</dd>
+        <dt>Gestión de la demanda</dt><dd>Usar solo lo necesario</dd>
+        <dt>Comunicación preventiva</dt><dd>Hablar antes de la crisis</dd>
+      </dl>
+    </div>
+    <div class="b">
+      <h2 class="verbo">Anticipar</h2>
+      <p class="guia">Promover el ahorro antes de una eventual emergencia.</p>
+      <p>El mensaje salió al aire desde junio y se reforzó al cierre del año. Llegar temprano permite explicar con calma lo que en una crisis solo se puede advertir.</p>
+    </div>
+    <div class="b">
+      <h2 class="verbo">Amplificar</h2>
+      <p class="guia">Integrar los mensajes a contenidos con audiencias masivas.</p>
+      <p>El Mundial, el Congreso Anual de Energía y la programación radial ya reunían públicos distintos. La estrategia puso el mismo mensaje en los tres.</p>
+    </div>
+    <div class="b">
+      <h2 class="verbo">Sensibilizar</h2>
+      <p class="guia">Acercar el consumo responsable a las decisiones del día a día.</p>
+      <p>Hablar de luces, aparatos y rutinas acerca un asunto del sistema a algo que cada familia puede hacer hoy.</p>
+    </div>
+    <div class="cinta pasos" data-b="0 1 2 3" style="--c:3"><div data-k=1><b>Anticipar</b><p>Cuándo: desde junio, antes de la alerta.</p></div><div data-k=2><b>Amplificar</b><p>Dónde: radio, streaming y audio digital.</p></div><div data-k=3><b>Sensibilizar</b><p>Para quién: los hogares que deciden su consumo.</p></div></div>
+  </div>
+</section>
+
+<!-- 5. Tres frentes -->
+<section id="frentes" class="hoja claro llena" data-cap="Los tres frentes" data-tono="claro">
+  <div class="ancho cab"><h2>La inversión activó tres vehículos. Cada uno cumplió una función distinta.</h2><p>Un solo mensaje en tres momentos del año: cuidar la energía antes de que falte.</p></div>
+  <div class="paneles"><a class="panel" href="#deporte"><img src="img/est.jpg" alt="" loading="lazy"><span class="meses" aria-hidden="true"><i class=si>Jun</i><i class=si>Jul</i><i>Ago</i><i>Sep</i><i>Oct</i><i>Nov</i><i>Dic</i></span><span class="txt"><b>Deporte</b><em>Conectar desde la pasión</em><span>Mensajes de ahorro integrados a las transmisiones del Mundial.</span><strong>3,3 millones de personas, alcance mensual estimado</strong></span></a><a class="panel" href="#congreso"><img src="img/cong.jpg" alt="" loading="lazy"><span class="meses" aria-hidden="true"><i>Jun</i><i>Jul</i><i>Ago</i><i class=si>Sep</i><i>Oct</i><i>Nov</i><i>Dic</i></span><span class="txt"><b>Congreso</b><em>Hablar desde el liderazgo sectorial</em><span>Cubrimiento del 18.º Congreso Anual de Energía.</span><strong>Visibilidad para la voz y la agenda del gremio</strong></span></a><a class="panel" href="#ahorro"><img src="img/casa1.jpg" alt="" loading="lazy"><span class="meses" aria-hidden="true"><i>Jun</i><i>Jul</i><i>Ago</i><i>Sep</i><i>Oct</i><i class=si>Nov</i><i class=si>Dic</i></span><span class="txt"><b>Ahorro</b><em>Volver a la vida cotidiana</em><span>Refuerzo del mensaje en radio y audio digital.</span><strong>4,84 millones de personas, alcance mensual estimado</strong></span></a></div>
+</section>
+
+<!-- 6. Deporte -->
+<section id="deporte" class="pin frente u-dep" data-n="3" data-cap="Deporte">
+  <div class="stage">
+    <div class="foto"><img src="img/est.jpg" alt="Balón en la cancha de un estadio iluminado y lleno" loading="lazy"></div>
+    <div class="velo izq"></div>
+    <div class="b">
+      <h2>La pasión que nos une</h2>
+      <p class="guia">El fútbol fue el vehículo para acercar la conversación sobre energía a nuevas audiencias.</p>
+      <p>El Mundial ya tenía la atención del país. En lugar de pedirle a la gente que viniera al tema energético, el mensaje fue a donde la gente ya estaba.</p>
+    </div>
+    <div class="b">
+      <dl class="qp">
+        <dt>Qué hicimos</dt><dd>Integramos mensajes de ahorro a las transmisiones del Mundial, entre junio y julio.</dd>
+        <dt>Para qué</dt><dd>Para sacar el tema del lenguaje técnico y llevarlo a un momento de emoción compartida.</dd>
+      </dl>
+    </div>
+    <div class="b">
+      <p class="cifra"><span class="num" data-v="3.3" data-d="1">3,3</span> <small>millones de personas</small></p>
+      <div data-pts="33"></div>
+    </div>
+    <div class="cinta flujo" data-b="0 1" style="--c:4"><div data-k=1><b>El partido</b><p>Reúne al país alrededor de una misma historia.</p></div><div data-k=2><b>La transmisión</b><p>Lleva el relato por AM/FM y streaming.</p></div><div data-k=3><b>El mensaje</b><p>Entra en el relato: cuidar la energía.</p></div><div data-k=4><b>La audiencia</b><p>Lo recibe en un momento de cercanía.</p></div></div><div class="cinta " data-b="2" style="--c:4"><div data-k=1><b>Qué mide</b><p>Alcance mensual estimado: personas que escuchan estos medios en un mes.</p></div><div data-k=2><b>Dónde</b><p>AM/FM y streaming.</p></div><div data-k=3><b>Cómo leerlo</b><p>Cada punto equivale a 100.000 personas.</p></div><div data-k=4><b>Fuente</b><p>TGI R1 2026.</p></div></div>
+  </div>
+</section>
+
+<!-- 7. Congreso -->
+<section id="congreso" class="pin frente u-con" data-n="3" data-cap="Congreso">
+  <div class="stage">
+    <div class="foto"><img src="img/cong.jpg" alt="Auditorio con atril, escenario y público" loading="lazy"></div>
+    <div class="velo izq"></div>
+    <div class="capa"><div class="pantalla" id="pantalla">
+      <div data-b="0"><p class="p1">18.º Congreso Anual de Energía</p><p class="p2">Septiembre de 2026</p></div>
+      <div data-b="1"><p class="p1">«Cada kilovatio cuenta»</p><p class="p2">Natalia Gutiérrez, presidente de ACOLGEN<br>La República, 16 de septiembre de 2026</p></div>
+      <div data-b="2"><p class="p1" id="temaT"></p><p class="p2" id="temaD"></p></div>
+    </div></div>
+    <div class="b">
+      <h2>La voz del sector</h2>
+      <p class="guia">Si el deporte abrió la conversación, el Congreso le dio autoridad.</p>
+      <p>Es el espacio del gremio: aquí el mensaje no necesita traducción, necesita visibilidad.</p>
+    </div>
+    <div class="b">
+      <dl class="qp">
+        <dt>Qué hicimos</dt><dd>Cubrimos el 18.º Congreso Anual de Energía.</dd>
+        <dt>Para qué</dt><dd>Para dar visibilidad a ACOLGEN y a su agenda donde el sector discute su futuro.</dd>
+      </dl>
+      <blockquote class="chica">«Cada kilovatio cuenta»<cite>Natalia Gutiérrez, presidente de ACOLGEN. La República, 16 de septiembre de 2026.</cite></blockquote>
+    </div>
+    <div class="b">
+      <h3>La agenda que el Congreso puso sobre la mesa</h3>
+      <div class="temas" id="temas"></div>
+    </div>
+    <div class="cinta " data-b="0 1" style="--c:4"><div data-k=1><b>El escenario</b><p>El encuentro anual del sector energético.</p></div><div data-k=2><b>Las voces</b><p>Gremio, empresas generadoras y Gobierno.</p></div><div data-k=3><b>Nuestro papel</b><p>Llevar esa conversación a los medios.</p></div><div data-k=4><b>El propósito</b><p>Que ACOLGEN esté presente como voz que explica y propone.</p></div></div><div class="cinta " data-b="2" style="--c:3"><div data-k=1><b>Resultado</b><p>Visibilidad sectorial para la voz y la agenda del gremio.</p></div><div data-k=2><b>Tipo de resultado</b><p>Cualitativo: presencia en un espacio especializado.</p></div><div data-k=3><b>Fuentes de la agenda</b><p>La República y Portafolio, septiembre de 2026.</p></div></div>
+  </div>
+</section>
+
+<!-- 8. Ahorro -->
+<section id="ahorro" class="pin frente u-aho" data-n="3" data-cap="Ahorro">
+  <div class="stage">
+    <div class="foto capas" id="luces"><img src="img/casa1.jpg" alt="Barrio en una ladera al anochecer con casi todas las ventanas encendidas" loading="lazy"><img src="img/casa0.jpg" alt="El mismo barrio con menos luces encendidas" loading="lazy"></div>
+    <div class="velo izq"></div>
+    <div class="b">
+      <h2>El ahorro volvió a la conversación de los hogares</h2>
+      <p class="guia">Al cierre del año, el mensaje llegó al lugar donde se decide el consumo: la casa.</p>
+    </div>
+    <div class="b">
+      <dl class="qp">
+        <dt>Qué hicimos</dt><dd>Reforzamos los mensajes de consumo responsable en radio y audio digital, en noviembre y diciembre.</dd>
+        <dt>Para qué</dt><dd>Para convertir una preocupación del sistema en una decisión sencilla de todos los días.</dd>
+      </dl>
+    </div>
+    <div class="b par">
+      <div><p class="cifra"><span class="num" data-v="4.84" data-d="2">4,84</span> <small>millones de personas</small></p><div data-pts="48.4"></div></div>
+      <div><p class="cifra"><span class="num" data-v="1.8" data-d="1">1,8</span> <small>millones de impresiones</small></p><div data-pts="18" data-cu="1"></div></div>
+    </div>
+    <div class="cinta " data-b="0" style="--c:3"><div data-k=1><b>Noviembre y diciembre</b><p>Los meses de luces, visitas y más tiempo en casa.</p></div><div data-k=2><b>Radio y streaming</b><p>La compañía diaria de los hogares.</p></div><div data-k=3><b>Audio digital</b><p>Preroll: el mensaje suena antes del contenido.</p></div></div>
+    <div class="cinta gestos" data-b="1" style="--c:4" id="gestos" role="group" aria-label="Gestos de ahorro. Al marcarlos se apagan luces en la imagen">
+      <button aria-pressed="false"><b>Apagar la luz</b><p>de los espacios vacíos.</p></button><button aria-pressed="false"><b>Desconectar</b><p>los aparatos que no se usan.</p></button><button aria-pressed="false"><b>Aprovechar el día</b><p>y su luz natural.</p></button><button aria-pressed="false"><b>Llenar la lavadora</b><p>antes de encenderla.</p></button>
+    </div>
+    <div class="cinta " data-b="2" style="--c:3"><div data-k=1><b>Alcance</b><p>Personas que escuchan estos medios en un mes. Estimado, radio y streaming. TGI R3 2026.</p></div><div data-k=2><b>Impresiones</b><p>Veces que sonó el preroll. Una persona puede recibir varias. Informe de gestión 2026.</p></div><div data-k=3><b>Cómo leerlo</b><p>Cada punto son 100.000 personas y cada cuadro, 100.000 impresiones.</p></div></div>
+  </div>
+</section>
+
+<!-- 9. Balance -->
+<section id="balance" class="hoja claro" data-cap="El balance" data-tono="claro">
+  <div class="ancho">
+    <h2>Lo que logró la gestión en 2026</h2>
+    <div class="tablero" id="tablero"></div>
+    <div class="glosa">
+      <div class="tabs" role="tablist" aria-label="Qué mide cada resultado" id="tabs"></div>
+      <p id="glosaTxt" role="tabpanel" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Valor -->
+<section id="valor" class="hoja azul llena" data-cap="El valor">
+  <div class="mitad">
+    <div class="lado"><img src="img/fin.jpg" alt="Presa y embalse vistos desde el aire" loading="lazy"><div>
+      <h2>Más allá de la visibilidad, una gestión gremial cercana a los colombianos</h2>
+      <p class="guia">ACOLGEN puso el tema. Caracol Radio y PRISA Media, los espacios y las audiencias.</p></div>
+    </div>
+    <div class="valores" id="valores"></div>
+  </div>
+</section>
+
+<!-- 11. Lo que sigue -->
+<section id="sigue" class="pin" data-n="2" data-cap="Lo que sigue">
+  <div class="stage">
+    <div class="foto lento"><img src="img/fin.jpg" alt="Vista aérea de la presa y el embalse lleno" loading="lazy"></div>
+    <div class="velo izq"></div>
+    <div class="b">
+      <h2>La mejor manera de enfrentar una crisis es trabajar antes de que ocurra.</h2>
+    </div>
+    <div class="b">
+      <h2 class="med">El reto para 2027: que la comunicación preventiva sea una plataforma permanente.</h2>
+      <p class="guia">De tres momentos en el año a una conversación continua.</p>
+      <p><a class="ir" href="#balance">Volver al balance</a></p>
+    </div>
+    <div class="cinta " data-b="0" style="--c:3"><div data-k=1><b>Junio y julio</b><p>El ahorro entró a las transmisiones del Mundial.</p></div><div data-k=2><b>Septiembre</b><p>La agenda del sector tuvo voz en el Congreso.</p></div><div data-k=3><b>Noviembre y diciembre</b><p>El mensaje volvió a los hogares.</p></div></div><div class="cinta " data-b="1" style="--c:3"><div data-k=1><b>Pedagogía</b><p>Que el uso responsable se explique todo el año y no solo en la alerta.</p></div><div data-k=2><b>Conversación sectorial</b><p>Que los temas técnicos tengan un espacio estable en los medios.</p></div><div data-k=3><b>Confianza</b><p>Que la ciudadanía reconozca en el gremio una voz que avisa a tiempo.</p></div></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="ancho pie">
+    <div class="logos"><img src="img/acolgen.png" alt="ACOLGEN" width="175" height="37"><img src="img/prisa.png" alt="PRISA Media" width="190" height="46"></div>
+    <p>Alcances: estimación mensual TGI, olas R1 y R3 de 2026. Cada cifra corresponde a una medición y un periodo distintos, por eso se presentan por separado. Las escenas son recreaciones digitales y no representan una central, un evento o un barrio específicos.</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
