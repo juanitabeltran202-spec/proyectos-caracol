@@ -125,3 +125,5 @@ section{padding-block:34px 74px}h2{font-size:clamp(32px,3.2vw,42px)}.lead{font-s
 }
 .cab svg{overflow:visible}
 @media(min-width:861px) and (min-height:721px) and (max-height:860px){#inicio{padding-block:96px 40px}h1{font-size:min(9.4vw,15.5vh)}}
+@media(min-width:861px) and (min-height:721px) and (max-height:860px){.mar.on.besame .ft.cab{width:520px}.mar.on.besame .tx{width:57%}.mar.on.besame .ci{margin-top:4px}}
+@media(min-width:861px) and (max-height:720px){#inicio p.acc{margin:14px 0 20px}}
