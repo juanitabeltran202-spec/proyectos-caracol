@@ -14,7 +14,7 @@ const f=new T.Shape();f.moveTo(-1,0);f.lineTo(-1,-1.62);f.bezierCurveTo(-.72,-1.
 const geo=new T.ExtrudeGeometry(f,{depth:.06,bevelEnabled:true,bevelSize:.3,bevelThickness:.34,bevelOffset:-.3,bevelSegments:14,curveSegments:48});geo.center();
 const G=new T.Group();E.add(G);
 const pet=(c,x,y,z,s,giro,volt,k)=>{const m=new T.Mesh(geo,mat(c));m.position.set(x,y,z);m.scale.set(s*volt,s,s);m.rotation.z=giro;m.userData={x,y,z,k,g:giro,v:0};G.add(m);return m};
-const P=[pet(0x6a2fc0,-.95,1.62,.1,1,0,1,'caracol'),pet(0xf2305f,-.78,-.12,.62,1,-Math.PI,-1,'besame'),pet(0xc07ddb,.95,.62,-.1,.88,Math.PI,1,'los40'),pet(0xe0128c,.98,-1.66,.35,.88,Math.PI,-1,'remoto')];
+const P=[pet(0x6a2fc0,-.95,1.62,.1,1,0,1,'caracol'),pet(0xf2305f,-.78,-.12,.62,1,-Math.PI,-1,'besame'),pet(0xc07ddb,.95,.62,-.1,.88,Math.PI,1,'los40'),pet(0xe0128c,.98,-1.66,.35,.88,Math.PI,-1,'impresentables')];
 /* objetos: labial, micrófono, esmalte, audífonos */
 const oro=mat(0xf3c9a5,{metalness:1,roughness:.2}),negro=mat(0x24061d),cil=(a,b,h,m,y)=>{const c=new T.Mesh(new T.CylinderGeometry(a,b,h,48),m);c.position.y=y;return c};
 const labial=new T.Group();labial.add(cil(.27,.27,.62,negro,-.5),cil(.22,.22,.36,oro,0));
@@ -33,7 +33,7 @@ const pinta=t=>{cx+=(mx-cx)*.06;cy+=(my-cy)*.06;G.rotation.set(cy*.28,cx*.42-.12
  O.forEach(([g,x,y,,a],i)=>{g.position.y=y+Math.sin(t*1.1+i*1.9)*.1;g.rotation.y=t*.35+i;g.rotation.z=a+Math.sin(t*.8+i)*.08});r.render(E,cam)};
 const busca=e=>{const b=r.domElement.getBoundingClientRect();v.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2);ray.setFromCamera(v,cam);return ray.intersectObjects(P)[0]?.object||null};
 addEventListener('pointermove',e=>{if(!vis)return;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;enc=busca(e);r.domElement.style.cursor=enc?'pointer':''});
-r.domElement.addEventListener('click',e=>{const m=busca(e);if(!m)return;m.userData.k==='remoto'?document.querySelector('#remoto').scrollIntoView():irMarca(m.userData.k)});
+r.domElement.addEventListener('click',e=>{const m=busca(e);if(!m)return;m.userData.k==='impresentables'?document.querySelector('#impresentables').scrollIntoView():irMarca(m.userData.k)});
 new ResizeObserver(mide).observe(caja);new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(caja);
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)r.setAnimationLoop(t=>{if(vis)pinta(t/1000)});
 }catch(e){document.body.classList.remove('con3d')}

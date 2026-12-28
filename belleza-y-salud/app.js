@@ -45,35 +45,6 @@ const pieza=i=>{const s=S[i];$$('#piezas button').forEach((b,j)=>b.setAttribute(
  $('#pieza').innerHTML=`<h3>${s.h}</h3><p style="margin-top:10px">${s.t}</p><ol>${s.g.map(x=>`<li>${x}</li>`).join('')}</ol><p class="note" style="margin-top:16px">Idea y textos de ejemplo. El guion final se aprueba con Corferias.</p>`};
 $$('#piezas button').forEach((b,i)=>b.onclick=()=>pieza(i));pieza(1);
 
-/* ---- remoto ---- */
-const per=(x,y,c,p,h,e=1,x2='')=>`<g transform="translate(${x} ${y}) scale(${e})"><path fill="${c}" d="M-34 0v-92c0-26 14-42 34-42s34 16 34 42V0z"/><rect x="-9" y="-150" width="18" height="24" fill="${p}"/><circle cy="-168" r="25" fill="${p}"/>${h}${x2}</g>`;
-const pelo=c=>`<path fill="${c}" d="M-29-164c-4-26 12-40 30-40s33 12 28 42c-6-10-12-16-22-19-12 8-24 10-36 17z"/>`,melena=c=>`<path fill="${c}" d="M-30-110c-8-30-6-94 31-94s38 60 30 94l-12 4 4-56c-10-4-14-12-16-18-8 8-16 14-28 18l3 56z"/>`;
-const esp=(x,y,c,h,e,l)=>`<g transform="translate(${x} ${y}) scale(${e})"><path fill="${c}" d="M-38 0v-90c0-28 14-44 38-44s38 16 38 44V0z"/><rect x="-9" y="-150" width="18" height="24" fill="#c98a63"/><path fill="${h}" d="${l?'M-29-84c-6-30-4-116 29-116s35 86 29 116c-18 8-40 8-58 0z':'M-27-172a27 28 0 0 1 54 0c0 20-10 32-27 32s-27-12-27-32z'}"/></g>`;
-$('#dib').innerHTML=`<svg viewBox="0 0 1000 560" role="img" aria-label="Stand ilustrado de LOS40 en la feria Belleza y Salud"><rect width="1000" height="560" fill="#e6c8f2"/>
-<path fill="#d9b0ea" d="M0 0h1000v120H0z"/><g fill="#c88bdb">${[0,1,2,3,4,5,6].map(i=>`<path d="M${i*160-20} 0h12v430h-12z"/>`).join('')}<path d="M0 112h1000v10H0z"/></g><path fill="#743dbd" d="M0 430h1000v130H0z"/><path fill="#5f2da6" d="M90 446h820l60 86H30z"/>
-<path fill="#4a0a3a" d="M120 446V150c0-60 40-100 100-100h560c60 0 100 40 100 100v296z"/><path fill="#fff" d="M144 446V160c0-54 32-84 84-84h544c52 0 84 30 84 84v286z"/>
-<path fill="#f24270" d="M144 446V160c0-54 32-84 84-84h140v370z"/><path fill="#e11e94" d="M650 446V76h122c52 0 84 30 84 84v286z"/>
-<g transform="translate(236 118)"><circle cx="40" cy="40" r="40" fill="#743dbd"/><path fill="#743dbd" d="M0 40v72c14-22 30-30 52-34z"/></g>
-<circle cx="509" cy="150" r="58" fill="#f7e6fb"/><image href="img/los40.webp" x="462" y="98" width="94" height="104"/>
-<g><rect x="690" y="130" width="130" height="190" rx="65" fill="#fff"/><rect x="702" y="142" width="106" height="166" rx="53" fill="#e6d3f5"/><path d="M718 270 770 160M742 288l46-98" stroke="#fff" stroke-width="8"/>${[[690,160],[690,195],[690,230],[690,265],[820,160],[820,195],[820,230],[820,265]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#fff6d8"/>`).join('')}</g>
-<rect x="668" y="344" width="176" height="14" rx="7" fill="#fff"/><rect x="682" y="358" width="10" height="88" fill="#fff"/><rect x="820" y="358" width="10" height="88" fill="#fff"/>
-<g><rect x="782" y="312" width="16" height="32" rx="3" fill="#4a0a3a"/><path fill="#f24270" d="M785 312v-18l10-8v26z"/><rect x="804" y="318" width="24" height="26" rx="5" fill="#c88bdb"/><rect x="811" y="308" width="10" height="10" fill="#4a0a3a"/></g>
-${per(460,446,'#743dbd','#c98a63',pelo('#2b1420'),1,'<path d="M-28-168a28 28 0 0 1 56 0" fill="none" stroke="#120010" stroke-width="7"/><rect x="-34" y="-178" width="13" height="24" rx="6" fill="#120010"/><rect x="21" y="-178" width="13" height="24" rx="6" fill="#120010"/>')}
-${per(566,446,'#f24270','#8a5638',melena('#1d0d16'),1)}
-<path fill="#4a0a3a" d="M392 356h240v110H392z"/><path fill="#c88bdb" d="M380 340h264v20H380z"/><image href="img/los40-w.webp" x="478" y="370" width="70" height="80"/>
-<g stroke="#120010" stroke-width="6" stroke-linecap="round"><path d="M502 340v-46l14-12M524 340v-46"/></g><rect x="508" y="262" width="20" height="32" rx="10" fill="#120010" transform="rotate(38 518 278)"/>
-<g>${per(716,456,'#c88bdb','#e0a77e',melena('#7a3b1e'),.92)}<path fill="#120010" d="M668 408h96v16h-96zM710 424h12v40h-12zM688 462h56v8h-56z"/>${per(792,470,'#fff','#c98a63',pelo('#120010'),1,'<path d="M-30-86l-44-34" stroke="#c98a63" stroke-width="14" stroke-linecap="round"/><path d="M-74-120l-14-20" stroke="#4a0a3a" stroke-width="7" stroke-linecap="round"/>')}</g>
-<g transform="translate(250 0)"><path d="M20 330-22 500M20 330 62 500M20 330v170" stroke="#120010" stroke-width="8" stroke-linecap="round"/><rect x="-22" y="276" width="78" height="54" rx="9" fill="#120010"/><rect x="54" y="288" width="26" height="30" rx="4" fill="#4a0a3a"/><circle cx="-6" cy="291" r="5" fill="#f24270"/></g>${per(196,500,'#5f2da6','#e0a77e',pelo('#5b2a14'),1.05)}
-<g>${esp(60,590,'#f24270','#1d0d16',1.1,1)}${esp(300,604,'#c88bdb','#3a1712',1.05,1)}${esp(420,616,'#fff','#2b1420',1.1)}${esp(640,612,'#e11e94','#120010',1.1,1)}${esp(930,596,'#f7e6fb','#7a3b1e',1.1)}</g></svg>`;
-const H=[
- {x:40.5,y:22,n:'Sección especial en radio',t:'Los Impresentables cuentan al aire en LOS40 lo que vivieron en la feria, con las voces de los expertos y expositores que conocieron.',f:'remoto-cabina',c:'Referencia real: Impresentables en el punto de un cliente.'},
- {x:34,y:47,n:'Producción de la cápsula de video',t:'Un equipo graba el recorrido, los expertos y las reacciones. Ese material es la base de todo lo que se publica después.',f:'remoto-set',c:'Referencia real: cámaras y luces de una producción de Impresentables.'},
- {x:75.5,y:34,n:'Reel en Instagram',t:'La silla de transformación es el corazón del reel. Los expertos de la feria trabajan sobre los Impresentables y se ve el antes y el después.',f:'remoto-vivo',c:'Referencia real: un invitado en Impresentables.'},
- {x:52.5,y:90,n:'Video en TikTok',t:'El público de la feria se suma al reto, opina frente a la cámara y ayuda a decidir quién quedó mejor.',f:'remoto-los40',c:'Referencia real: Impresentables de LOS40 en el punto de un cliente.'}];
-$('#dib').insertAdjacentHTML('beforeend',H.map(h=>`<button style="left:${h.x}%;top:${h.y}%" aria-label="${h.n}"></button>`).join(''));
-const punto=i=>{$$('#dib button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#ficha').innerHTML=`<div><h3>${H[i].n}</h3><p>${H[i].t}</p></div><figure><img src="img/${H[i].f}.webp" alt=""><figcaption>${H[i].c}</figcaption></figure>`};
-$$('#dib button').forEach((b,i)=>b.onclick=()=>punto(i));punto(0);
-
 /* ---- calendario ---- */
 const C=['4 semanas antes','3 semanas antes','2 semanas antes','1 semana antes','Semana de feria','Después'];
 const G=[['Cuñas en Bésame','besame',0,4,'20 días, 3 al día'],['Cuñas en LOS40','los40',0,4,'20 días, 3 al día'],['Cuñas en 6AM W','caracol',2,2,'10 días, 1 al día'],['Promociones de 30"','mix',1,4,'Caracol Radio y Bésame'],['Preroll y nota editorial','caracol',2,3,'Caracol Radio digital'],['Branded Moments','bm',4,1,'5 días'],['Sección especial y cápsula','los40',4,1,'En Corferias'],['Reel y TikTok','bm',4,2,'La historia sigue en redes']];
