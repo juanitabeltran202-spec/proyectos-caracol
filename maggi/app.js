@@ -106,7 +106,7 @@ obs.observe(vid); obs.observe(document.querySelector('.cif')); vid.onclick = () 
 
 /* video oficial de Tropicana en YouTube: fragmentos sin sonido, en bucle */
 const orden = (f, n, a = []) => f.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: n, args: a }), '*');
-const oy = new IntersectionObserver(es => es.forEach(({ target: d, isIntersecting: v }) => { const f = d.firstChild, a = +d.dataset.i, b = +d.dataset.f; if (v && !f.src) { f.src = `https://www.youtube-nocookie.com/embed/L383sPWPx1E?start=${a}&mute=1&playsinline=1&rel=0&enablejsapi=1&cc_load_policy=0&autoplay=${quieto ? 0 : 1}`; if (!quieto) setInterval(() => orden(f, 'seekTo', [a, true]), (b - a) * 1000); } else if (f.src) orden(f, v && !quieto ? 'playVideo' : 'pauseVideo'); }), { threshold: .25 });
+const oy = new IntersectionObserver(es => es.forEach(({ target: d, isIntersecting: v }) => { const f = d.firstChild, a = +d.dataset.i, b = +d.dataset.f; if (v && !f.src) { f.src = `https://www.youtube-nocookie.com/embed/L383sPWPx1E?start=${a}&mute=1&playsinline=1&rel=0&enablejsapi=1&cc_load_policy=0&autoplay=${quieto ? 0 : 1}`; setInterval(() => { orden(f, 'unloadModule', ['captions']); orden(f, 'setOption', ['captions', 'track', {}]); }, 1500); if (!quieto) setInterval(() => orden(f, 'seekTo', [a, true]), (b - a) * 1000); } else if (f.src) orden(f, v && !quieto ? 'playVideo' : 'pauseVideo'); }), { threshold: .25 });
 document.querySelectorAll('.yt').forEach(d => oy.observe(d));
 
 function pararTodo() { A.parar(); clearInterval(giro); turno++; try { speechSynthesis.cancel(); } catch (e) {} calla(); }
