@@ -49,8 +49,7 @@ const Audio2 = (() => {
     reloj = setInterval(tic, 40); tic(); return d;
   }
   const fx = {
-    pito() { listo(); const t = ac.currentTime; for (const x of [0, .28]) { tono(t + x, 392, .2, 'square', .12); tono(t + x, 494, .2, 'square', .12); } },
-    reversa() { listo(); const t = ac.currentTime; for (let i = 0; i < 4; i++) tono(t + i * .5, 1150, .28, 'square', .07); },
+    toc() { listo(); const t = ac.currentTime; for (const d of [0, .2, .4, .95, 1.15]) { tono(t + d, 170, .09, 'triangle', .9, 80); soplo(t + d, .04, 900, .5, 1); } },
     olla() { listo(); const t = ac.currentTime; for (const f of [620, 1240, 1710]) tono(t, f, .9, 'sine', .16); },
     timbre() { listo(); const t = ac.currentTime; tono(t, 784, .5, 'sine', .3); tono(t + .32, 622, .8, 'sine', .3); },
     bien() { listo(); const t = ac.currentTime; [523, 659, 784].forEach((f, i) => tono(t + i * .07, f, .18, 'triangle', .25)); },
