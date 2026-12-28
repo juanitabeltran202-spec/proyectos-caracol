@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const M={
  caracol:{n:'Caracol Radio',l:'caracol-w',f:'julio',h:'Alcance y credibilidad',t:'Amplifica la agenda de la feria, genera expectativa y lleva información útil a audiencias masivas desde 6AM W.',c:'3,5 M',s:'oyentes de radio. TGI R2 2026'},
  besame:{n:'Bésame',l:'besame-w',f:'remoto',h:'Bienestar y conexión',t:'Habla de belleza integral, salud, cuidado personal y bienestar desde una relación cercana con su audiencia.',c:'2,4 M',s:'oyentes de radio. TGI R2 2026'},
- los40:{n:'LOS40',l:'los40',f:'grupo',h:'Tendencias y experiencia',t:'Activa la conversación joven alrededor de belleza, autocuidado, innovación y cultura pop.',c:'8,1 M',s:'seguidores en redes, 2026'}};
+ los40:{n:'LOS40',l:'los40',f:'grupo-isa',h:'Tendencias y experiencia',t:'Activa la conversación joven alrededor de belleza, autocuidado, innovación y cultura pop.',c:'8,1 M',s:'seguidores en redes, 2026'}};
 $('#acordeon').innerHTML=Object.entries(M).map(([k,m])=>`<div class="mar ${k}" data-k="${k}" role="button" tabindex="0" aria-label="${m.n}"><img class="ft" src="img/${m.f}.webp" alt=""><img class="lg" src="img/${m.l}.webp" alt="${m.n}"><div class="tx"><h3>${m.h}</h3><p>${m.t}</p><b class="ci">${m.c}</b><small>${m.s}</small></div></div>`).join('');
 const abre=k=>$$('.mar').forEach(e=>{const o=e.dataset.k===k;e.classList.toggle('on',o);e.setAttribute('aria-expanded',o)});
 $$('.mar').forEach(e=>{e.onclick=()=>abre(e.dataset.k);e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();abre(e.dataset.k)}}});abre('caracol');
@@ -33,13 +33,13 @@ const ico=`<div class="ico">${['M12 21S3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-
 const ondas=`<div class="ond">${Array.from({length:22},(_,i)=>`<i style="--h:${30+Math.abs(Math.sin(i*1.7))*70}%;--d:${-(i%7)*.17}s"></i>`).join('')}</div>`;
 const S=[
  {n:'Sección en radio',h:'Un especial al aire en LOS40',t:'La historia empieza en el show, con la mesa contando el reto y un experto invitado.',g:['El reto: volver presentables a los Impresentables','Un experto de la feria hace su diagnóstico al aire','Invitación a vivir el cambio en Corferias'],
-  p:`<span class="on">Al aire en LOS40</span><div class="big">El reto, al aire</div>${ondas}<img class="gr" style="height:285px;z-index:1" src="img/grupo.webp" alt="">`,b:'#743dbd'},
+  p:`<span class="on">Al aire en LOS40</span><div class="big">El reto, al aire</div>${ondas}<img class="gr" style="height:285px;z-index:1" src="img/grupo-isa.webp" alt="">`,b:'#743dbd'},
  {n:'Cápsula de video',h:'La transformación completa, en cámara',t:'Producción propia con principio, proceso y resultado. Es la pieza madre de donde salen las publicaciones.',g:['Llegada a la feria y elección del experto','El proceso: piel, barba, peinado y muchas risas','El espejo: reacción sin filtro'],
   p:`<span class="on">Cápsula de video</span><div class="big">¿Presentables por un día?</div><img class="gr" style="height:430px" src="img/imp1.webp" alt=""><div class="vel"></div><div class="pie" style="right:16px;bottom:34px"><b>Impresentables en Belleza y Salud</b>Llegada, proceso y espejo</div><div class="barra"></div>`,b:'#f24270'},
  {n:'Reel en Instagram',h:'El antes y el después, para guardar y compartir',t:'Una versión corta y cuidada para la comunidad de LOS40 en Instagram.',g:['Arranque con el antes en los primeros segundos','Tres pasos que cualquiera puede repetir','Cierre con la fecha y el lugar de la feria'],
   p:`<span class="on">Reel en Instagram</span><div class="big">El antes y el después</div><img class="gr" style="height:405px" src="img/imp2.webp" alt=""><div class="vel"></div>${ico}<div class="pie"><b>LOS40 Colombia</b>Nos dejamos en manos de los expertos de @feriabellezaysalud. ¿Lo lograron?</div>`,b:'#e11e94'},
  {n:'Video en TikTok',h:'El reto que la audiencia repite',t:'Ritmo rápido, humor y una pregunta abierta para que la gente opine en los comentarios.',g:['Un reto de belleza contra el reloj','Los Impresentables se califican entre ellos','La comunidad vota quién quedó mejor'],
-  p:`<span class="on">Video en TikTok</span><div class="big">Un minuto para quedar presentable</div><img class="gr" style="height:310px" src="img/grupo.webp" alt=""><div class="vel"></div>${ico}<div class="pie"><b>LOS40 Colombia</b>¿Quién quedó mejor? Los leemos.</div><div class="barra"></div>`,b:'#5f2da6'}];
+  p:`<span class="on">Video en TikTok</span><div class="big">Un minuto para quedar presentable</div><img class="gr" style="height:310px" src="img/grupo-isa.webp" alt=""><div class="vel"></div>${ico}<div class="pie"><b>LOS40 Colombia</b>¿Quién quedó mejor? Los leemos.</div><div class="barra"></div>`,b:'#5f2da6'}];
 $('#piezas').innerHTML=S.map((s,i)=>`<button role="tab" data-i="${i}">${s.n}</button>`).join('');
 const pieza=i=>{const s=S[i];$$('#piezas button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));$('#pan').style.background=s.b;$('#pan').innerHTML=s.p;
  $('#pieza').innerHTML=`<h3>${s.h}</h3><p style="margin-top:10px">${s.t}</p><ol>${s.g.map(x=>`<li>${x}</li>`).join('')}</ol><p class="note" style="margin-top:16px">Idea y textos de ejemplo. El guion final se aprueba con Corferias.</p>`};
@@ -69,9 +69,9 @@ const H=[
  {x:40.5,y:22,n:'Cabina de LOS40 al aire',t:'Dos horas de transmisión en vivo desde la feria, con música, invitados y expositores que cuentan sus tendencias al micrófono.'},
  {x:34,y:47,n:'Producción de video',t:'Un equipo graba lo que pasa en el stand. Ese material alimenta la cápsula y las publicaciones en Instagram y TikTok.'},
  {x:75.5,y:34,n:'La silla de transformación',t:'Los expertos de la feria trabajan en vivo sobre talento y público. Es el lugar donde la belleza se descubre y se comparte.'},
- {x:52.5,y:90,n:'El público, parte del show',t:'Quien visita la feria participa, pregunta y comparte su experiencia. La audiencia que escucha en casa recibe la invitación a llegar.'}];
+ {x:52.5,y:90,n:'El público, parte del show',t:'Quien visita la feria participa, pregunta y comparte su experiencia. La audiencia que escucha en casa recibe la invitación a llegar.',f:'remoto-los40',c:'Referencia real: Impresentables de LOS40 en el punto de un cliente.'}];
 $('#dib').insertAdjacentHTML('beforeend',H.map(h=>`<button style="left:${h.x}%;top:${h.y}%" aria-label="${h.n}"></button>`).join(''));
-const punto=i=>{$$('#dib button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#ficha').innerHTML=`<div><h3>${H[i].n}</h3><p>${H[i].t}</p></div><figure><img src="img/remoto.webp" alt="Remoto de Bésame en el punto de un cliente"><figcaption>Referencia real: remoto de Bésame en 2026.</figcaption></figure>`};
+const punto=i=>{$$('#dib button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#ficha').innerHTML=`<div><h3>${H[i].n}</h3><p>${H[i].t}</p></div><figure><img src="img/${H[i].f||'remoto'}.webp" alt=""><figcaption>${H[i].c||'Referencia real: remoto de Bésame en 2026.'}</figcaption></figure>`};
 $$('#dib button').forEach((b,i)=>b.onclick=()=>punto(i));punto(0);
 
 /* ---- calendario ---- */
