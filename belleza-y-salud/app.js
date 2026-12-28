@@ -66,19 +66,19 @@ ${per(566,446,'#f24270','#8a5638',melena('#1d0d16'),1)}
 <g transform="translate(250 0)"><path d="M20 330-22 500M20 330 62 500M20 330v170" stroke="#120010" stroke-width="8" stroke-linecap="round"/><rect x="-22" y="276" width="78" height="54" rx="9" fill="#120010"/><rect x="54" y="288" width="26" height="30" rx="4" fill="#4a0a3a"/><circle cx="-6" cy="291" r="5" fill="#f24270"/></g>${per(196,500,'#5f2da6','#e0a77e',pelo('#5b2a14'),1.05)}
 <g>${esp(60,590,'#f24270','#1d0d16',1.1,1)}${esp(300,604,'#c88bdb','#3a1712',1.05,1)}${esp(420,616,'#fff','#2b1420',1.1)}${esp(640,612,'#e11e94','#120010',1.1,1)}${esp(930,596,'#f7e6fb','#7a3b1e',1.1)}</g></svg>`;
 const H=[
- {x:40.5,y:22,n:'Cabina de LOS40 al aire',t:'Dos horas de transmisión en vivo desde la feria, con música, invitados y expositores que cuentan sus tendencias al micrófono.',f:'remoto-cabina',c:'Referencia real: Impresentables al aire desde el punto de un cliente.'},
- {x:34,y:47,n:'Producción de video',t:'Un equipo graba lo que pasa en el stand. Ese material alimenta la cápsula y las publicaciones en Instagram y TikTok.',f:'remoto-set',c:'Referencia real: cámaras y luces de un remoto de Impresentables.'},
- {x:75.5,y:34,n:'La silla de transformación',t:'Los expertos de la feria trabajan en vivo sobre talento y público. Es el lugar donde la belleza se descubre y se comparte.',f:'remoto-vivo',c:'Referencia real: un invitado en vivo con Impresentables.'},
- {x:52.5,y:90,n:'El público, parte del show',t:'Quien visita la feria participa, pregunta y comparte su experiencia. La audiencia que escucha en casa recibe la invitación a llegar.',f:'remoto-los40',c:'Referencia real: Impresentables de LOS40 en el punto de un cliente.'}];
+ {x:40.5,y:22,n:'Sección especial en radio',t:'Los Impresentables cuentan al aire en LOS40 lo que vivieron en la feria, con las voces de los expertos y expositores que conocieron.',f:'remoto-cabina',c:'Referencia real: Impresentables en el punto de un cliente.'},
+ {x:34,y:47,n:'Producción de la cápsula de video',t:'Un equipo graba el recorrido, los expertos y las reacciones. Ese material es la base de todo lo que se publica después.',f:'remoto-set',c:'Referencia real: cámaras y luces de una producción de Impresentables.'},
+ {x:75.5,y:34,n:'Reel en Instagram',t:'La silla de transformación es el corazón del reel. Los expertos de la feria trabajan sobre los Impresentables y se ve el antes y el después.',f:'remoto-vivo',c:'Referencia real: un invitado en Impresentables.'},
+ {x:52.5,y:90,n:'Video en TikTok',t:'El público de la feria se suma al reto, opina frente a la cámara y ayuda a decidir quién quedó mejor.',f:'remoto-los40',c:'Referencia real: Impresentables de LOS40 en el punto de un cliente.'}];
 $('#dib').insertAdjacentHTML('beforeend',H.map(h=>`<button style="left:${h.x}%;top:${h.y}%" aria-label="${h.n}"></button>`).join(''));
 const punto=i=>{$$('#dib button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#ficha').innerHTML=`<div><h3>${H[i].n}</h3><p>${H[i].t}</p></div><figure><img src="img/${H[i].f}.webp" alt=""><figcaption>${H[i].c}</figcaption></figure>`};
 $$('#dib button').forEach((b,i)=>b.onclick=()=>punto(i));punto(0);
 
 /* ---- calendario ---- */
 const C=['4 semanas antes','3 semanas antes','2 semanas antes','1 semana antes','Semana de feria','Después'];
-const G=[['Cuñas en Bésame','besame',0,4,'20 días, 3 al día'],['Cuñas en LOS40','los40',0,4,'20 días, 3 al día'],['Cuñas en 6AM W','caracol',2,2,'10 días, 1 al día'],['Promociones de 30"','mix',1,4,'Caracol Radio y Bésame'],['Preroll y nota editorial','caracol',2,3,'Caracol Radio digital'],['Branded Moments','bm',4,1,'5 días'],['Remoto y especial','los40',4,1,'En vivo'],['Reel y TikTok','bm',4,2,'La historia sigue en redes']];
+const G=[['Cuñas en Bésame','besame',0,4,'20 días, 3 al día'],['Cuñas en LOS40','los40',0,4,'20 días, 3 al día'],['Cuñas en 6AM W','caracol',2,2,'10 días, 1 al día'],['Promociones de 30"','mix',1,4,'Caracol Radio y Bésame'],['Preroll y nota editorial','caracol',2,3,'Caracol Radio digital'],['Branded Moments','bm',4,1,'5 días'],['Sección especial y cápsula','los40',4,1,'En Corferias'],['Reel y TikTok','bm',4,2,'La historia sigue en redes']];
 $('#gantt').innerHTML='<div></div>'+C.map((c,i)=>`<div class="h" data-c="${i}">${c}</div>`).join('')+G.map((g,i)=>`<div class="n" style="grid-row:${i+2};grid-column:1">${g[0]}</div><div class="b c-${g[1]}" data-a="${g[2]}" data-z="${g[2]+g[3]-1}" style="grid-row:${i+2};grid-column:${g[2]+2}/span ${g[3]}">${g[4]}</div>`).join('');
-const fa=[['Todo el plan',0,5,'Tres momentos que se conectan: crear expectativa, vivir la feria y mantener la historia en redes.'],['Antes',0,3,'La radio crea hábito y expectativa. La gente se entera, se programa y pone la feria en su agenda.'],['Durante',4,4,'LOS40 transmite desde Corferias, los Branded Moments llegan a la pantalla y los Impresentables pasan por las manos de los expertos.'],['Después',5,5,'El reel y el TikTok mantienen viva la conversación y muestran lo que se vivió.']];
+const fa=[['Todo el plan',0,5,'Tres momentos que se conectan: crear expectativa, vivir la feria y mantener la historia en redes.'],['Antes',0,3,'La radio crea hábito y expectativa. La gente se entera, se programa y pone la feria en su agenda.'],['Durante',4,4,'Los Impresentables graban la video sección en Corferias y los Branded Moments llegan a la pantalla del show.'],['Después',5,5,'El reel y el TikTok mantienen viva la conversación y muestran lo que se vivió.']];
 $('#fases').innerHTML=fa.map(f=>`<button>${f[0]}</button>`).join('');
 const fase=i=>{const[,a,z,t]=fa[i];$$('#fases button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#fasetxt').textContent=t;$$('#gantt .h').forEach(h=>h.classList.toggle('on',i>0&&+h.dataset.c>=a&&+h.dataset.c<=z));$$('#gantt .b').forEach(b=>b.classList.toggle('off',+b.dataset.z<a||+b.dataset.a>z))};
 $$('#fases button').forEach((b,i)=>b.onclick=()=>fase(i));fase(0);
@@ -93,10 +93,9 @@ const R=[
  ['los40','Cuñas de 20" en el Morning','3 al día durante 20 días en Bogotá','Tendencias, autocuidado y cultura pop.'],
  ['los40','Branded Moments en el Morning','3 al día durante 5 días, 15 en total','La feria en la pantalla del show en vivo.',0],
  ['los40','Sección especial de Impresentables','1 sección en radio','El reto se cuenta al aire.'],
- ['los40','Cápsula de video','1 producción','La transformación completa, en cámara.'],
+ ['los40','Cápsula de video','1 producción','La transformación completa, grabada en Corferias.'],
  ['los40','Reel en Instagram','1 publicación','El antes y el después.'],
- ['los40','Video en TikTok','1 publicación','El reto que la audiencia repite.'],
- ['los40','Remoto en la feria','2 horas con producción de video y publicaciones sociales','LOS40 en vivo desde Corferias.']];
+ ['los40','Video en TikTok','1 publicación','El reto que la audiencia repite.']];
 const O=[['Todo',''],['Caracol Radio','caracol'],['Bésame','besame'],['LOS40','los40']];
 $('#filr').innerHTML=O.map(o=>`<button>${o[0]}</button>`).join('');
 const res=i=>{$$('#filr button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#tabla').innerHTML=R.filter(r=>!O[i][1]||r[0]===O[i][1]).map(r=>`<article><img src="img/${r[0]}.webp" alt="${M[r[0]].n}"><div><h3>${r[1]}</h3><p><b>${r[2]}.</b> ${r[3]}${r[4]!==undefined?` <a href="#ejemplos" data-ej="${r[4]}">Ver ejemplo</a>`:''}</p></div></article>`).join('')};
