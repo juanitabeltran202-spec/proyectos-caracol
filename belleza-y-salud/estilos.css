@@ -97,3 +97,13 @@ h1{font-size:clamp(64px,9.4vw,146px);line-height:.84;color:var(--mo)}.gran{font:
 #nota article{max-width:680px;margin:auto;padding:24px 28px 40px}#nota h3{font-size:clamp(27px,2.7vw,38px)}#nota .baj{font-size:18px;margin:12px 0 18px}#nota article img{border-radius:24px 24px 24px 0;margin-bottom:18px;width:100%}#nota h4{font:800 22px/1.1 Titulo,sans-serif;margin:18px 0 6px}#nota .cta{margin-top:20px;font-weight:700;color:var(--mo)}
 #tabla a{padding:8px 0;white-space:nowrap;font-weight:700;color:var(--mo)}
 @media(max-width:860px){.eje{grid-template-columns:minmax(0,1fr)}#marco{border-radius:26px 26px 26px 0}#marco:has(#nota:not([hidden])){aspect-ratio:4/5}#nota header{padding:10px 16px}#nota header img{height:32px}#nota article{padding:18px 18px 30px}#anu{left:10px;top:10px}#salta{bottom:16px}}
+
+/* tarjeta de Bésame: cabina del Morning */
+.mar.besame{background:#ff8b90}.mar.besame .ft.cab,.mar:not(.on).besame .ft.cab,.mar.on.besame .ft.cab{position:absolute;inset:auto;bottom:0;left:50%;right:auto;top:auto;width:600px;height:auto;translate:-50% 0;border-radius:0;display:block}
+.cab img{width:100%}.cab svg{position:absolute;left:-10%;width:120%;max-width:none;bottom:-1px}
+.mar:not(.on).besame .ft.cab{translate:-46% 0}
+@media(min-width:861px){.mar.on.besame .tx{position:absolute;top:28px;right:34px;width:54%}}
+@media(max-width:860px){.mar.on.besame .ft.cab{width:128%}.mar.on.besame{justify-content:flex-start;gap:16px}}
+.mar.on.besame .ci{display:inline-block;margin:12px 10px 0 0;font-size:38px}
+@media(min-width:861px) and (max-width:1100px){.mar.on.besame .tx{top:132px;left:28px;right:28px;width:auto}}
+@media(max-width:860px){.mar.on.besame{min-height:590px}}
