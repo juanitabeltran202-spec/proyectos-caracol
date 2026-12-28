@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belleza y Salud 2027 × Prisa Media</title>
+<meta name="claude:search" content="Presentación interactiva de la propuesta de Prisa Media para la feria Belleza y Salud 2027 de Corferias. Se recorre por escenas: portada en 3D, papel de LOS40, Caracol Radio y Bésame, pauta en radio, contenido con Impresentables, remoto en la feria, calendario y resumen de piezas. Usa pétalos morados, coral y lila. No incluye precios.">
+<link rel="stylesheet" href="estilos.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+
+<section id="inicio" class="lila" data-t="Portada">
+  <div class="logos"><img src="img/feria.webp" alt="Feria Belleza y Salud, Corferias"><img src="img/prisa.webp" alt="Prisa Media"></div>
+  <div id="escena3d" aria-hidden="true"><svg id="plano" viewBox="0 0 240 320"><path fill="#743dbd" d="M30 80a50 50 0 1 1 58 49C62 134 42 146 30 168z"/><path fill="#f24270" d="M30 176c0-26 0-40 0-70 14 26 28 34 54 40a50 50 0 1 1-54 30z"/><path fill="#c88bdb" d="M206 146c0 26 0 40 0 70-12-22-26-32-46-37a42 42 0 1 1 46-33z"/><path fill="#e11e94" d="M122 254c0-26 0-40 0-66 12 22 26 28 48 33a42 42 0 1 1-48 33z"/></svg></div>
+  <div class="in por"><div>
+    <h1>Belleza y&nbsp;Salud</h1>
+    <p class="gran">Una feria que se vive, se conversa y se comparte.</p>
+    <p>Plataforma de comunicación, contenido y experiencias de Prisa Media para Corferias. Del 4 al 8 de agosto de 2027.</p>
+    <p class="acc"><a class="btn" href="#oportunidad">Empezar el recorrido</a></p>
+    <div class="marcas"><img src="img/los40.webp" alt="LOS40"><img src="img/caracol.webp" alt="Caracol Radio"><img src="img/besame.webp" alt="Bésame"></div>
+  </div></div>
+</section>
+
+<section id="oportunidad" class="morado" data-t="La oportunidad">
+  <i class="pet p1"></i><i class="pet p2"></i>
+  <div class="in">
+    <h2>De feria especializada a conversación cultural</h2>
+    <p class="lead">Construimos una presencia antes, durante y después de la feria. Belleza, bienestar y estilo de vida llegan a comunidades que ya hablan de eso todos los días.</p>
+    <p id="idea"><button data-m="caracol">La belleza se descubre,</button> <button data-m="besame">la salud se vive</button> <button data-m="los40">y las tendencias se comparten.</button></p>
+    <p class="note">Toca cada parte de la idea para ver qué marca la hace realidad.</p>
+    <div class="cifras"><div><b>+250</b>marcas participantes</div><div><b>+40.000</b>visitantes</div><div><b>14</b>pabellones</div><div><b>+20.000 m²</b>de feria</div></div>
+    <p class="note">Cifras de la edición 2026, publicadas en feriabellezaysalud.com.</p>
+  </div>
+</section>
+
+<section id="marcas" class="blanco" data-t="Tres marcas">
+  <div class="in">
+    <h2>Tres marcas, tres maneras de entrar a la feria</h2>
+    <div id="acordeon"></div>
+  </div>
+</section>
+
+<section id="pauta" class="palo" data-t="La pauta">
+  <div class="in dos">
+    <div>
+      <h2><span id="num">145</span> momentos para hablar de la feria</h2>
+      <p class="lead" id="numtxt"></p>
+      <div class="chips" id="fil"></div>
+      <div id="lista"></div>
+    </div>
+    <div><div id="campo" role="img" aria-label="Cada pétalo es una salida de la pauta"></div><p class="note">Cada pétalo es una salida al aire o en pantalla.</p></div>
+  </div>
+</section>
+
+<section id="impresentables" class="vino" data-t="Impresentables">
+  <div class="in dos imp">
+    <div>
+      <img class="wm" src="img/impresentables.webp" alt="Impresentables">
+      <h2>¿Presentables por un día?</h2>
+      <p class="lead">El show de la mañana de LOS40 se pone en manos de los expertos de la feria. Ellos llegan como son, los expositores hacen su magia y la audiencia decide si se logró.</p>
+      <div class="chips" id="piezas" role="tablist"></div>
+      <div id="pieza" aria-live="polite"></div>
+    </div>
+    <div class="movil"><i class="pet pa"></i><i class="pet pb"></i><div id="tel"><div id="pan"></div></div></div>
+  </div>
+</section>
+
+<section id="remoto" class="coral" data-t="Remoto en la feria">
+  <div class="in">
+    <div class="dos ali"><h2>Dos horas en vivo desde Corferias</h2><p class="lead">LOS40 transmite desde la feria con producción de video y publicaciones en redes. Toca los puntos del stand para ver qué pasa en cada rincón.</p></div>
+    <div class="stand"><div id="dib"></div><div id="ficha" aria-live="polite"></div></div>
+    <p class="note">Montaje ilustrativo. El diseño final se define con Corferias.</p>
+  </div>
+</section>
+
+<section id="tiempo" class="blanco" data-t="Antes, durante, después">
+  <div class="in">
+    <h2>La conversación empieza un mes antes y sigue cuando se apagan las luces</h2>
+    <div class="chips" id="fases"></div>
+    <p class="lead" id="fasetxt" aria-live="polite"></p>
+    <div class="scroll"><div id="gantt"></div></div>
+    <p class="note">Orden sugerido. Las fechas de cada pieza se confirman con el plan de medios.</p>
+  </div>
+</section>
+
+<section id="resumen" class="lila" data-t="Todo lo que incluye">
+  <div class="in">
+    <h2>Todo lo que se ve y se escucha</h2>
+    <div class="chips" id="filr"></div>
+    <div id="tabla"></div>
+  </div>
+</section>
+
+<section id="cierre" class="morado" data-t="Cierre">
+  <i class="pet p1"></i><i class="pet p2"></i>
+  <div class="in cie">
+    <h2>Nos vemos en Corferias, del 4 al 8 de agosto de 2027</h2>
+    <p class="lead">La pauta genera frecuencia, los contenidos aportan relevancia y el remoto convierte la feria en una experiencia para compartir.</p>
+    <div class="fin"><img src="img/feria.webp" alt="Feria Belleza y Salud"><img src="img/corferias.webp" alt="Corferias"><img src="img/prisa.webp" alt="Prisa Media"><img src="img/los40.webp" alt="LOS40"><img src="img/caracol.webp" alt="Caracol Radio"><img src="img/besame.webp" alt="Bésame"></div>
+  </div>
+</section>
+
+<nav id="menu" hidden aria-label="Escenas"></nav>
+<div id="dock"><button id="ant" aria-label="Escena anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 15l7-7 7 7"/></svg></button><button id="tit" aria-expanded="false" aria-controls="menu">Portada</button><button id="sig" aria-label="Escena siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 9l7 7 7-7"/></svg></button></div>
+<script src="app.js"></script><script type="module" src="petalos.js"></script>
+</body></html>
