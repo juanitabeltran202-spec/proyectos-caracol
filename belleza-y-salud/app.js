@@ -66,12 +66,12 @@ ${per(566,446,'#f24270','#8a5638',melena('#1d0d16'),1)}
 <g transform="translate(250 0)"><path d="M20 330-22 500M20 330 62 500M20 330v170" stroke="#120010" stroke-width="8" stroke-linecap="round"/><rect x="-22" y="276" width="78" height="54" rx="9" fill="#120010"/><rect x="54" y="288" width="26" height="30" rx="4" fill="#4a0a3a"/><circle cx="-6" cy="291" r="5" fill="#f24270"/></g>${per(196,500,'#5f2da6','#e0a77e',pelo('#5b2a14'),1.05)}
 <g>${esp(60,590,'#f24270','#1d0d16',1.1,1)}${esp(300,604,'#c88bdb','#3a1712',1.05,1)}${esp(420,616,'#fff','#2b1420',1.1)}${esp(640,612,'#e11e94','#120010',1.1,1)}${esp(930,596,'#f7e6fb','#7a3b1e',1.1)}</g></svg>`;
 const H=[
- {x:40.5,y:22,n:'Cabina de LOS40 al aire',t:'Dos horas de transmisión en vivo desde la feria, con música, invitados y expositores que cuentan sus tendencias al micrófono.'},
- {x:34,y:47,n:'Producción de video',t:'Un equipo graba lo que pasa en el stand. Ese material alimenta la cápsula y las publicaciones en Instagram y TikTok.'},
- {x:75.5,y:34,n:'La silla de transformación',t:'Los expertos de la feria trabajan en vivo sobre talento y público. Es el lugar donde la belleza se descubre y se comparte.'},
+ {x:40.5,y:22,n:'Cabina de LOS40 al aire',t:'Dos horas de transmisión en vivo desde la feria, con música, invitados y expositores que cuentan sus tendencias al micrófono.',f:'remoto-cabina',c:'Referencia real: Impresentables al aire desde el punto de un cliente.'},
+ {x:34,y:47,n:'Producción de video',t:'Un equipo graba lo que pasa en el stand. Ese material alimenta la cápsula y las publicaciones en Instagram y TikTok.',f:'remoto-set',c:'Referencia real: cámaras y luces de un remoto de Impresentables.'},
+ {x:75.5,y:34,n:'La silla de transformación',t:'Los expertos de la feria trabajan en vivo sobre talento y público. Es el lugar donde la belleza se descubre y se comparte.',f:'remoto-vivo',c:'Referencia real: un invitado en vivo con Impresentables.'},
  {x:52.5,y:90,n:'El público, parte del show',t:'Quien visita la feria participa, pregunta y comparte su experiencia. La audiencia que escucha en casa recibe la invitación a llegar.',f:'remoto-los40',c:'Referencia real: Impresentables de LOS40 en el punto de un cliente.'}];
 $('#dib').insertAdjacentHTML('beforeend',H.map(h=>`<button style="left:${h.x}%;top:${h.y}%" aria-label="${h.n}"></button>`).join(''));
-const punto=i=>{$$('#dib button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#ficha').innerHTML=`<div><h3>${H[i].n}</h3><p>${H[i].t}</p></div><figure><img src="img/${H[i].f||'remoto'}.webp" alt=""><figcaption>${H[i].c||'Referencia real: remoto de Bésame en 2026.'}</figcaption></figure>`};
+const punto=i=>{$$('#dib button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#ficha').innerHTML=`<div><h3>${H[i].n}</h3><p>${H[i].t}</p></div><figure><img src="img/${H[i].f}.webp" alt=""><figcaption>${H[i].c}</figcaption></figure>`};
 $$('#dib button').forEach((b,i)=>b.onclick=()=>punto(i));punto(0);
 
 /* ---- calendario ---- */
@@ -87,11 +87,11 @@ $$('#fases button').forEach((b,i)=>b.onclick=()=>fase(i));fase(0);
 const R=[
  ['caracol','Cuñas de 20" en 6AM W','1 al día durante 10 días en Bogotá','Agenda de la feria e invitación a asistir.'],
  ['caracol','Promociones de 30"','Noticiero del Mediodía, Dos Puntos y A Vivir','Expectativa en los programas de información y fin de semana.'],
- ['caracol','Apoyo digital','Preroll de video, formatos tradicionales y nota editorial','Información útil para quien busca la feria en la web.'],
+ ['caracol','Apoyo digital','Preroll de video, formatos tradicionales y nota editorial','Información útil para quien busca la feria en la web.',1],
  ['besame','Cuñas de 20" en el Morning','3 al día durante 20 días en Bogotá','Bienestar, belleza consciente, salud y cuidado personal.'],
  ['besame','Promociones de 30"','30 impactos en Morning y Musical','Invitación cercana, en la voz de la emisora.'],
  ['los40','Cuñas de 20" en el Morning','3 al día durante 20 días en Bogotá','Tendencias, autocuidado y cultura pop.'],
- ['los40','Branded Moments en el Morning','3 al día durante 5 días, 15 en total','La feria en la pantalla del show en vivo.'],
+ ['los40','Branded Moments en el Morning','3 al día durante 5 días, 15 en total','La feria en la pantalla del show en vivo.',0],
  ['los40','Sección especial de Impresentables','1 sección en radio','El reto se cuenta al aire.'],
  ['los40','Cápsula de video','1 producción','La transformación completa, en cámara.'],
  ['los40','Reel en Instagram','1 publicación','El antes y el después.'],
@@ -99,8 +99,31 @@ const R=[
  ['los40','Remoto en la feria','2 horas con producción de video y publicaciones sociales','LOS40 en vivo desde Corferias.']];
 const O=[['Todo',''],['Caracol Radio','caracol'],['Bésame','besame'],['LOS40','los40']];
 $('#filr').innerHTML=O.map(o=>`<button>${o[0]}</button>`).join('');
-const res=i=>{$$('#filr button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#tabla').innerHTML=R.filter(r=>!O[i][1]||r[0]===O[i][1]).map(r=>`<article><img src="img/${r[0]}.webp" alt="${M[r[0]].n}"><div><h3>${r[1]}</h3><p><b>${r[2]}.</b> ${r[3]}</p></div></article>`).join('')};
+const res=i=>{$$('#filr button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#tabla').innerHTML=R.filter(r=>!O[i][1]||r[0]===O[i][1]).map(r=>`<article><img src="img/${r[0]}.webp" alt="${M[r[0]].n}"><div><h3>${r[1]}</h3><p><b>${r[2]}.</b> ${r[3]}${r[4]!==undefined?` <a href="#ejemplos" data-ej="${r[4]}">Ver ejemplo</a>`:''}</p></div></article>`).join('')};
 $$('#filr button').forEach((b,i)=>b.onclick=()=>res(i));res(0);
+
+/* ---- ejemplos ---- */
+const EJ=[
+ {n:'Branded Moments',h:'La marca entra al show de LOS40',t:'Cuando el programa va a la pausa, los personajes de Impresentables aparecen en pantalla con la feria en sus manos. La transmisión sigue y la marca queda integrada.',g:['Personajes animados del show','Nombre, fecha y lugar de la feria','Elementos propios del evento'],c:'Caso real: Feria del Hogar en Corferias, 2026.'},
+ {n:'Pre-roll',h:'El mensaje, justo antes del video',t:'Un video corto que aparece antes del contenido que la persona eligió ver en Caracol Radio.',g:['Idea clara desde el primer segundo','Fecha y lugar en el cierre','Funciona con y sin sonido'],c:'Ejemplo ilustrativo. La pieza final se produce con la imagen de la feria.'},
+ {n:'Nota editorial',h:'Información útil que invita a ir',t:'Un artículo en el sitio de Caracol Radio que responde lo que la gente busca: cuándo es, dónde queda y qué va a encontrar.',g:['Titular pensado para buscadores','Datos prácticos en pocos párrafos','Enlace a la web de la feria'],c:'Ejemplo ilustrativo. Desliza dentro de la nota para leerla. El texto final se define con Corferias.'}];
+$('#ejt').innerHTML=EJ.map(e=>`<button role="tab">${e.n}</button>`).join('');
+const bm=$('#bm');let ejA=0,tp=[];
+const limpia=()=>{tp.forEach(clearTimeout);tp=[]};
+const preroll=()=>{limpia();const sp=$('#spot'),fs=$$('#spot .f'),sa=$('#salta'),pr=$('#prog i');sp.hidden=false;$('#nota-vid').hidden=true;$('#anu').hidden=sa.hidden=false;$('#prog').hidden=false;
+ const cuadro=i=>{fs.forEach((f,j)=>f.classList.toggle('ver',j===i));sp.dataset.c=i};
+ pr.style.animation='none';void pr.offsetWidth;pr.style.animation='';
+ if(quieto){cuadro(3);sa.disabled=false;sa.textContent='Saltar anuncio';return}
+ [0,2600,5200,7800].forEach((t,i)=>tp.push(setTimeout(()=>cuadro(i),t)));
+ sa.disabled=true;[5,4,3,2,1].forEach((n,i)=>tp.push(setTimeout(()=>sa.textContent='Saltar en '+n,i*1000)));
+ tp.push(setTimeout(()=>{sa.disabled=false;sa.textContent='Saltar anuncio'},5000),setTimeout(finPre,13000))};
+const finPre=()=>{limpia();$('#spot').hidden=true;$('#nota-vid').hidden=false;$('#anu').hidden=$('#salta').hidden=$('#prog').hidden=true};
+$('#salta').onclick=finPre;$('#rep').onclick=preroll;
+const ejemplo=i=>{ejA=i;const e=EJ[i];$$('#ejt button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));$$('.ej').forEach((d,j)=>d.hidden=j!==i);if(i!==0)bm.pause();limpia();if(i===1)preroll();
+ $('#ejtx').innerHTML=`<h3>${e.h}</h3><p>${e.t}</p><ol>${e.g.map(x=>`<li>${x}</li>`).join('')}</ol><p class="note">${e.c}</p>`};
+$$('#ejt button').forEach((b,i)=>b.onclick=()=>ejemplo(i));ejemplo(0);
+$('#tabla').addEventListener('click',e=>{const a=e.target.closest('[data-ej]');if(a)ejemplo(+a.dataset.ej)});
+new IntersectionObserver(e=>{if(!e[0].isIntersecting){bm.pause();limpia()}else if(ejA===1)preroll()},{threshold:.15}).observe($('#marco'));
 
 /* ---- navegación ---- */
 const sec=$$('section');let act=0;const menu=$('#menu'),tit=$('#tit');
@@ -110,6 +133,6 @@ tit.onclick=()=>{menu.hidden=!menu.hidden;tit.setAttribute('aria-expanded',!menu
 document.addEventListener('click',e=>{if(!e.target.closest('#menu,#dock'))cierra()});
 const ve=i=>sec[Math.max(0,Math.min(sec.length-1,i))].scrollIntoView();
 $('#ant').onclick=()=>ve(act-1);$('#sig').onclick=()=>ve(act+1);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')cierra();if(e.target.closest('button,.mar,.scroll'))return;if(e.key==='PageDown'||e.key==='ArrowRight'){e.preventDefault();ve(act+1)}if(e.key==='PageUp'||e.key==='ArrowLeft'){e.preventDefault();ve(act-1)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cierra();if(e.target.closest('button,.mar,.scroll,video,#nota'))return;if(e.key==='PageDown'||e.key==='ArrowRight'){e.preventDefault();ve(act+1)}if(e.key==='PageUp'||e.key==='ArrowLeft'){e.preventDefault();ve(act-1)}});
 const vigia=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){act=sec.indexOf(e.target);tit.textContent=e.target.dataset.t;[...menu.children].forEach((a,i)=>i===act?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}}),{rootMargin:'-50% 0px -49% 0px'});sec.forEach(s=>vigia.observe(s));
 }
